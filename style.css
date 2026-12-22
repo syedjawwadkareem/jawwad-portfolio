@@ -1,13 +1,13 @@
 @font-face {
-  font-family: Inter;
-  src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2');
+  font-family: Geist;
+  src: url('@fontsource-variable/geist/files/geist-latin-wght-normal.woff2') format('woff2');
   font-weight: 100 900;
   font-display: swap;
 }
 @font-face {
-  font-family: 'Plex Mono';
-  src: url('@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2') format('woff2');
-  font-weight: 500;
+  font-family: 'Geist Mono';
+  src: url('@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
   font-display: swap;
 }
 :root {
@@ -16,8 +16,8 @@
   --paper: #090909;
   --muted: #adadaf;
   --rule: #ffffff24;
-  --mono: 500 12px/1.5 'Plex Mono', monospace;
-  font: 430 16px/1.55 Inter, Arial, sans-serif;
+  --mono: 500 12px/1.5 'Geist Mono', monospace;
+  font: 430 16px/1.55 Geist, Arial, sans-serif;
   letter-spacing: -.02em;
   color-scheme: dark;
   color: var(--ink);
@@ -26,7 +26,7 @@
   scroll-padding-top: 80px;
 }
 * { box-sizing: border-box; }
-body, h1, h2, h3, p, ul, dl, dd { margin: 0; }
+body, h1, h2, h3, p, ul { margin: 0; }
 ::selection { background: var(--accent); color: #131313; }
 a, button {
   color: inherit;
@@ -149,7 +149,7 @@ h1 {
   font-size: clamp(88px,min(9.75vw,16.4svh),158px);
   line-height: .91;
   font-weight: 560;
-  letter-spacing: -.058em;
+  letter-spacing: -.049em;
 }
 h1 span, h2 span, .dates { color: var(--accent); }
 h1 .kern { color: inherit; padding-right: .05em; }
@@ -169,7 +169,7 @@ h1 .kern { color: inherit; padding-right: .05em; }
 .location time::before { content: '·'; margin-right: 8px; color: var(--accent); }
 .scroll { margin-left: auto; gap: 15px; }
 .scroll span { font-size: 11px; color: #c7c6c4; }
-.scroll i, .open, .copy, dialog form button, .switcher button {
+.scroll i, .open, .copy, dialog form[method=dialog] button, .switcher button {
   display: grid;
   place-items: center;
   width: 46px;
@@ -266,9 +266,9 @@ dialog {
 }
 dialog::backdrop { background: #030303bb; backdrop-filter: blur(8px); }
 dialog .cover { aspect-ratio: 2.2; margin: 0; border-radius: 0; }
-dialog form { position: absolute; top: 14px; right: 14px; z-index: 1; }
-dialog form button { background: #151515d9; width: 42px; height: 42px; }
-dialog form button:hover { background: #000; }
+dialog form[method=dialog] { position: absolute; top: 14px; right: 14px; z-index: 1; }
+dialog form[method=dialog] button { background: #151515d9; width: 42px; height: 42px; }
+dialog form[method=dialog] button:hover { background: #000; }
 .details { padding: clamp(22px,4vw,36px); }
 .details h2 { font-size: clamp(28px,4vw,42px); margin: 12px 0 18px; }
 .description { color: #c1c1c1; line-height: 1.65; }
@@ -300,9 +300,6 @@ dialog form button:hover { background: #000; }
 h3 { margin-top: 15px; color: var(--ink); }
 .company { margin: 3px 0 15px; color: #ddd; font-weight: 500; }
 .bio p:first-child { font-size: clamp(23px,2.2vw,34px); letter-spacing: -.044em; line-height: 1.4; color: var(--ink); margin-bottom: 24px; }
-dl { margin-top: 42px; display: grid; grid-template-columns: 30% 1fr; }
-dt, dd { padding-block: 16px; border-top: 1px solid var(--rule); }
-dt { color: var(--ink); font-weight: 520; }
 footer {
   position: relative;
   isolation: isolate;
@@ -412,7 +409,6 @@ footer a { display: inline-flex; align-items: center; gap: .55em; }
   .type { margin-top: 2px; }
   .jobs article { padding: 0 0 36px 22px; margin-left: 5px; }
   .split { gap: 28px; }
-  dl { font-size: 14px; grid-template-columns: 32% 1fr; }
   footer { padding: 56px 0 20px; }
   footer::before { opacity: .45; }
   .email { gap: 12px; margin: 14px 0 52px; }
@@ -425,9 +421,6 @@ footer a { display: inline-flex; align-items: center; gap: .55em; }
   .hero .location svg { display: none; }
   .section-bar h2 { font-size: 28px; }
   .title { font-size: 20px; }
-  dl { grid-template-columns: 1fr; }
-  dt { padding-bottom: 0; }
-  dd { border: none; padding-top: 2px; }
   .email { font-size: 16px; }
 }
 @media (prefers-reduced-motion: no-preference) {

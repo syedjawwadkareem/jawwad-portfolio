@@ -1,3 +1,7 @@
+import { renderStudy, stopDemo } from './studies.js'
+import { setupCommands } from './controls.js'
+import './refinements.css'
+
 const projects = [
   {
     title: 'Mia Tradie',
@@ -30,7 +34,7 @@ const projects = [
 ]
 
 const gallery = document.querySelector('.projects')
-const dialog = document.querySelector('dialog')
+const dialog = document.querySelector('#study')
 
 const preview = gallery.querySelector('.preview')
 const list = gallery.querySelector('.project-list')
@@ -61,6 +65,7 @@ function openProject(index) {
     item.textContent = tech
     return item
   }))
+  renderStudy(dialog, index)
   if (!dialog.open) dialog.showModal()
   else dialog.querySelector('h2').focus({preventScroll: true})
   dialog.scrollTop = 0
@@ -98,16 +103,13 @@ artwork.observe(gallery)
 dialog.querySelector('h2').tabIndex = -1
 dialog.querySelector('.next').addEventListener('click', () => openProject((current + 1) % projects.length))
 
-dialog.addEventListener('click', event => {
-  if (event.target !== dialog) return
-  const rect = dialog.getBoundingClientRect()
-  if (event.clientX < rect.left || event.clientX > rect.right ||
-      event.clientY < rect.top || event.clientY > rect.bottom) dialog.close()
-})
+dialog.addEventListener('close', stopDemo)
+setupCommands(projects, openProject)
 
 const switches = document.querySelectorAll('[data-view]')
 switches.forEach(button => button.addEventListener('click', () => {
   gallery.dataset.layout = button.dataset.view
+  list.scrollLeft = 0
   switches.forEach(item => item.setAttribute('aria-pressed', item === button))
 }))
 
@@ -148,7 +150,10 @@ const links = [...nav.querySelectorAll('a')]
 const sections = links.map(link => document.querySelector(link.hash))
 const header = document.querySelector('header')
 let lastSection
+const progress = document.querySelector('.progress')
 function highlightSection() {
+  const range = document.documentElement.scrollHeight - innerHeight
+  progress.style.transform = 'scaleX(' + (range > 0 ? Math.min(1, scrollY / range) : 0) + ')'
   header.classList.toggle('scrolled', scrollY > 36)
   const current = sections.findLastIndex(section => section.getBoundingClientRect().top <= 150)
   if (lastSection === current) return
@@ -159,6 +164,7 @@ function highlightSection() {
   })
 }
 window.addEventListener('scroll', highlightSection, {passive: true})
+new ResizeObserver(highlightSection).observe(document.body)
 highlightSection()
 
 document.querySelector('#year').textContent = new Date().getFullYear()
@@ -197,7 +203,12 @@ hero.addEventListener('pointermove', event => {
   light.style.setProperty('--y', (event.clientY / innerHeight - .5) * 24 + 'px')
 })
 
-const clock = document.querySelector('time')
+hero.addEventListener('pointerleave', () => {
+  light.style.removeProperty('--x')
+  light.style.removeProperty('--y')
+})
+
+const clock = document.querySelector('.location time')
 const karachi = new Intl.DateTimeFormat('en-US', {
   timeZone: 'Asia/Karachi', hour: 'numeric', minute: '2-digit'
 })
@@ -206,3 +217,54 @@ function updateClock() {
   setTimeout(updateClock, 60000 - Date.now() % 60000)
 }
 updateClock()
+// The phone gallery scrolls natively. Buttons also work without gestures.
+const pager = document.createElement('div')
+pager.className = 'pager'
+const dots = projects.map(({ title }, i) => {
+  const dot = document.createElement('button')
+  dot.setAttribute('aria-label', 'Show ' + title)
+  dot.onclick = () => {
+    list.scrollTo({left: list.children[i].offsetLeft})
+  }
+  pager.append(dot)
+  return dot
+})
+gallery.append(pager)
+function markSlide() {
+  const width = list.children[1].offsetLeft - list.children[0].offsetLeft
+  const slide = width ? Math.round(list.scrollLeft / width) : 0
+  dots.forEach((dot, i) => dot.setAttribute('aria-current', i === slide))
+}
+list.addEventListener('scroll', markSlide, {passive:true})
+new ResizeObserver(markSlide).observe(list)
+markSlide()
+
+const nearby = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    if (!entry.isIntersecting) continue
+    nearby.unobserve(entry.target)
+    if (entry.target.id === 'toolkit') import('./toolkit.js')
+    if (entry.target.id === 'github-activity') import('./activity.js').then(module => module.activity())
+  }
+}, {rootMargin:'450px'})
+nearby.observe(document.querySelector('#toolkit'))
+nearby.observe(document.querySelector('#github-activity'))
+
+const reveal = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    if (!entry.isIntersecting) continue
+    entry.target.classList.add('arrived')
+    reveal.unobserve(entry.target)
+  }
+})
+document.querySelectorAll('.section h2, .jobs article, footer h2').forEach(el => reveal.observe(el))
+
+for (const button of document.querySelectorAll('.pill')) {
+  button.addEventListener('pointermove', event => {
+    if (!motion.matches) return
+    const rect = button.getBoundingClientRect()
+    button.style.translate = (event.clientX - rect.left - rect.width/2) * .075 + 'px ' +
+      (event.clientY - rect.top - rect.height/2) * .14 + 'px'
+  })
+  button.addEventListener('pointerleave', () => button.style.removeProperty('translate'))
+}
