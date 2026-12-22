@@ -21,4 +21,4 @@ The GitHub remote is [syedjawwadkareem/jawwad-portfolio](https://github.com/syed
 - Edit the introduction, experience, bio and contact links in `index.html`.
 - Edit the project descriptions, dates and technologies in `main.js`. The project covers use the four quadrants of `public/projects.webp` in reading order.
 - Replace `public/Jawwad-Kareem-Resume.pdf` to update the download.
-- The full-color transparent portrait is `public/jawwad.webp`. The grayscale effect and blue backdrop live in `style.css`. The social preview is `public/share.jpg`.
+- The full-color transparent portrait is `public/jawwad.webp`. The browser chooses between that file and the smaller `public/portrait-*.webp` versions. Keep the same transparent square crop across sizes. The grayscale effect and warm overlay live in `style.css`. The `public/light-*.webp` files supply the background. The social preview is `public/share.jpg`.

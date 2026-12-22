@@ -32,7 +32,26 @@ const projects = [
 const gallery = document.querySelector('.projects')
 const dialog = document.querySelector('dialog')
 
-function openProject(project, index) {
+const preview = gallery.querySelector('.preview')
+const list = gallery.querySelector('.project-list')
+let current = 0
+
+function cover(index) {
+  return `<span class="cover" data-art="${index}"><img alt="" decoding="async" width="1536" height="1024"></span>`
+}
+
+function showPreview(index) {
+  preview.setAttribute('aria-label', 'Open ' + projects[index].title)
+  for (const group of [list, preview]) {
+    group.querySelector('.selected')?.classList.remove('selected')
+    group.children[index].classList.add('selected')
+  }
+}
+
+function openProject(index) {
+  const project = projects[index]
+  current = index
+  dialog.querySelector('.cover').innerHTML = '<img src="/projects.webp" alt="" width="1536" height="1024">'
   dialog.querySelector('.cover').dataset.art = index
   dialog.querySelector('.dates').textContent = project.dates
   dialog.querySelector('h2').textContent = project.title
@@ -42,7 +61,8 @@ function openProject(project, index) {
     item.textContent = tech
     return item
   }))
-  dialog.showModal()
+  if (!dialog.open) dialog.showModal()
+  else dialog.querySelector('h2').focus({preventScroll: true})
   dialog.scrollTop = 0
 }
 
@@ -51,14 +71,32 @@ projects.forEach((project, index) => {
   button.className = 'project'
   button.setAttribute('aria-haspopup', 'dialog')
   button.innerHTML = `
-    <span class="cover" data-art="${index}"></span>
+    ${cover(index)}
+    <span class="number">0${index+1}</span>
     <span class="title">${project.title}</span>
     <span class="type">${project.type}</span>
     <span class="open"><svg aria-hidden="true"><use href="#diagonal"/></svg></span>
   `
-  button.addEventListener('click', () => openProject(project, index))
-  gallery.append(button)
+  button.addEventListener('click', () => openProject(index))
+  button.addEventListener('pointerenter', () => showPreview(index))
+  button.addEventListener('focus', () => showPreview(index))
+  list.append(button)
+  preview.insertAdjacentHTML('beforeend', cover(index))
 })
+showPreview(0)
+preview.addEventListener('click', () => list.querySelector('.selected').click())
+
+// Load the shared cover sheet just before the gallery enters view.
+const artwork = new IntersectionObserver(entries => {
+  if (!entries.some(entry => entry.isIntersecting)) return
+  gallery.querySelectorAll('.cover img').forEach(image => {
+    image.src = '/projects.webp'
+  })
+  artwork.disconnect()
+}, {rootMargin: '140px'})
+artwork.observe(gallery)
+dialog.querySelector('h2').tabIndex = -1
+dialog.querySelector('.next').addEventListener('click', () => openProject((current + 1) % projects.length))
 
 dialog.addEventListener('click', event => {
   if (event.target !== dialog) return
@@ -72,6 +110,15 @@ switches.forEach(button => button.addEventListener('click', () => {
   gallery.dataset.layout = button.dataset.view
   switches.forEach(item => item.setAttribute('aria-pressed', item === button))
 }))
+
+// Phones and touch devices start with all artwork visible.
+const stacked = matchMedia('(max-width: 900px), (hover: none)')
+function chooseLayout() {
+  switches[stacked.matches ? 0 : 1].click()
+  showPreview(current)
+}
+chooseLayout()
+stacked.addEventListener('change', chooseLayout)
 
 const menu = document.querySelector('#menu')
 const nav = document.querySelector('nav')
@@ -99,8 +146,13 @@ document.querySelector('header').addEventListener('focusout', event => {
 
 const links = [...nav.querySelectorAll('a')]
 const sections = links.map(link => document.querySelector(link.hash))
+const header = document.querySelector('header')
+let lastSection
 function highlightSection() {
+  header.classList.toggle('scrolled', scrollY > 36)
   const current = sections.findLastIndex(section => section.getBoundingClientRect().top <= 150)
+  if (lastSection === current) return
+  lastSection = current
   links.forEach((link, index) => {
     if (index === current) link.setAttribute('aria-current', 'location')
     else link.removeAttribute('aria-current')
@@ -128,3 +180,29 @@ document.querySelector('.copy').addEventListener('click', async () => {
   clearTimeout(clearStatus)
   clearStatus = setTimeout(() => { status.textContent = '' }, 3000)
 })
+
+const portrait = document.querySelector('.portrait img')
+function matchCutout() {
+  portrait.parentElement.style.setProperty('--cutout', `url("${portrait.currentSrc}")`)
+}
+portrait.addEventListener('load', matchCutout)
+if (portrait.complete) matchCutout()
+
+const hero = document.querySelector('.hero')
+const light = hero.querySelector('.light')
+const motion = matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)')
+hero.addEventListener('pointermove', event => {
+  if (!motion.matches) return
+  light.style.setProperty('--x', (event.clientX / innerWidth - .5) * 32 + 'px')
+  light.style.setProperty('--y', (event.clientY / innerHeight - .5) * 24 + 'px')
+})
+
+const clock = document.querySelector('time')
+const karachi = new Intl.DateTimeFormat('en-US', {
+  timeZone: 'Asia/Karachi', hour: 'numeric', minute: '2-digit'
+})
+function updateClock() {
+  clock.textContent = karachi.format(new Date())
+  setTimeout(updateClock, 60000 - Date.now() % 60000)
+}
+updateClock()

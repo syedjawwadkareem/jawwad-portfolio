@@ -11,14 +11,13 @@
   <meta property="og:image" content="/share.jpg">
   <meta property="og:image:alt" content="Jawwad Kareem, Software Engineer">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#faf9f6">
+  <meta name="theme-color" content="#090909">
   <link rel="icon" href="/mark.svg">
   <link rel="stylesheet" href="/style.css">
   <script type="module" src="/main.js"></script>
 </head>
 <body id="home">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-    <clipPath id="portrait-mask" clipPathUnits="objectBoundingBox"><path d="M.107 0H.893V.54A.393 .424 0 0 1 .107 .54Z"/></clipPath>
     <symbol id="diagonal" viewBox="0 0 24 24"><path d="M5 19 19 5M5.5 5H19v13.5"/></symbol>
     <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
     <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></symbol>
@@ -33,71 +32,70 @@
     <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
   </svg>
   <a class="skip" href="#projects">Skip to projects</a>
-  <header class="wrap">
-    <a class="logo" href="#home" aria-label="Jawwad Kareem home">JK<span>.</span></a>
-    <nav id="navigation" aria-label="Main navigation">
-      <a href="#home" aria-current="location">Home</a>
-      <a href="#projects">Projects</a>
-      <a href="#experience">Experience</a>
-      <a href="#about">About</a>
-    </nav>
-    <a class="pill talk" href="#contact">Let’s talk <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
-    <button id="menu" aria-label="Toggle navigation" aria-controls="navigation" aria-expanded="false"><span></span><span></span></button>
+  <header>
+    <div class="wrap masthead">
+      <a class="logo" href="#home" aria-label="Jawwad Kareem home"><img src="/mark.svg" width="58" height="38" alt=""></a>
+      <nav id="navigation" aria-label="Main navigation">
+        <a href="#home" aria-current="location">Home</a>
+        <a href="#projects">Work</a>
+        <a href="#experience">Experience</a>
+        <a href="#about">About</a>
+      </nav>
+      <a class="pill talk" href="#contact">Let’s talk <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+      <button id="menu" aria-label="Toggle navigation" aria-controls="navigation" aria-expanded="false"><span></span><span></span></button>
+    </div>
   </header>
 
   <main>
-    <section class="wrap hero" aria-labelledby="name">
-      <div class="intro">
-        <p class="eyebrow">Software Engineer</p>
-        <h1 id="name">Ja<span class="kern">w</span>wad<br>Kareem<span>.</span></h1>
-        <p class="summary">I build backend systems, APIs, and AI agents that answer calls and support customers.</p>
-        <div class="actions">
-          <a class="pill primary" href="#projects">View projects <svg aria-hidden="true"><use href="#down"/></svg></a>
-          <a class="pill secondary" href="/Jawwad-Kareem-Resume.pdf" download>Résumé <svg aria-hidden="true"><use href="#download"/></svg></a>
-        </div>
-        <div class="social">
-          <a href="https://github.com/syedjawwadkareem" aria-label="GitHub"><svg aria-hidden="true"><use href="#github"/></svg></a>
-          <a href="https://www.linkedin.com/in/jawwad-kareem-07aa63288/" aria-label="LinkedIn"><svg aria-hidden="true"><use href="#linkedin"/></svg></a>
-          <a href="mailto:karimjawwad09@gmail.com" aria-label="Email Jawwad"><svg aria-hidden="true"><use href="#mail"/></svg></a>
-          <span class="location"><svg aria-hidden="true"><use href="#pin"/></svg>Karachi, Pakistan</span>
+    <section class="hero" aria-labelledby="name">
+      <div class="scene">
+        <div class="light"></div>
+        <div class="portrait">
+          <img crossorigin="anonymous" src="/portrait-996.webp" srcset="/portrait-640.webp 640w, /portrait-996.webp 996w, /jawwad.webp 1254w"
+            sizes="(max-width: 700px) min(95vw, 460px), (max-width: 900px) 66vw, (max-width: 1100px) 62vw, min(56vw, 89svh)" alt="Jawwad Kareem" width="1254" height="1254" fetchpriority="high">
         </div>
       </div>
-      <div class="art">
-        <div class="dots"></div>
-        <div class="disc"></div>
-        <div class="portrait">
-          <img src="/jawwad.webp" alt="Jawwad Kareem" width="1254" height="1254" fetchpriority="high">
+      <div class="wrap hero-inner">
+        <div class="intro">
+          <p class="eyebrow"><i class="slashes"></i>Software Engineer</p>
+          <h1 id="name">Ja<span class="kern">w</span>wad<br>Kareem<span>.</span></h1>
+          <p class="summary">I build backend systems, APIs, and AI agents that answer calls and support customers.</p>
+          <div class="actions">
+            <a class="pill primary" href="#projects">Explore work <svg aria-hidden="true"><use href="#down"/></svg></a>
+            <a class="pill secondary" href="/Jawwad-Kareem-Resume.pdf" download>Résumé <svg aria-hidden="true"><use href="#download"/></svg></a>
+          </div>
         </div>
-        <svg aria-hidden="true" class="ink" viewBox="0 0 560 520">
-          <g fill="currentColor">
-            <path d="M389 72Q410 21 419 23C427 26 406 56 389 72M412 89C426 74 461 50 465 57S439 79 412 89M433 111C451 100 489 94 489 102S457 109 433 111"/>
-          </g>
-          <defs>
-            <clipPath id="round"><circle cx="280" cy="281" r="220"/></clipPath>
-            <path id="orbit" d="M61 291C-40 397 55 452 308 376C485 323 604 209 487 204" fill="none"/>
-          </defs>
-          <g stroke="var(--blue)" stroke-width="2">
-            <use href="#orbit"/>
-            <use href="#orbit" stroke="#fff" clip-path="url(#round)"/>
-          </g>
-          <path fill="var(--blue)" d="M73 367Q76 410 116 411Q76 414 73 456Q69 414 30 411Q69 408 73 367Z"/>
-        </svg>
+        <div class="hero-bottom">
+          <div class="social">
+            <a href="https://github.com/syedjawwadkareem" aria-label="GitHub"><svg aria-hidden="true"><use href="#github"/></svg></a>
+            <a href="https://www.linkedin.com/in/jawwad-kareem-07aa63288/" aria-label="LinkedIn"><svg aria-hidden="true"><use href="#linkedin"/></svg></a>
+            <a href="mailto:karimjawwad09@gmail.com" aria-label="Email Jawwad"><svg aria-hidden="true"><use href="#mail"/></svg></a>
+          </div>
+          <div class="location"><svg aria-hidden="true"><use href="#pin"/></svg>Karachi, PK <time></time></div>
+          <a class="scroll" href="#projects" aria-label="Scroll to selected work"><span>Scroll to explore</span><i><svg aria-hidden="true"><use href="#down"/></svg></i></a>
+        </div>
       </div>
     </section>
 
     <section class="wrap section" id="projects" aria-labelledby="projects-heading">
       <div class="section-bar">
-        <h2 id="projects-heading">Selected projects<sup>(04)</sup></h2>
+        <h2 id="projects-heading">Selected work<span>.</span></h2>
         <div class="switcher" role="group" aria-label="Project view">
-          <button aria-label="Grid view" data-view="grid" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></button>
-          <button aria-label="List view" data-view="list" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16"/></svg></button>
+          <button aria-label="Grid view" data-view="grid" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></button>
+          <button aria-label="List view" data-view="list" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16"/></svg></button>
         </div>
       </div>
-      <div class="projects" data-layout="grid"></div>
+      <div class="projects" data-layout="list">
+        <button class="preview" aria-haspopup="dialog" tabindex="-1"></button>
+        <div class="project-list"></div>
+      </div>
     </section>
 
     <section class="wrap section split" id="experience" aria-labelledby="jobs-heading">
-      <h2 id="jobs-heading">Experience</h2>
+      <div class="section-intro">
+        <h2 id="jobs-heading">Experience<span>.</span></h2>
+        <a class="inline-link" href="/Jawwad-Kareem-Resume.pdf" download>Download résumé <svg aria-hidden="true"><use href="#download"/></svg></a>
+      </div>
       <div class="jobs">
         <article>
           <p class="dates">Apr 2025 — Present</p>
@@ -115,10 +113,13 @@
     </section>
 
     <section class="wrap section split" id="about" aria-labelledby="about-heading">
-      <h2 id="about-heading">About me</h2>
+      <div class="section-intro">
+        <h2 id="about-heading">About me<span>.</span></h2>
+        <p class="degree">BE Computer Systems Engineering<br><span>NED University · 2021 – 2025</span></p>
+      </div>
       <div class="bio">
         <p>I’m a software engineer based in Karachi, Pakistan. I work on the parts of an application you rarely see, from how it stores data to what happens after a customer hangs up the phone.</p>
-        <p>I studied Computer Systems Engineering at NED University of Engineering &amp; Technology, where my final year project brought Urdu language services together in one web app.</p>
+        <p>At NED University of Engineering &amp; Technology, I worked on making Urdu language tools accessible in one web app. Today I build APIs for mobile and web products, and connect phone systems to language models.</p>
         <dl>
           <dt>Backend</dt><dd>Node.js, Express, NestJS, Prisma</dd>
           <dt>Databases</dt><dd>PostgreSQL, MySQL, MongoDB</dd>
@@ -131,6 +132,7 @@
 
   <footer id="contact">
     <div class="wrap">
+      <p class="eyebrow"><i class="slashes"></i>Get in touch</p>
       <h2>Let’s talk<span>.</span></h2>
       <div class="email">
         <a href="mailto:karimjawwad09@gmail.com">karimjawwad09@gmail.com <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
@@ -139,6 +141,11 @@
       </div>
       <div class="credits">
         <span>© <span id="year"></span> Jawwad Kareem</span>
+        <div class="social">
+          <a href="https://github.com/syedjawwadkareem" aria-label="GitHub"><svg aria-hidden="true"><use href="#github"/></svg></a>
+          <a href="https://www.linkedin.com/in/jawwad-kareem-07aa63288/" aria-label="LinkedIn"><svg aria-hidden="true"><use href="#linkedin"/></svg></a>
+          <a href="mailto:karimjawwad09@gmail.com" aria-label="Email Jawwad"><svg aria-hidden="true"><use href="#mail"/></svg></a>
+          </div>
         <a href="#home">Back to top <svg aria-hidden="true"><use href="#down"/></svg></a>
       </div>
     </div>
@@ -151,6 +158,7 @@
       <h2 id="project-title"></h2>
       <p class="description"></p>
       <ul class="tags"></ul>
+      <button class="next">Next project <svg aria-hidden="true"><use href="#down"/></svg></button>
     </div>
   </dialog>
 </body>
