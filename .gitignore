@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.vercel/
+tmp/
+.env*
+*.local
+profile.jpg
+Resume.pdf
