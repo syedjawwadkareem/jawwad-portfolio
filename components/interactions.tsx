@@ -85,10 +85,25 @@ export function Interactions({children, mailEnabled}: {children:ReactNode, mailE
   const [theme, setTheme] = useState('dark')
   const draft = useRef({name:'',email:'',message:''})
   function toggleTheme() {
-    const next = theme === 'dark' ? 'light' : 'dark'
-    document.documentElement.dataset.theme = next
-    setTheme(next)
-    try {localStorage.setItem('jk-theme', next)} catch {}
+    const root = document.documentElement
+    function change() {
+      const next = root.dataset.theme === 'light' ? 'dark' : 'light'
+      root.dataset.theme = next
+      setTheme(next)
+      try {localStorage.setItem('jk-theme', next)} catch {}
+    }
+    const button = document.getElementById('theme')
+    if (!button || !document.startViewTransition || matchMedia('(prefers-reduced-motion:reduce)').matches) {
+      change()
+      return
+    }
+    const box = button.getBoundingClientRect()
+    const x = box.left + box.width/2
+    const y = box.top + box.height/2
+    const radius = Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))
+    root.style.setProperty('--origin',x+'px '+y+'px')
+    root.style.setProperty('--radius',Math.ceil(radius)+'px')
+    document.startViewTransition(change)
   }
   useEffect(() => {
     setTheme(document.documentElement.dataset.theme || 'dark')

@@ -12,6 +12,7 @@ export function Gallery() {
   const [layout,setLayout] = useState<Layout>('list')
   const [selected,select] = useState(0)
   const [slide, setSlide] = useState(0)
+  const cursor = useRef<HTMLSpanElement>(null)
   const list = useRef<HTMLDivElement>(null)
   const slides = useRef<HTMLAnchorElement[]>([])
 
@@ -35,6 +36,14 @@ export function Gallery() {
       resize.disconnect()
     }
   },[])
+  function follow(event: React.PointerEvent<HTMLButtonElement>) {
+    if (event.pointerType !== 'mouse' || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const rect = event.currentTarget.getBoundingClientRect()
+    const x = Math.max(72, Math.min(rect.width-72, event.clientX-rect.left))
+    const y = Math.max(30, Math.min(rect.height-65, event.clientY-rect.top))
+    cursor.current!.style.translate = `calc(${x}px - 50%) calc(${y}px - 50%)`
+  }
+
   return <section className="wrap section" id="projects" aria-labelledby="projects-heading">
     <div className="section-bar">
       <h2 id="projects-heading">Selected work<span>.</span></h2>
@@ -46,14 +55,20 @@ export function Gallery() {
       </div>
     </div>
     <div className="projects" data-layout={layout}>
-      <button className="preview" aria-label={'Open '+projects[selected].title} aria-haspopup="dialog" tabIndex={-1} onClick={()=>open(selected)}>
+      <button className="preview" onPointerMove={follow} aria-label={'Open '+projects[selected].title} aria-haspopup="dialog" tabIndex={-1} onClick={()=>open(selected)}>
         {projects.map(({index})=><Cover key={index} index={index} selected={selected===index}/>)}
-        <span className="frame-count" aria-hidden key={selected}>0{selected+1} / 04</span>
+        <span className="frame-count" aria-hidden>
+          <span className="reel"><span style={{translate:'0 -'+selected+'em'}}>
+            {projects.map(({index})=><span key={index}>0{index+1}</span>)}
+          </span></span>
+          / 0{projects.length}
+        </span>
+        <span ref={cursor} className="view-project" aria-hidden>View project <ArrowUpRight/></span>
       </button>
       <div ref={list} className="project-list">
         {projects.map(({title,type,index,slug})=><a
           href={'/work/'+slug} key={slug} ref={el=>{if (el) slides.current[index]=el}}
-          className={'project'+(selected===index?' selected':'')}
+          data-current={slide===index} className={'project'+(selected===index?' selected':'')}
           aria-haspopup="dialog" onFocus={()=>select(index)} onPointerEnter={()=>select(index)}
           onClick={event=>{
             if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return

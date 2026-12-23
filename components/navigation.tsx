@@ -2,7 +2,7 @@
 
 import Image from 'next/image'
 import { ArrowUpRight, Command, Moon, Sun } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { pages } from '@/lib/profile'
 import { useControls } from './controls'
 
@@ -42,6 +42,27 @@ export function Navigation() {
     document.addEventListener('click', close)
     return () => document.removeEventListener('click', close)
   }, [menu])
+  useLayoutEffect(() => {
+    const links = nav.current!
+    const desktop = matchMedia('(min-width:701px)')
+    function position() {
+      const target = links.querySelector<HTMLElement>('a:focus-visible, a:hover')
+        ?? links.querySelector<HTMLElement>('[aria-current]')
+      if (!desktop.matches || !target) return
+      links.dataset.tracking = ''
+      links.style.setProperty('--left',target.offsetLeft+'px')
+      links.style.setProperty('--width',target.offsetWidth+'px')
+    }
+    const observer = new ResizeObserver(position)
+    links.querySelectorAll('a').forEach(a => observer.observe(a))
+    const events = ['pointerover','pointerleave','focusin','focusout']
+    events.forEach(name => links.addEventListener(name,position))
+    position()
+    return () => {
+      observer.disconnect()
+      events.forEach(name => links.removeEventListener(name,position))
+    }
+  }, [selected])
   const themeLabel = 'Switch to ' + (theme === 'dark' ? 'light' : 'dark') + ' mode'
   return <header className={scrolled ? 'scrolled' : ''} onKeyDown={e=>{
     if (e.key === 'Escape' && menu) {setMenu(false); button.current?.focus()}
@@ -60,7 +81,7 @@ export function Navigation() {
           <Sun className="sun" aria-hidden /><Moon className="moon" aria-hidden />
         </button>
       </div>
-      <a className="pill talk" href="#contact">Let’s talk <ArrowUpRight aria-hidden /></a>
+      <a className="pill talk" href="#contact"><span className="roll">Let’s talk</span> <ArrowUpRight aria-hidden /></a>
       <button id="menu" ref={button} aria-label="Toggle navigation" aria-controls="navigation" aria-expanded={menu} onClick={()=>setMenu(!menu)}>
         <span/><span/>
       </button>

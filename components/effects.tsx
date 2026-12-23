@@ -26,24 +26,51 @@ export function Clock() {
 function portraitLoader({width}: {width:number}) {
   return width <= 640 ? '/portrait-640.webp' : width <= 996 ? '/portrait-996.webp' : '/jawwad.webp'
 }
+
+// Two fans of light follow the diagonal in the portrait background.
+function Signal() {
+  return <svg aria-hidden className="ink signal" viewBox="0 0 1200 720" preserveAspectRatio="none">
+    <defs>
+      <linearGradient id="strand" gradientUnits="userSpaceOnUse" x1="400" x2="1240">
+        <stop stopColor="#ff5b15" stopOpacity="0"/>
+        <stop offset=".28" stopColor="#ff9f55"/>
+        <stop offset=".58" stopColor="#ffcf92"/>
+        <stop offset=".84" stopColor="#fff3c1"/>
+        <stop offset="1" stopColor="#ff7b35" stopOpacity=".15"/>
+      </linearGradient>
+    </defs>
+    {[false,true].map(upper=><g key={String(upper)}>
+      {Array.from({length:13}, (_,i) => {
+        const d = upper
+          ? `M360 710 C${530+i*7} ${584-i*21} 810 ${420+i*9} 940 228 S${960+i*26} 64 1270 -110`
+          : `M430 800 C600 ${460+i*18} 762 ${563-i*15} 996 357 S1170 ${116+i*23} 1350 80`
+        return <path key={i} d={d} opacity={(15+i*2)/100}/>
+      })}
+      <path className="spark" pathLength="1" d={upper
+        ? 'M360 710 C586 416 810 492 940 228 S1168 64 1270 -110'
+        : 'M430 800 C600 532 762 503 996 357 S1170 208 1350 80'}/>
+    </g>)}
+  </svg>
+}
+
 export function Portrait() {
-  const light = useRef<HTMLDivElement>(null)
+  const sceneRef = useRef<HTMLDivElement>(null)
   useEffect(() => {
-    const beam = light.current!
-    const hero = beam.closest('section')!
+    const scene = sceneRef.current!
+    const hero = scene.closest('section')!
     const media = matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)')
     function move(e: PointerEvent) {
       if (!media.matches) return
-      beam.style.setProperty('--x', (e.clientX / innerWidth - .5) * 42 + 'px')
-      beam.style.setProperty('--y', (e.clientY / innerHeight - .5) * 30 + 'px')
+      scene.style.setProperty('--x', (e.clientX / innerWidth - .5) * 42 + 'px')
+      scene.style.setProperty('--y', (e.clientY / innerHeight - .5) * 30 + 'px')
     }
     function reset() {
-      beam.style.removeProperty('--x')
-      beam.style.removeProperty('--y')
+      scene.style.removeProperty('--x')
+      scene.style.removeProperty('--y')
     }
     const visibility = new IntersectionObserver(([entry]) => {
       hero.classList.toggle('offscreen', !entry.isIntersecting)
-    })
+    }, {rootMargin:'-82px 0px 0px'})
     visibility.observe(hero)
     hero.addEventListener('pointermove', move)
     hero.addEventListener('pointerleave', reset)
@@ -53,13 +80,9 @@ export function Portrait() {
       hero.removeEventListener('pointerleave', reset)
     }
   }, [])
-  return <div className="scene">
-    <div className="light" ref={light}>
-      <svg aria-hidden className="ink trails" viewBox="0 0 1200 720" preserveAspectRatio="none">
-        <path pathLength="1" d="M380 794 Q492 492 811 335 T1330 -72" />
-        <path pathLength="1" d="M401 813 Q525 514 868 330 T1317 -42" />
-        <path pathLength="1" d="M370 758 Q545 451 851 265 T1294 -61" />
-      </svg>
+  return <div className="scene" ref={sceneRef}>
+    <div className="light">
+      <Signal />
     </div>
     <div className="portrait">
       <Image loader={portraitLoader} src="/jawwad.webp" width={1254} height={1254} alt="Jawwad Kareem"
@@ -82,14 +105,14 @@ export function Choreography() {
         observer.unobserve(target)
         if (reduced.matches) continue
         target.classList.add('arrived')
-        const children = target.querySelectorAll<HTMLElement>('.project, .dates, h3, .company, .company + p')
+        const children = target.querySelectorAll<HTMLElement>('.project, .dates, h3, .company, .company + p, .bio > p, .toolkit')
         children.forEach((child,i) => {
           animate(child, {opacity:[0.15,1], transform:['translateY(18px)','translateY(0)']},
             {duration:.53, delay:i*.068, ease:[.2,.72,.18,1]})
         })
       }
     }, {rootMargin: '0px 0px -4%'})
-    document.querySelectorAll('.section h2, .jobs article, footer h2, .project-list').forEach(el => observer.observe(el))
+    document.querySelectorAll('.section h2, .jobs article, footer h2, .project-list, .bio').forEach(el => observer.observe(el))
     document.querySelectorAll<HTMLElement>('.pill').forEach(button => {
       button.addEventListener('pointermove', event => {
         if (!pointer.matches || reduced.matches) return

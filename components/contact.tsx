@@ -95,7 +95,7 @@ export function Footer() {
         <button className="copy" aria-label="Copy email address" onClick={copy}>{notice==='Email copied'?<Check/>:<Copy/>}</button>
         <span role="status">{notice}</span>
       </div>
-      <button className="pill primary write" aria-haspopup="dialog" onClick={()=>open('compose')}>Write a message <ArrowUpRight aria-hidden/></button>
+      <button className="pill primary write" aria-haspopup="dialog" onClick={()=>open('compose')}><span className="roll">Write a message</span> <ArrowUpRight aria-hidden/></button>
       <div className="credits">
         <span>© {new Date().getFullYear()} Jawwad Kareem</span>
         <Social />

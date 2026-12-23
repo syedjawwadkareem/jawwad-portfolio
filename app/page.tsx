@@ -20,11 +20,20 @@ export default function Home() {
         <div className="wrap hero-inner">
           <div className="intro">
             <p className="eyebrow"><i className="slashes" />Software Engineer</p>
-            <h1 id="name"><span className="line">Ja<span className="kern">w</span>wad</span><br/><span className="line">Kareem<span>.</span></span></h1>
+            <h1 id="name" aria-label="Jawwad Kareem">
+              {['Jawwad','Kareem.'].map(word =>
+                <span className="line" key={word} aria-hidden>
+                  {Array.from(word, (letter,i) =>
+                    <span key={i} className={letter==='.'?'period':word==='Jawwad' && i===2?'kern':undefined}
+                      style={{animationDelay:(i*36 + (word==='Jawwad'?0:115))+'ms'}}>{letter}</span>
+                  )}
+                </span>
+              )}
+            </h1>
             <p className="summary">I build backend systems, automate workflows, and develop AI agents for voice and chat.</p>
             <div className="actions">
-              <a className="pill primary" href="#projects">Explore work <ArrowDown aria-hidden /></a>
-              <a className="pill secondary" href={resume} download>Résumé <Download aria-hidden /></a>
+              <a className="pill primary" href="#projects"><span className="roll">Explore work</span> <ArrowDown aria-hidden /></a>
+              <a className="pill secondary" href={resume} download><span className="roll">Résumé</span> <Download aria-hidden /></a>
             </div>
           </div>
           <div className="hero-bottom">

@@ -44,6 +44,6 @@ export function Toolkit() {
         {label}
       </button>)}
     </div>
-    <p className="tech-note" aria-live="polite">{items[selected][2]}</p>
+    <p className="tech-note" aria-live="polite"><span key={items[selected][0]}>{items[selected][2]}</span></p>
   </div>
 }
