@@ -8,9 +8,13 @@ import { Toolkit } from '@/components/toolkit'
 import { Activity } from '@/components/activity'
 import { Footer } from '@/components/contact'
 import { github, resume } from '@/lib/profile'
+import { pageMetadata, structuredData } from '@/lib/seo'
+
+export const metadata = pageMetadata()
 
 export default function Home() {
   return <Interactions mailEnabled={Boolean(process.env.RESEND_API_KEY && process.env.CONTACT_FROM)}>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{__html:structuredData()}} />
     <BrandIcons />
     <a className="skip" href="#projects">Skip to projects</a>
     <Navigation />
@@ -26,7 +30,7 @@ export default function Home() {
                   {Array.from(word, (letter,i) =>
                     <span key={i} className={letter==='.'?'period':word==='Jawwad' && i===2?'kern':undefined}
                       style={{animationDelay:(i*36 + (word==='Jawwad'?0:115))+'ms'}}>{letter}</span>
-                  )}
+                  )}{word==='Jawwad' && ' '}
                 </span>
               )}
             </h1>
@@ -71,7 +75,7 @@ export default function Home() {
           <p className="degree">BE Computer Systems Engineering<br/><span>NED University · 2021 – 2025</span></p>
         </div>
         <div className="bio">
-          <p>I’m a software engineer based in Karachi, Pakistan. I work on the parts of an application you rarely see, from how it stores data to what happens after a customer hangs up the phone.</p>
+          <p>I’m Jawwad Kareem, a software engineer based in Karachi, Pakistan. I build backend systems with Node.js and NestJS, from the APIs that store vehicle listings to the services that follow up after a phone call.</p>
           <p>At NED University of Engineering &amp; Technology, I worked on making Urdu language tools accessible in one web app. Today I build APIs for mobile and web products, and connect phone systems to language models.</p>
           <Toolkit />
         </div>

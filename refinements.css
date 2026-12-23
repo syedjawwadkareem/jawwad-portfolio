@@ -66,7 +66,13 @@ header .progress {
 #project-title:focus { outline: none; }
 .problem { margin-block: 12px; font-size: 1.125rem; }
 .flow { margin-top: 26px; }
-.flow h3 { font-size: 21px; }
+.flow h3, .flow h2 { font-size: 21px; letter-spacing: -.03em; }
+.case-content .nodes button { display:flex; flex-direction:column; text-align:left; padding:16px; font-size:16px; }
+.step-detail { display:block; margin-top:8px; color:var(--muted); font-size:15px; line-height:1.5; }
+@media (max-width:700px) {
+  .case-content .nodes { grid-template-columns:1fr; }
+  .case-content .nodes button::after { display:none; }
+}
 .nodes { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 22px; margin: 16px 0; }
 .nodes button {
   position: relative;

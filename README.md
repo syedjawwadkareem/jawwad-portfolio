@@ -20,8 +20,16 @@ The remote is [syedjawwadkareem/jawwad-portfolio](https://github.com/syedjawwadk
 
 1. Push the local main branch with `git push -u origin main`.
 2. [Import the repository](https://vercel.com/new) with the repository root as the project directory. Select Next.js and leave the build and output overrides empty. Remove any old Vite or `dist` override if reusing a project.
-3. Optionally set `SITE_URL` to the full public origin of a custom domain for social metadata. Otherwise the build uses the Vercel deployment environment.
+3. The canonical origin defaults to `https://jawwad-portfolio-eight.vercel.app`. If you connect a custom domain, set `SITE_URL` to its full HTTPS origin and redirect the old domain to it.
 4. Deploy. The website works with no mail credentials.
+
+## Google Search
+
+The homepage and all four case studies share the same public origin in their canonical links, social metadata, JSON-LD and sitemap. The sitemap and crawler instructions are generated at build time.
+
+1. Add the public URL as a URL-prefix property in [Google Search Console](https://search.google.com/search-console/).
+2. For HTML tag verification, set `GOOGLE_SITE_VERIFICATION` in Vercel to the tag’s `content` value only. Redeploy, then select Verify.
+3. Submit `sitemap.xml` in Sitemaps and use URL Inspection to check the homepage. Monitor indexing and search queries in Search Console.
 
 ## Contact delivery
 

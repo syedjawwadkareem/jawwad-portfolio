@@ -35,6 +35,7 @@ export default function Study({index,onNext}:{index:number,onNext?:()=>void}) {
     setPlayback(playing ? 'Resume' : 'Pause')
   }
   const Heading = onNext ? 'h2' : 'h1'
+  const Subheading = onNext ? 'h3' : 'h2'
   return <>
     <Cover index={index}/>
     <div className="details">
@@ -43,14 +44,16 @@ export default function Study({index,onNext}:{index:number,onNext?:()=>void}) {
       <p className="problem">{project.problem}</p>
       <p className="description">{project.description}</p>
       <div className="flow">
-        <h3>How it works</h3>
+        <Subheading>How it works</Subheading>
         <div className="nodes" role="group" aria-label="Explore the system">
-          {project.steps.map(([label],i)=><button key={label} aria-pressed={step===i} onClick={()=>{
+          {project.steps.map(([label,detail],i)=><button key={label} aria-pressed={step===i} onClick={()=>{
             setPlayback('Play from here')
             select(i)
-          }}><small>0{i+1}</small>{label}</button>)}
+          }}><small>0{i+1}</small>{label}
+            {!onNext && <span className="step-detail">{detail}</span>}
+          </button>)}
         </div>
-        <p aria-live="polite"><span className="step-text" key={step}>{project.steps[step][1]}</span></p>
+        {onNext && <p aria-live="polite"><span className="step-text" key={step}>{project.steps[step][1]}</span></p>}
       </div>
       {index===0 && <div className={'demo'+(playing?' playing':'')}>
         <div>

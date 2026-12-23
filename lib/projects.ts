@@ -2,6 +2,8 @@ const summaries = [
   {
     slug: 'mia-tradie',
     title: 'Mia Tradie',
+    focus: 'AI Voice Agent',
+    summary: 'How Jawwad Kareem built an AI voice agent with Asterisk and SIP to answer calls for trades businesses and follow up by SMS or email.',
     type: 'AI telephony platform',
     dates: 'Feb 2026 — Jun 2026',
     description: 'I built a voice platform that answers customer calls and follows up by text or email. Asterisk and SIP handle the telephone connection, while a language model handles the conversation.',
@@ -10,6 +12,8 @@ const summaries = [
   {
     slug: 'flyingkiwi',
     title: 'FlyingKiwi',
+    focus: 'Telecom Support Chatbot',
+    summary: 'Explore the AI support chatbot Jawwad Kareem built for a mobile network provider using Octane, from subscriber questions to focused service answers.',
     type: 'AI customer support chatbot',
     dates: 'Nov 2025 — Feb 2026',
     description: 'I developed and maintained a support chatbot for a mobile network provider connected to Octane. I focused on keeping answers short and specific to the customer’s mobile service question.',
@@ -18,6 +22,8 @@ const summaries = [
   {
     slug: 'collector-car-depot',
     title: 'CollectorCarDepot',
+    focus: 'NestJS Marketplace API',
+    summary: 'How Jawwad Kareem built a classic car marketplace with a NestJS API, MongoDB vehicle records, Mongoose models and a React interface for editors.',
     type: 'Classic car marketplace',
     dates: 'Sep 2025 — Oct 2025',
     description: 'I built a marketplace for classic cars, with a React content management system for managing listings. I used NestJS for the backend and Mongoose to model vehicle data in MongoDB.',
@@ -26,6 +32,8 @@ const summaries = [
   {
     slug: 'urdu-language-services',
     title: 'Urdu Language Services',
+    focus: 'Node.js and Angular',
+    summary: 'Jawwad Kareem’s final year project at NED University brings Urdu language tools into one web app using Angular, Node.js and Sequelize.',
     type: 'Final year project',
     dates: 'Oct 2024 — Jun 2025',
     description: 'For my final year at NED University, I brought Urdu language services together in a single web application. I used Angular for the interface and Node.js with Sequelize for the backend and database access.',

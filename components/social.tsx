@@ -1,5 +1,5 @@
 import { Mail } from 'lucide-react'
-import { email, github } from '@/lib/profile'
+import { email, github, linkedin } from '@/lib/profile'
 
 export function BrandIcons() {
   return <svg className="symbols" aria-hidden="true">
@@ -15,7 +15,7 @@ export function BrandIcons() {
 export function Social() {
   return <div className="social">
     <a href={github} aria-label="GitHub"><svg aria-hidden><use href="#github" /></svg></a>
-    <a href="https://www.linkedin.com/in/jawwad-kareem-07aa63288/" aria-label="LinkedIn"><svg aria-hidden><use href="#linkedin" /></svg></a>
+    <a href={linkedin} aria-label="LinkedIn"><svg aria-hidden><use href="#linkedin" /></svg></a>
     <a href={'mailto:' + email} aria-label="Email Jawwad"><Mail aria-hidden /></a>
   </div>
 }
