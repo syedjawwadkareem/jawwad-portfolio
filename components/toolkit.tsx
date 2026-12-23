@@ -1,6 +1,9 @@
+'use client'
+
+import {useState} from 'react'
 import {siNodedotjs, siNestjs, siExpress, siJavascript, siPrisma, siMongodb, siPostgresql, siMysql, siAsterisk, siDocker, siNginx, siPm2} from 'simple-icons/icons'
 
-const groups = {
+const groups: Record<string, [string, {path:string} | null, string][]> = {
   Backend: [
     ['Node.js', siNodedotjs, 'JavaScript services and the backend of my Urdu language platform.'],
     ['NestJS', siNestjs, 'Structured APIs for listing classic cars on CollectorCarDepot.'],
@@ -27,31 +30,20 @@ const groups = {
   ],
 }
 
-const categories = document.querySelector('.categories')
-const grid = document.querySelector('.technologies')
-const note = document.querySelector('.tech-note')
-function choose(group, target) {
-  for (const button of group.children) button.setAttribute('aria-pressed', button === target)
+export function Toolkit() {
+  const [category,setCategory] = useState('Backend')
+  const [selected,select] = useState(0)
+  const items = groups[category]
+  return <div className="toolkit" id="toolkit" aria-label="Technology stack">
+    <div className="categories" role="group" aria-label="Filter technologies">
+      {Object.keys(groups).map(name=><button key={name} aria-pressed={category===name} onClick={()=>{setCategory(name); select(0)}}>{name}</button>)}
+    </div>
+    <div className="technologies">
+      {items.map(([label,icon],i)=><button aria-pressed={selected===i} key={label} onClick={()=>select(i)}>
+        {icon ? <svg aria-hidden viewBox="0 0 24 24"><path d={icon.path}/></svg> : <b aria-hidden>{label==='OpenAI'?'AI':label}</b>}
+        {label}
+      </button>)}
+    </div>
+    <p className="tech-note" aria-live="polite">{items[selected][2]}</p>
+  </div>
 }
-for (const [name, items] of Object.entries(groups)) {
-  const category = document.createElement('button')
-  category.textContent = name
-  categories.append(category)
-  category.onclick = () => {
-    choose(categories, category)
-    grid.replaceChildren()
-    for (const [label, icon, usage] of items) {
-      const button = document.createElement('button')
-      button.innerHTML = icon ? `<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${icon.path}"/></svg>` :
-        `<b aria-hidden="true">${label === 'OpenAI' ? 'AI' : label}</b>`
-      button.append(label)
-      button.onclick = () => {
-        choose(grid, button)
-        note.textContent = usage
-      }
-      grid.append(button)
-    }
-    grid.firstElementChild.click()
-  }
-}
-categories.firstElementChild.click()

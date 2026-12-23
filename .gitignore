@@ -6,3 +6,7 @@ tmp/
 *.local
 profile.jpg
 Resume.pdf
+.next/
+next-env.d.ts
+*.tsbuildinfo
+out/

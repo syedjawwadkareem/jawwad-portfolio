@@ -3,3 +3,6 @@ profile.jpg
 Resume.pdf
 dist/
 node_modules/
+.next/
+*.tsbuildinfo
+.env*

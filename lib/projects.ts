@@ -1,3 +1,38 @@
+const summaries = [
+  {
+    slug: 'mia-tradie',
+    title: 'Mia Tradie',
+    type: 'AI telephony platform',
+    dates: 'Feb 2026 — Jun 2026',
+    description: 'I built a voice platform that answers customer calls and follows up by text or email. Asterisk and SIP handle the telephone connection, while a language model handles the conversation.',
+    stack: ['Asterisk', 'SIP', 'LLMs', 'SMS', 'Email'],
+  },
+  {
+    slug: 'flyingkiwi',
+    title: 'FlyingKiwi',
+    type: 'AI customer support chatbot',
+    dates: 'Nov 2025 — Feb 2026',
+    description: 'I developed and maintained a support chatbot for a mobile network provider connected to Octane. I focused on keeping answers short and specific to the customer’s mobile service question.',
+    stack: ['Conversational AI', 'Octane', 'Telecom'],
+  },
+  {
+    slug: 'collector-car-depot',
+    title: 'CollectorCarDepot',
+    type: 'Classic car marketplace',
+    dates: 'Sep 2025 — Oct 2025',
+    description: 'I built a marketplace for classic cars, with a React content management system for managing listings. I used NestJS for the backend and Mongoose to model vehicle data in MongoDB.',
+    stack: ['NestJS', 'MongoDB', 'Mongoose', 'React'],
+  },
+  {
+    slug: 'urdu-language-services',
+    title: 'Urdu Language Services',
+    type: 'Final year project',
+    dates: 'Oct 2024 — Jun 2025',
+    description: 'For my final year at NED University, I brought Urdu language services together in a single web application. I used Angular for the interface and Node.js with Sequelize for the backend and database access.',
+    stack: ['Node.js', 'Angular', 'Sequelize'],
+  },
+]
+
 const studies = [
   {
     problem: 'A customer calls a trades business while the team is out on a job. The call needs an answer and a way to follow up.',
@@ -31,64 +66,14 @@ const studies = [
       ['Sequelize', 'The data layer uses Sequelize models to keep database operations separate from the service logic.'],
     ],
   },
-]
+] as const
 
-const script = [
+export const script = [
   'Caller · “Can I arrange a repair for Friday?”',
   'Voice agent · “I can pass that on. Can we text you at this number?”',
   'SMS · “We received your request for Friday and will confirm a time.”',
 ]
 
-let timer
-export function stopDemo() {
-  clearInterval(timer)
-}
 
-export function renderStudy(dialog, index) {
-  stopDemo()
-  const {problem, steps} = studies[index]
-  dialog.querySelector('.problem').textContent = problem
-  const flow = dialog.querySelector('.flow')
-  flow.innerHTML = `<h3>How it works</h3>
-    <div class="nodes" role="group" aria-label="Explore the system">
-      ${steps.map(([label], i) => `<button><small>0${i + 1}</small>${label}</button>`).join('')}
-    </div><p aria-live="polite"></p>`
-  const demo = dialog.querySelector('.demo')
-  demo.replaceChildren()
-  const buttons = flow.querySelectorAll('button')
-  let step = 0
-  function select(i) {
-    step = i
-    buttons.forEach((b, n) => b.setAttribute('aria-pressed', n === i))
-    flow.querySelector('p').textContent = steps[i][1]
-    if (!index) demo.querySelector('p').textContent = script[i]
-  }
-  buttons.forEach((button, i) => button.addEventListener('click', () => {
-    if (!index) pause('Play from here')
-    select(i)
-  }))
-  if (index) return select(0)
-
-  demo.innerHTML = `<div><button>Play example</button>
-    <div class="wave" aria-hidden="true">${Array.from({length: 36}, (_, i) =>
-      `<i style="--level:${Math.round(16 + Math.abs(Math.sin(i * 1.3) * Math.sin(i * .27)) * 84)}%;--delay:-${i * 97}ms"></i>`).join('')}</div></div>
-    <p></p><small>Simulated call · No audio</small>`
-  const play = demo.querySelector('button')
-  function pause(label) {
-    stopDemo()
-    demo.classList.remove('playing')
-    play.textContent = label
-  }
-  demo.classList.remove('playing')
-  play.addEventListener('click', () => {
-    if (demo.classList.contains('playing')) return pause('Resume')
-    if (play.textContent === 'Replay') select(0)
-    play.textContent = 'Pause'
-    demo.classList.add('playing')
-    timer = setInterval(() => {
-      if (step === steps.length - 1) pause('Replay')
-      else select(step + 1)
-    }, 3900)
-  })
-  select(0)
-}
+export const projects = summaries.map((item, index) => ({...item, ...studies[index], index}))
+export type Project = typeof projects[number]

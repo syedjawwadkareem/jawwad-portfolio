@@ -1,39 +1,39 @@
-# Jawwad Kareem
+# Jawwad Kareem · Portfolio
 
-A responsive, single-page portfolio built with HTML, CSS, JavaScript and Vite. The site serves its fonts, portrait, project artwork and résumé locally.
+Next.js App Router, React and TypeScript. The homepage and four shareable project pages are prerendered. The optional contact endpoint runs on the server. Layout and typography use Tailwind CSS, custom CSS, Lucide icons, and locally hosted Geist fonts. Motion's small animation API handles scroll sequences.
 
-## Run the site
+## Development
 
-Use Node.js 22.14 or newer in the Node 22 series. From the repository root, run `npm ci` and `npm run dev`.
+Use Node.js 22.14 or a newer compatible release and npm. Install dependencies with `npm ci`, then start the development server with `npm run dev`.
 
-To test the production version, run `npm run build` followed by `npm run preview`.
+| Command | Purpose |
+| --- | --- |
+| `npm run typecheck` | Check TypeScript |
+| `npm test` | Check the contact route with mocked email delivery |
+| `npm run build` | Generate the production build in `.next` |
+| `npm start` | Serve the production build |
+| `npm run preview` | Serve the production build at [127.0.0.1:4173](http://127.0.0.1:4173) |
 
 ## Deploy to Vercel
 
-The GitHub remote is [syedjawwadkareem/jawwad-portfolio](https://github.com/syedjawwadkareem/jawwad-portfolio). Before publishing, check the contact details in the downloadable PDF, which includes a phone number.
+The remote is [syedjawwadkareem/jawwad-portfolio](https://github.com/syedjawwadkareem/jawwad-portfolio). The résumé in `public` is downloadable and contains a phone number.
 
-1. Push the local commit with `git push -u origin main`.
-2. [Import the repository on Vercel](https://vercel.com/new) using the repository root.
-3. Use the settings in `vercel.json` and deploy. Vite builds the static site into `dist` with `npm run build`. Vercel also serves the optional function in `api/contact.js`.
+1. Push the local main branch with `git push -u origin main`.
+2. [Import the repository](https://vercel.com/new) with the repository root as the project directory. Select Next.js and leave the build and output overrides empty. Remove any old Vite or `dist` override if reusing a project.
+3. Optionally set `SITE_URL` to the full public origin of a custom domain for social metadata. Otherwise the build uses the Vercel deployment environment.
+4. Deploy. The website works with no mail credentials.
 
 ## Contact delivery
 
-By default the form opens a draft in the visitor’s email app. To send directly, set both variables in Vercel and redeploy.
+By default the contact form opens an email draft on the visitor’s device. To enable direct delivery, set `RESEND_API_KEY` and `CONTACT_FROM` in Vercel and redeploy. Use a sending key and an address on a verified domain from [Resend](https://resend.com/docs/api-reference/emails/send-email).
 
-- `RESEND_API_KEY` holds the sending key for [Resend](https://resend.com/docs/api-reference/emails/send-email).
-- `CONTACT_FROM` holds a sender on your verified domain, such as `Portfolio <hello@example.com>`.
+The client receives a Boolean indicating whether direct sending is configured. The server uses a fixed recipient in `lib/profile.ts`, a honeypot field and a per-instance throttle. The draft remains available if sending fails. Keep the key server-side.
 
-Keep both server-side. Only the delivery mode is exposed to the browser. The handler sends to a fixed recipient, sets the visitor as the reply address and applies a per-instance throttle. If the provider cannot confirm delivery, visitors can still open a draft. Run `node --test` to check the handler with a mock mail provider. Vite preview alone does not run the function.
+## Content and navigation
 
-## Navigation and data
-
-- Use Ctrl+K or Command+K to search pages, projects and actions. A header button opens the same menu. Theme preference is saved locally.
-- The GitHub section requests public repositories as it approaches the screen. Expanding a repository fetches its latest three commits. A dated list in `activity.js` serves as a fallback.
-- The technology grid in `toolkit.js` loads on demand. Its icons come from Simple Icons. The Geist and Geist Mono font licenses are in `public`.
-
-## Update the site
-
-- Edit the introduction, experience, bio and contact links in `index.html`.
-- Edit the project descriptions, dates and technologies in `main.js`. Keep the diagrams and simulated example in `studies.js` in the same order. The project covers use the four quadrants of `public/projects.webp` in reading order.
-- Replace `public/Jawwad-Kareem-Resume.pdf` to update the download.
-- The full-color transparent portrait is `public/jawwad.webp`. The browser chooses between that file and the smaller `public/portrait-*.webp` versions. Keep the same transparent square crop across sizes. The grayscale effect and warm overlay live in `style.css`. The `public/light-*.webp` files supply the background. The social preview is `public/share.jpg`.
+- Home and experience content live in `app/page.tsx`. Project summaries, steps and the simulated phone conversation live in `lib/projects.ts`. Keep the cover positions consistent with the four quadrants of `public/projects.webp`.
+- Project links open a quick preview. Use the full-page link or open a project in a new tab for a shareable `/work/[slug]` page.
+- Use Ctrl+K or Command+K for quick actions. Light and dark modes persist locally. The site respects the reduced-motion setting.
+- The GitHub panel loads public repositories near the viewport. Each disclosure fetches up to three commits. A dated snapshot supplies the repository list if GitHub is unavailable.
+- Replace `public/Jawwad-Kareem-Resume.pdf` to update the résumé. The transparent portrait uses three local WebP sizes and a Next.js image loader. `public/share.jpg` supplies the social preview.
+- Geist font licenses are in `public`. Technology logos come from Simple Icons.

@@ -1,23 +1,11 @@
-@font-face {
-  font-family: Geist;
-  src: url('@fontsource-variable/geist/files/geist-latin-wght-normal.woff2') format('woff2');
-  font-weight: 100 900;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Geist Mono';
-  src: url('@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2') format('woff2');
-  font-weight: 100 900;
-  font-display: swap;
-}
 :root {
   --accent: #ff652b;
   --ink: #f8f7f4;
   --paper: #090909;
   --muted: #adadaf;
   --rule: #ffffff24;
-  --mono: 500 12px/1.5 'Geist Mono', monospace;
-  font: 430 16px/1.55 Geist, Arial, sans-serif;
+  --mono: 500 12px/1.5 var(--font-code), monospace;
+  font: 430 16px/1.55 var(--font-body), Arial, sans-serif;
   letter-spacing: -.02em;
   color-scheme: dark;
   color: var(--ink);
@@ -424,7 +412,7 @@ footer a { display: inline-flex; align-items: center; gap: .55em; }
   .email { font-size: 16px; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .intro > * { animation: rise .7s cubic-bezier(.2,.7,.2,1) backwards; }
+  .intro > :not(h1) { animation: rise .7s cubic-bezier(.2,.7,.2,1) backwards; }
   .intro h1 { animation-delay: .05s; }
   .intro .summary { animation-delay: .1s; }
   .intro .actions { animation-delay: .15s; }

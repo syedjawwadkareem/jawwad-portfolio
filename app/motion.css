@@ -1,0 +1,50 @@
+h1 .line { display: inline-block; color: inherit; }
+.trails { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events:none; fill:none; stroke:#ffbf86; stroke-width:1; opacity:.55; }
+.trails path { stroke-dasharray:.17 .83; stroke-linecap:round; opacity:0; }
+.frame-count { position:absolute; bottom:18px; left:18px; background:#080808ad; font:var(--mono); color:#fff; padding:7px 13px; border-radius:24px; letter-spacing:.06em; }
+.case-page.wrap { max-width: 850px; }
+.case-content .cover { aspect-ratio:2.1; }
+.case-content .details { padding-inline:0; }
+.case-content h1 { font-size:clamp(28px,7vw,78px); letter-spacing:-.05em; line-height:1.04; overflow-wrap:anywhere; }
+.case-content .problem { font-size:clamp(20px,2vw,28px); line-height:1.35; margin-block:25px; }
+.case-content .description { font-size:18px; }
+.case-content .flow { margin-block:36px; }
+.case-link { display:inline-flex; align-items:center; gap:5px; color:var(--muted); }
+.case-link:hover { color:var(--accent); }
+.step-text { display:block; }
+.project { cursor:pointer; }
+.projects .project .title { transition: translate .38s cubic-bezier(.2,.8,.2,1); }
+#study .details { padding-top:22px; }
+@media (hover:hover) and (min-width:901px) and (prefers-reduced-motion:no-preference) {
+  .project:hover .title { translate: 6px 0; }
+  .project .cover img { transition: scale .65s cubic-bezier(.2,.7,.2,1); }
+  .project:hover .cover img { scale:1.035; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .line { animation: reveal-line .84s cubic-bezier(.18,.8,.2,1) both; }
+  .line:last-child { animation-delay:.1s; }
+  .intro .summary { animation-delay:.19s; }
+  .intro .actions { animation-delay:.26s; }
+  .scene { animation: enter-scene 1.15s cubic-bezier(.2,.6,.2,1) both; }
+  .trails path { animation: transmit 9s ease-in-out .35s infinite; }
+  .trails path:nth-child(2) { animation-delay: .68s; stroke-width:.6; }
+  .trails path:nth-child(3) { animation-delay: 1.2s; stroke-width:.7; }
+  .slashes { animation: slashes .72s ease-out; }
+  .preview .selected img { animation: focus-in .75s cubic-bezier(.2,.7,.2,1); }
+  .frame-count,.case-content,.step-text,#study .details,.repos details[open] div { animation: rise .38s ease-out; }
+  nav.visible { animation: rise .25s ease-out; }
+  .scroll svg { animation: arrow-nudge 4s ease-in-out 2s infinite; }
+  @keyframes reveal-line {
+    from { clip-path:inset(-10% -10% 100%); transform:translateY(.32em); opacity:.25; }
+    to { clip-path:inset(-20% -15% -20%); transform:none; opacity:1; }
+  }
+  @keyframes enter-scene { from { scale:1.04; opacity:.55; } }
+  @keyframes transmit { 0% { stroke-dashoffset:.18; opacity:0; } 9% {opacity:.9;} 32% {opacity:.64;} 44%,100% {stroke-dashoffset:-1; opacity:0;} }
+  @keyframes slashes { from { box-shadow:0 0 var(--accent),0 0 var(--accent); transform:skewX(-22deg) scaleY(.2); } }
+  @keyframes focus-in { from { scale:1.06; } }
+  @keyframes arrow-nudge { 0%,14%,100% {translate:0 0;} 7% {translate:0 4px;} }
+}
+@media (prefers-reduced-motion:reduce) {
+  .projects .project .title { transition:none; }
+}
+.hero.offscreen .trails path, .hero.offscreen .scroll svg { animation-play-state: paused; }
