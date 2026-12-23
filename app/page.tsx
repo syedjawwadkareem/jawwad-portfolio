@@ -1,13 +1,12 @@
-import { Download, ArrowUpRight, ArrowDown, MapPin } from 'lucide-react'
+import { Download, ArrowDown, MapPin } from 'lucide-react'
 import { BrandIcons, Social } from '@/components/social'
 import { Navigation } from '@/components/navigation'
 import { Interactions } from '@/components/interactions'
-import { Portrait, Clock, Choreography } from '@/components/effects'
+import { Portrait, Clock, Choreography, MotionSwitch } from '@/components/effects'
 import { Gallery } from '@/components/gallery'
 import { Toolkit } from '@/components/toolkit'
-import { Activity } from '@/components/activity'
 import { Footer } from '@/components/contact'
-import { github, resume } from '@/lib/profile'
+import { resume } from '@/lib/profile'
 import { pageMetadata, structuredData } from '@/lib/seo'
 
 export const metadata = pageMetadata()
@@ -34,7 +33,7 @@ export default function Home() {
                 </span>
               )}
             </h1>
-            <p className="summary">I build backend systems, automate workflows, and develop AI agents for voice and chat.</p>
+            <p className="summary">I build <span>backend systems</span>, automate workflows, and develop <span>AI agents</span> for voice and chat.</p>
             <div className="actions">
               <a className="pill primary" href="#projects"><span className="roll">Explore work</span> <ArrowDown aria-hidden /></a>
               <a className="pill secondary" href={resume} download><span className="roll">Résumé</span> <Download aria-hidden /></a>
@@ -43,6 +42,7 @@ export default function Home() {
           <div className="hero-bottom">
             <Social />
             <div className="location"><MapPin aria-hidden />Karachi, PK <Clock /></div>
+            <MotionSwitch />
             <a className="scroll" href="#projects" aria-label="Scroll to selected work"><span>Scroll to explore</span><i><ArrowDown aria-hidden /></i></a>
           </div>
         </div>
@@ -79,13 +79,6 @@ export default function Home() {
           <p>At NED University of Engineering &amp; Technology, I worked on making Urdu language tools accessible in one web app. Today I build APIs for mobile and web products, and connect phone systems to language models.</p>
           <Toolkit />
         </div>
-      </section>
-      <section className="wrap section split" id="github-activity" aria-labelledby="github-heading">
-        <div className="section-intro">
-          <h2 id="github-heading">GitHub<span>.</span></h2>
-          <a className="inline-link" href={github}><svg aria-hidden="true"><use href="#github"/></svg> @syedjawwadkareem <ArrowUpRight aria-hidden/></a>
-        </div>
-        <Activity />
       </section>
     </main>
     <Footer />

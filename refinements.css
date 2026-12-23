@@ -44,19 +44,6 @@ header .progress {
 .technologies button:hover { transform: translateY(-3px); }
 .technologies button[aria-pressed=true] { color: var(--accent); border-color: currentColor; background: #ff672609; }
 .tech-note { margin-top: 15px; font-size: 15px; }
-.activity { min-width: 0; min-height: 408px; }
-.repos { margin: 15px 0; }
-.repos details { border-bottom: 1px solid var(--rule); padding: 0; }
-.repos summary { cursor: pointer; display: flex; align-items: center; padding-block: 19px; font-size: 19px; letter-spacing: -.04em; gap: 14px; overflow-wrap: anywhere; }
-.repos summary::-webkit-details-marker { display: none; }
-.repos summary::after { content: '+'; font-size: 21px; line-height: 1; color: var(--accent); }
-.repos details[open] summary::after { content: '−'; }
-.repos summary time { margin-left: auto; font: var(--mono); color: var(--muted); letter-spacing: 0; white-space: nowrap; }
-.repos details > a { display: inline-block; padding: 14px 0 18px; font-size: 14px; }
-.repos details > div, .source { color: var(--muted); font-size: 14px; }
-.repos details div a { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-block: 6px; }
-.repos a:hover, .repos code { color: var(--accent); }
-.repos code { margin-right: 14px; font: var(--mono); }
 
 /* Project walkthroughs */
 #study { width: min(92%,680px); }
@@ -194,9 +181,6 @@ footer .email { margin-bottom: 40px; }
   .technologies { gap: 6px; }
   .technologies button { font-size: 12px; height: 88px; border-radius: 12px; }
   .technologies button svg { width: 25px; height: 25px; }
-  .repos summary { font-size: 16px; gap: 10px; }
-  .repos summary time { font-size: 11px; }
-  .activity { min-height: 375px; }
   .nodes { gap: 14px; }
   .nodes button { font-size: 13px; padding: 8px 4px; text-align: center; }
   .nodes button:not(:last-child)::after { width: 16px; }
@@ -218,19 +202,14 @@ footer .email { margin-bottom: 40px; }
   .technologies { grid-template-columns: 1fr 1fr; }
   .nodes button { font-size: 12px; }
   #study .details { padding: 16px; }
-  .repos summary time { font-size: 10px; }
 }
-@media (prefers-reduced-motion: no-preference) {
-  .section h2.arrived, footer h2.arrived { animation: title-in .55s cubic-bezier(.18,.7,.2,1); }
-  .jobs .arrived { animation: rise .55s; }
-  .jobs .arrived::before { animation: pulse 1s ease-out; }
-  .playing .wave i { animation: sound .7s var(--delay) ease-in-out infinite alternate; }
-  .technologies button { animation: rise .3s; }
-  .project-list { scroll-behavior: smooth; }
-  @keyframes title-in { from { clip-path: inset(0 0 100%); translate: 0 14px; } to { clip-path: inset(0 0 -15%); } }
-  @keyframes pulse { 40% { scale: 1.45; } }
-  @keyframes sound { from { scale: 1 .18; } to { scale: 1 1; } }
-}
-@media (prefers-reduced-motion: reduce) {
-  .pill { transition: none; }
-}
+
+.section h2.arrived, footer h2.arrived { animation: title-in .55s cubic-bezier(.18,.7,.2,1); }
+.jobs .arrived { animation: rise .55s; }
+.jobs .arrived::before { animation: pulse 1s ease-out; }
+.playing .wave i { animation: sound .7s var(--delay) ease-in-out infinite alternate; }
+.technologies button { animation: rise .3s; }
+.project-list { scroll-behavior: smooth; }
+@keyframes title-in { from { clip-path: inset(0 0 100%); translate: 0 14px; } to { clip-path: inset(0 0 -15%); } }
+@keyframes pulse { 40% { scale: 1.45; } }
+@keyframes sound { from { scale: 1 .18; } to { scale: 1 1; } }

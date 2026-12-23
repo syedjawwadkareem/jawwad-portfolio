@@ -1,6 +1,7 @@
 'use client'
 
 import {useLayoutEffect, useEffect, useRef, useState, type ReactNode} from 'react'
+import {animate} from 'motion/mini'
 import dynamic from 'next/dynamic'
 import {X} from 'lucide-react'
 import {pages, resume} from '@/lib/profile'
@@ -11,22 +12,43 @@ const Study = dynamic(() => import('./study'))
 import { Controls, useControls, type Panel } from './controls'
 
 function Modal({id, title, children}: {id:string, title:string, children:ReactNode}) {
-  const {open} = useControls()
+  const {open, motion} = useControls()
   const ref = useRef<HTMLDialogElement>(null)
   useLayoutEffect(() => {
     const dialog = ref.current!
+    const origin = document.activeElement
     dialog.showModal()
+    if (id === 'study' && document.documentElement.dataset.motion === 'on') {
+      const box = origin?.closest('.project,.preview')?.getBoundingClientRect()
+      const x = box ? box.left + box.width/2 - innerWidth/2 : 0
+      const y = box ? box.top + box.height/2 - innerHeight/2 : innerHeight * .25
+      animate(dialog, {
+        transform:[`translate(${x*.45}px,${y*.55}px) scale(.64)`,'none'],
+        opacity:[.25,1],
+      }, {duration:.47,ease:[.18,.85,.18,1]})
+    }
     return () => dialog.close()
   }, [])
+  function dismiss() {
+    const dialog = ref.current
+    if (!dialog || !motion) return open(null)
+    if (dialog.dataset.closing) return
+    dialog.dataset.closing = 'true'
+    const animation = dialog.animate([
+      {opacity:1, transform:'none'},
+      {opacity:0, transform:'translateY(24px) scale(.94)'},
+    ], {duration:175,easing:'ease-in',fill:'forwards'})
+    animation.onfinish = () => { if (dialog.isConnected) open(null) }
+  }
   return <dialog ref={ref} id={id} aria-label={title} onCancel={event => {
     event.preventDefault()
     open(null)
   }} onClick={event => {
     if (event.target !== event.currentTarget) return
     const r = event.currentTarget.getBoundingClientRect()
-    if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) open(null)
+    if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dismiss()
   }}>
-    {id !== 'palette' && <form method="dialog" onSubmit={event => {event.preventDefault(); open(null)}}>
+    {id !== 'palette' && <form method="dialog" onSubmit={event => {event.preventDefault(); dismiss()}}>
       <button aria-label={'Close ' + title}><X aria-hidden /></button>
     </form>}
     {children}
@@ -38,12 +60,12 @@ function clean(text: string) {
 }
 
 function Palette() {
-  const {open, toggleTheme} = useControls()
+  const {open, toggleTheme, toggleMotion, motion} = useControls()
   const [query, setQuery] = useState('')
   const list = useRef<HTMLDivElement>(null)
   const field = useRef<HTMLInputElement>(null)
   const commands = [
-    ...[...pages, ['Technology stack','toolkit'], ['GitHub activity','github-activity'], ['Contact','contact']]
+    ...[...pages, ['Technology stack','toolkit'], ['Contact','contact']]
       .map(([label, id]) => ({label: id === 'projects' ? 'Selected work' : label, run: () => { location.hash = id }})),
     ...projects.map(({title},i) => ({ label:title, run: () => open(i) })),
     { label:'Write a message', run: () => open('compose') },
@@ -54,6 +76,7 @@ function Palette() {
       a.click()
     }},
     { label:'Toggle light / dark theme', run:toggleTheme },
+    { label:motion?'Turn off animations':'Turn on animations', run:toggleMotion },
   ].filter(({label}) => clean(label).includes(clean(query.trim())))
   function execute(command: typeof commands[number]) {
     if (!command) return
@@ -83,6 +106,26 @@ function Palette() {
 export function Interactions({children, mailEnabled}: {children:ReactNode, mailEnabled:boolean}) {
   const [panel, open] = useState<Panel>(null)
   const [theme, setTheme] = useState('dark')
+  const [motion, setMotion] = useState(false)
+  function applyMotion(enabled:boolean) {
+    document.documentElement.dataset.motion = enabled ? 'on' : 'off'
+    setMotion(enabled)
+  }
+  function toggleMotion() {
+    applyMotion(!motion)
+    try { localStorage.setItem('jk-motion', motion ? 'off' : 'on') } catch {}
+  }
+  useEffect(() => {
+    const preference = matchMedia('(prefers-reduced-motion: reduce)')
+    const sync = () => {
+      let saved
+      try { saved = localStorage.getItem('jk-motion') } catch {}
+      applyMotion(saved ? saved === 'on' : !preference.matches)
+    }
+    sync()
+    preference.addEventListener('change',sync)
+    return () => preference.removeEventListener('change',sync)
+  }, [])
   const draft = useRef({name:'',email:'',message:''})
   function toggleTheme() {
     const root = document.documentElement
@@ -93,7 +136,7 @@ export function Interactions({children, mailEnabled}: {children:ReactNode, mailE
       try {localStorage.setItem('jk-theme', next)} catch {}
     }
     const button = document.getElementById('theme')
-    if (!button || !document.startViewTransition || matchMedia('(prefers-reduced-motion:reduce)').matches) {
+    if (!button || !document.startViewTransition || !motion) {
       change()
       return
     }
@@ -120,7 +163,7 @@ export function Interactions({children, mailEnabled}: {children:ReactNode, mailE
     document.querySelector('meta[name=theme-color]')?.setAttribute('content',theme === 'light' ? '#f7f5f0' : '#090909')
   }, [theme])
 
-  return <Controls.Provider value={{open, theme, toggleTheme}}>
+  return <Controls.Provider value={{open, theme, toggleTheme, motion, toggleMotion}}>
     {children}
     {panel === 'palette' && <Modal id="palette" title="Command palette"><Palette /></Modal>}
     {panel === 'compose' && <Modal id="compose" title="contact form">

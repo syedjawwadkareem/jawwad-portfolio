@@ -6,6 +6,8 @@ export const Controls = createContext<{
   open: (panel: Panel) => void
   theme: string
   toggleTheme: () => void
+  motion: boolean
+  toggleMotion: () => void
 } | null>(null)
 
 export function useControls() {

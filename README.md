@@ -1,6 +1,6 @@
 # Jawwad Kareem · Portfolio
 
-Next.js App Router, React and TypeScript. The homepage and four shareable project pages are prerendered. The optional contact endpoint runs on the server. Layout and typography use Tailwind CSS, custom CSS, Lucide icons, and locally hosted Geist fonts. Motion's small animation API handles scroll sequences.
+Next.js App Router, React and TypeScript. The homepage and four shareable project pages are prerendered. The optional contact endpoint runs on the server. Layout and typography use Tailwind CSS, custom CSS, Lucide icons, and locally hosted Geist fonts. The site uses CSS for scroll effects, Motion for project dialogs and Canvas for the waveform.
 
 ## Development
 
@@ -42,6 +42,6 @@ The client receives a Boolean indicating whether direct sending is configured. T
 - Home and experience content live in `app/page.tsx`. Project summaries, steps and the simulated phone conversation live in `lib/projects.ts`. Keep the cover positions consistent with the four quadrants of `public/projects.webp`.
 - Project links open a quick preview. Use the full-page link or open a project in a new tab for a shareable `/work/[slug]` page.
 - Use Ctrl+K or Command+K for quick actions. Light and dark modes persist locally. The site respects the reduced-motion setting.
-- The GitHub panel loads public repositories near the viewport. Each disclosure fetches up to three commits. A dated snapshot supplies the repository list if GitHub is unavailable.
+- The motion switch in the intro and the command palette overrides the system motion preference for this browser. The animated waveform pauses outside the viewport and behind dialogs.
 - Replace `public/Jawwad-Kareem-Resume.pdf` to update the résumé. The transparent portrait uses three local WebP sizes and a Next.js image loader. `public/share.jpg` supplies the social preview.
 - Geist font licenses are in `public`. Technology logos come from Simple Icons.

@@ -15,7 +15,15 @@ export const viewport: Viewport = { themeColor:'#090909' }
 export default function Layout({children}: {children: React.ReactNode}) {
   return <html className={geist.variable + " " + mono.variable} lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
     <head>
-      <script dangerouslySetInnerHTML={{__html: "try{if(localStorage.getItem('jk-theme')==='light')document.documentElement.dataset.theme='light'}catch{}"}} />
+      <script dangerouslySetInnerHTML={{__html: `
+        const root = document.documentElement
+        root.dataset.motion = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'off' : 'on'
+        try {
+          if (localStorage.getItem('jk-theme') === 'light') root.dataset.theme = 'light'
+          const preference = localStorage.getItem('jk-motion')
+          if (preference === 'on' || preference === 'off') root.dataset.motion = preference
+        } catch {}
+      `}} />
     </head>
     <body id="home">{children}</body>
   </html>
