@@ -33,7 +33,7 @@ export default function Home() {
                 </span>
               )}
             </h1>
-            <p className="summary">I build <span>backend systems</span>, automate workflows, and develop <span>AI agents</span> for voice and chat.</p>
+            <p className="summary">I build <span>backend APIs</span>, full-stack products, and <span>real-time systems</span> for chat, calling and AI workflows.</p>
             <div className="actions">
               <a className="pill primary" href="#projects"><span className="roll">Explore work</span> <ArrowDown aria-hidden /></a>
               <a className="pill secondary" href={resume} download><span className="roll">Résumé</span> <Download aria-hidden /></a>
@@ -58,7 +58,8 @@ export default function Home() {
             <p className="dates">Apr 2025 — Present</p>
             <h3>Software Engineer</h3>
             <p className="company">MAC World Technology</p>
-            <p>I build APIs in Express and NestJS for web and mobile apps. My work also covers AI chat and phone systems, Laravel maintenance, and deployments on AWS and virtual private servers.</p>
+            <p>I’ve built 206+ Express and NestJS API routes with role-based access, validation and MongoDB transactions. I develop real-time Next.js apps with Socket.IO and WebRTC, and build data pipelines for reporting, browser automation and lead intake.</p>
+            <p>I manage Linux deployments with Nginx, PM2, systemd and Docker, and integrate AWS S3 and AI telephony using Asterisk and SIP.</p>
           </article>
           <article>
             <p className="dates">Mar 2024 — Jul 2024</p>
@@ -72,11 +73,11 @@ export default function Home() {
       <section className="wrap section split" id="about" aria-labelledby="about-heading">
         <div className="section-intro">
           <h2 id="about-heading">About me<span>.</span></h2>
-          <p className="degree">BE Computer Systems Engineering<br/><span>NED University · 2021 – 2025</span></p>
+          <p className="degree">BE Computer Systems Engineering<br/><span>NED University · 2021–2025</span><br/><span>CGPA 3.942 / 4.0</span></p>
         </div>
         <div className="bio">
-          <p>I’m Jawwad Kareem, a software engineer based in Karachi, Pakistan. I build backend systems with Node.js and NestJS, from the APIs that store vehicle listings to the services that follow up after a phone call.</p>
-          <p>At NED University of Engineering &amp; Technology, I worked on making Urdu language tools accessible in one web app. Today I build APIs for mobile and web products, and connect phone systems to language models.</p>
+          <p>I’m Jawwad Kareem, a software engineer based in Karachi, Pakistan. I work across TypeScript, Node.js and Next.js, from dealership reporting pipelines to enterprise apps with real-time chat and video calls.</p>
+          <p>At NED University of Engineering &amp; Technology, I built a web app that brings Urdu translation, text recognition and speech tools together.</p>
           <Toolkit />
         </div>
       </section>

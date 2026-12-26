@@ -37,7 +37,7 @@ export default function Study({index,onNext}:{index:number,onNext?:()=>void}) {
   const Heading = onNext ? 'h2' : 'h1'
   const Subheading = onNext ? 'h3' : 'h2'
   return <>
-    <Cover index={index}/>
+    <Cover slug={project.slug}/>
     <div className="details">
       <p className="dates">{project.dates}</p>
       <Heading ref={title} id="project-title" tabIndex={-1}>{project.title}</Heading>
@@ -55,7 +55,7 @@ export default function Study({index,onNext}:{index:number,onNext?:()=>void}) {
         </div>
         {onNext && <p aria-live="polite"><span className="step-text" key={step}>{project.steps[step][1]}</span></p>}
       </div>
-      {index===0 && <div className={'demo'+(playing?' playing':'')}>
+      {project.slug === 'mia-tradie' && <div className={'demo'+(playing?' playing':'')}>
         <div>
           <button onClick={toggle}>{playback}</button>
           <div className="wave" aria-hidden>

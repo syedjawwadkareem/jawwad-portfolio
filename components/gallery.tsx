@@ -87,9 +87,9 @@ export function Gallery() {
         </button>)}
       </div>
     </div>
-    <div className="projects" data-layout={layout} data-project={selected}>
+    <div className="projects" data-layout={layout} data-project={projects[selected].slug}>
       <button ref={preview} className="preview" onPointerMove={follow} aria-label={'Open '+projects[selected].title} aria-haspopup="dialog" tabIndex={-1} onClick={()=>open(selected)}>
-        {projects.map(({index})=><Cover key={index} index={index} selected={selected===index}/>)}
+        {projects.map(({slug,index})=><Cover key={slug} slug={slug} selected={selected===index}/>)}
         <span className="frame-count" aria-hidden>
           <span className="reel"><span style={{translate:'0 -'+selected+'em'}}>
             {projects.map(({index})=><span key={index}>0{index+1}</span>)}
@@ -109,7 +109,7 @@ export function Gallery() {
             event.preventDefault()
             open(index)
           }}>
-          <Cover index={index}/>
+          <Cover slug={slug}/>
           <span className="number">0{index+1}</span>
           <span className="title" style={{'--project-name':`project-${index}`} as CSSProperties}>{title}</span>
           <span className="type">{type}</span>

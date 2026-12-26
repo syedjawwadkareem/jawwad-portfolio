@@ -1,5 +1,25 @@
 const summaries = [
   {
+    slug: 'booran-sales-floor',
+    title: 'Booran Sales Floor',
+    focus: 'Automotive CRM and Inventory',
+    summary: 'An automotive CRM and inventory platform with scheduled integrations and three-tier caching for multi-site dealership reporting.',
+    type: 'Automotive CRM & inventory',
+    dates: 'Aug 2026 — Present',
+    description: 'I led development of a multi-site dealership platform for leads, stock, trade-ins and sales reporting. The Next.js frontend and Express API bring data from multiple MongoDB databases into one workflow for dealership teams.',
+    stack: ['Next.js', 'Express', 'MongoDB', 'Playwright', 'Cheerio', 'PM2', 'systemd', 'Nginx'],
+  },
+  {
+    slug: 'neximet',
+    title: 'Neximet',
+    focus: 'Enterprise Operations and WebRTC',
+    summary: 'A Next.js operations portal with role-based access, offline support, Socket.IO chat and WebRTC audio and video calling.',
+    type: 'Enterprise operations & calling',
+    dates: 'Sep 2026 — Nov 2026',
+    description: 'I built a Next.js and Express progressive web app for staff and clients. It brings HR, attendance, payroll, projects, time logs, invoicing and mail together with chat, meetings and an AI assistant.',
+    stack: ['Next.js', 'React', 'TypeScript', 'Express', 'MongoDB', 'Socket.IO', 'WebRTC', 'coTURN', 'Web Push'],
+  },
+  {
     slug: 'mia-tradie',
     title: 'Mia Tradie',
     focus: 'AI Voice Agent',
@@ -36,12 +56,28 @@ const summaries = [
     summary: 'Jawwad Kareem’s final year project at NED University brings Urdu language tools into one web app using Angular, Node.js and Sequelize.',
     type: 'Final year project',
     dates: 'Oct 2024 — Jun 2025',
-    description: 'For my final year at NED University, I brought Urdu language services together in a single web application. I used Angular for the interface and Node.js with Sequelize for the backend and database access.',
+    description: 'For my final year at NED University, I built one web application for Urdu translation, optical character recognition, text-to-speech and speech-to-text. I used Angular for the interface and Node.js with Sequelize for the backend and database access.',
     stack: ['Node.js', 'Angular', 'Sequelize'],
   },
 ]
 
 const studies = [
+  {
+    problem: 'Dealership teams need a current view of leads, vehicle stock and sales to make decisions throughout the day.',
+    steps: [
+      ['Data ingestion', 'Scheduled jobs use APIs, Playwright and Cheerio to bring records from DealerSocket, Nextgate, FLWUP, VirtualYard and Connex into the platform. IMAP and SMS integrations support lead intake and follow-up.'],
+      ['Report generation', 'A dedicated PM2 worker precomputes around 425 dashboard snapshots every 45 seconds. It reuses identical MongoDB queries within each cycle and publishes results as atomic disk snapshots.'],
+      ['Dashboard delivery', 'The Express API serves warm data through scoped in-memory LRU caches and reads precomputed snapshots from disk. Concurrent requests share refresh work, and updates invalidate stale data.'],
+    ],
+  },
+  {
+    problem: 'Teams across departments need shared workflows and built-in communication, with permissions that protect payroll and other sensitive records.',
+    steps: [
+      ['Operations workflows', 'Role-based access controls who can view attendance, payroll, projects and client records. MongoDB replica-set transactions keep related writes consistent, and PDFKit generates invoices.'],
+      ['Real-time communication', 'Socket.IO delivers chat and presence. WebRTC enables audio and video calls using a self-hosted coTURN relay. Web Push delivers chat, call and meeting notifications.'],
+      ['PWA, mail and AI', 'A service worker provides an offline fallback. IMAP and SMTP power the built-in email client, and the AI assistant streams responses using server-sent events.'],
+    ],
+  },
   {
     problem: 'A customer calls a trades business while the team is out on a job. The call needs an answer and a way to follow up.',
     steps: [

@@ -6,7 +6,7 @@ import { projects, type Project } from './projects'
 export const origin = new URL(process.env.SITE_URL || 'https://jawwad-portfolio-eight.vercel.app').origin
 export const name = 'Jawwad Kareem'
 export const siteTitle = name + ' — Software Engineer in Karachi, Pakistan'
-const bio = 'Jawwad Kareem is a software engineer in Karachi, Pakistan. Explore his Node.js and NestJS APIs, AI voice agents, chatbots and automation projects.'
+const bio = 'Jawwad Kareem is a software engineer in Karachi, Pakistan. Explore his Node.js APIs, Next.js apps, dealership reporting, WebRTC calling and AI voice projects.'
 
 export function pageMetadata(project?: Project): Metadata {
   const title = project ? project.title + ' — ' + project.focus + ' | ' + name : siteTitle

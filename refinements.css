@@ -17,14 +17,13 @@ header .progress {
 .projects .preview { position: sticky; top: 115px; align-self: start; height: clamp(320px,55svh,560px); }
 .projects[data-layout=list] .project-list { align-content: center; }
 .projects[data-layout=list] .project { padding-block: clamp(36px,4.3vw,72px); }
-.projects .preview .cover { background: #111; }
 .projects .preview .cover img { object-position: 25% 25%; }
 .projects .preview [data-art="1"] img { object-position: 75% 25%; }
 .projects .preview [data-art="2"] img { object-position: 25% 75%; }
 .projects .preview [data-art="3"] img { object-position: 75% 75%; }
 .pager { display: none; }
 #toolkit { scroll-margin-top: 40px; min-height: 258px; margin-top: 38px; }
-.categories { display: flex; gap: clamp(12px,2vw,32px); border-bottom: 1px solid var(--rule); }
+.categories { display: flex; flex-wrap: wrap; column-gap: clamp(12px,2vw,24px); border-bottom: 1px solid var(--rule); }
 .categories button { font-size: 15px; padding-block: 12px; border-bottom: 2px solid transparent; }
 .categories [aria-pressed=true] { color: var(--ink); border-bottom-color: var(--accent); }
 .technologies { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; margin-top: 20px; }
@@ -176,7 +175,7 @@ footer .email { margin-bottom: 40px; }
   .pager button { width: 44px; height: 44px; display: grid; place-items: center; }
   .pager button::after { content:''; height: 3px; width: 32px; background: var(--rule); border-radius: 10px; }
   .pager [aria-current=true]::after { background: var(--accent); }
-  .categories { gap: 0; justify-content: space-between; }
+  .categories { column-gap: 14px; }
   .categories button { font-size: 14px; }
   .technologies { gap: 6px; }
   .technologies button { font-size: 12px; height: 88px; border-radius: 12px; }

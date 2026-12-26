@@ -1,6 +1,6 @@
 # Jawwad Kareem · Portfolio
 
-Next.js App Router, React and TypeScript. The homepage and four shareable project pages are prerendered. The optional contact endpoint runs on the server. Layout and typography use Tailwind CSS, custom CSS, Lucide icons, and locally hosted Geist fonts. The site uses CSS for scroll effects, Motion for project dialogs and Canvas for the waveform.
+Next.js App Router, React and TypeScript. The homepage and six shareable project pages are prerendered. The optional contact endpoint runs on the server. Layout and typography use Tailwind CSS, custom CSS, Lucide icons, and locally hosted Geist fonts. The site uses CSS for scroll effects, Motion for project dialogs and Canvas for the waveform.
 
 ## Development
 
@@ -25,7 +25,7 @@ The remote is [syedjawwadkareem/jawwad-portfolio](https://github.com/syedjawwadk
 
 ## Google Search
 
-The homepage and all four case studies share the same public origin in their canonical links, social metadata, JSON-LD and sitemap. The sitemap and crawler instructions are generated at build time.
+The homepage and all case studies share the same public origin in their canonical links, social metadata, JSON-LD and sitemap. The sitemap and crawler instructions are generated at build time.
 
 1. Add the public URL as a URL-prefix property in [Google Search Console](https://search.google.com/search-console/).
 2. For HTML tag verification, set `GOOGLE_SITE_VERIFICATION` in Vercel to the tag’s `content` value only. Redeploy, then select Verify.
@@ -39,7 +39,7 @@ The client receives a Boolean indicating whether direct sending is configured. T
 
 ## Content and navigation
 
-- Home and experience content live in `app/page.tsx`. Project summaries, steps and the simulated phone conversation live in `lib/projects.ts`. Keep the cover positions consistent with the four quadrants of `public/projects.webp`.
+- Home and experience content live in `app/page.tsx`. Project summaries, steps and the simulated phone conversation live in `lib/projects.ts`. `components/cover.tsx` maps the original projects to the four quadrants of `public/projects.webp`.
 - Project links open a quick preview. Use the full-page link or open a project in a new tab for a shareable `/work/[slug]` page.
 - Use Ctrl+K or Command+K for quick actions. Light and dark modes persist locally. The site respects the reduced-motion setting.
 - The motion switch in the intro and the command palette overrides the system motion preference for this browser. The animated waveform pauses outside the viewport and behind dialogs.

@@ -1,29 +1,51 @@
 'use client'
 
 import {useState} from 'react'
-import {siNodedotjs, siNestjs, siExpress, siJavascript, siPrisma, siMongodb, siPostgresql, siMysql, siAsterisk, siDocker, siNginx, siPm2} from 'simple-icons/icons'
+import {
+  siAsterisk, siCheerio, siDocker, siExpress, siMongodb, siNestjs, siNextdotjs,
+  siNginx, siNodedotjs, siPm2, siPostgresql, siReact, siRedis, siSocketdotio,
+  siTailwindcss, siTypescript, siWebrtc,
+} from 'simple-icons/icons'
 
-const groups: Record<string, [string, {path:string} | null, string][]> = {
+const groups: Record<string, [string, {path:string} | string, string][]> = {
   Backend: [
     ['Node.js', siNodedotjs, 'JavaScript services and the backend of my Urdu language platform.'],
     ['NestJS', siNestjs, 'Structured APIs for listing classic cars on CollectorCarDepot.'],
     ['Express', siExpress, 'HTTP endpoints for mobile and web applications at MAC World Technology.'],
-    ['JavaScript', siJavascript, 'Application logic across web interfaces and Node.js services.'],
+    ['TypeScript', siTypescript, 'Type-safe application logic across APIs and web interfaces.'],
+  ],
+  Frontend: [
+    ['Next.js', siNextdotjs, 'Application framework for Booran Sales Floor and Neximet.'],
+    ['React', siReact, 'Interactive dashboards, operations workflows and content management.'],
+    ['Tailwind CSS', siTailwindcss, 'Responsive interface styling for Neximet.'],
+    ['PWA', 'PWA', 'Service-worker caching and an offline fallback for Neximet.'],
   ],
   Data: [
-    ['MongoDB', siMongodb, 'Vehicle listings stored as documents and modeled with Mongoose.'],
-    ['PostgreSQL', siPostgresql, 'Relational data, constraints and SQL queries.'],
-    ['MySQL', siMysql, 'Persistent application data and relational schemas.'],
-    ['Prisma', siPrisma, 'Schema modeling and type-safe database access.'],
+    ['MongoDB', siMongodb, 'Multi-database reporting for Booran and replica-set transactions in Neximet.'],
+    ['PostgreSQL', siPostgresql, 'Relational data, constraints and SQL queries. I also work with MySQL and Prisma.'],
+    ['Redis', siRedis, 'In-memory data storage and caching.'],
+    ['LRU & snapshots', 'LRU', 'In-memory LRU caching, atomic snapshots and query memoization for Booran reporting.'],
+  ],
+  'Real-time': [
+    ['Socket.IO', siSocketdotio, 'Real-time chat and presence in Neximet.'],
+    ['WebRTC', siWebrtc, 'Browser-to-browser audio and video calling.'],
+    ['coTURN', 'TURN', 'Self-hosted STUN and TURN relay for Neximet calls.'],
+    ['Web Push', 'Push', 'Notifications for chat messages, calls and meetings.'],
+  ],
+  Automation: [
+    ['Playwright', 'PW', 'Browser automation and scheduled dealership data ingestion.'],
+    ['Cheerio', siCheerio, 'Parsing HTML from inventory and lead sources.'],
+    ['IMAP / SMTP', 'Mail', 'Lead ingestion for Booran and a built-in mail client for Neximet.'],
+    ['systemd', 'Jobs', 'Scheduled sync jobs and integration maintenance on Linux.'],
   ],
   'Voice & AI': [
     ['Asterisk', siAsterisk, 'Phone call handling for Mia Tradie.'],
-    ['SIP', null, 'Call signaling between phone systems and the voice service.'],
-    ['OpenAI', null, 'Language model integration for conversational applications.'],
-    ['Grok', null, 'Language model integration for AI chatbots.'],
+    ['SIP', 'SIP', 'Call signaling between phone systems and the voice service.'],
+    ['OpenAI', 'AI', 'Language model integration for conversational applications.'],
+    ['Grok', 'Grok', 'Language model integration for AI chatbots.'],
   ],
   Cloud: [
-    ['AWS', null, 'Cloud deployment and S3 object storage.'],
+    ['AWS', 'AWS', 'Cloud deployment and S3 object storage.'],
     ['Docker', siDocker, 'Containerized application environments.'],
     ['Nginx', siNginx, 'Reverse proxy configuration and HTTPS for deployed services.'],
     ['PM2', siPm2, 'Node.js process management on virtual private servers.'],
@@ -40,7 +62,7 @@ export function Toolkit() {
     </div>
     <div className="technologies">
       {items.map(([label,icon],i)=><button aria-pressed={selected===i} key={label} onClick={()=>select(i)}>
-        {icon ? <svg aria-hidden viewBox="0 0 24 24"><path d={icon.path}/></svg> : <b aria-hidden>{label==='OpenAI'?'AI':label}</b>}
+        {typeof icon === 'string' ? <b aria-hidden>{icon}</b> : <svg aria-hidden viewBox="0 0 24 24"><path d={icon.path}/></svg>}
         {label}
       </button>)}
     </div>
