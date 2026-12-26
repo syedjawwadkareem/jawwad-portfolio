@@ -7,9 +7,9 @@ const artwork: Record<string, number> = {
   'urdu-language-services': 3,
 }
 
-export function Cover({slug,selected=false}:{slug:string,selected?:boolean}) {
+export function Cover({slug}:{slug:string}) {
   const quadrant = artwork[slug]
-  return <span className={selected?'cover selected':'cover'} data-art={quadrant ?? slug} aria-hidden>
+  return <span className="cover" data-art={quadrant ?? slug} aria-hidden>
     {quadrant !== undefined
       ? <Image src="/projects.webp" unoptimized width={1536} height={1024} alt="" loading="lazy" />
       : <span className="cover-interface"><i /><i /><i /><i /></span>}

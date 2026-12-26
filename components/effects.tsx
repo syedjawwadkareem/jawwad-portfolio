@@ -71,9 +71,9 @@ export function Portrait() {
       <Signal />
     </div>
     <div className="portrait">
-      <Image loader={portraitLoader} src="/jawwad.webp" width={1254} height={1254} alt="Jawwad Kareem"
+      <Image loader={portraitLoader} src="/jawwad.webp" width={1254} height={1254} alt="Portrait of Jawwad Kareem in a suit"
         crossOrigin="anonymous" loading="eager" fetchPriority="high"
-        sizes="(max-width: 700px) min(95vw, 460px), (max-width: 900px) 66vw, (max-width: 1100px) 62vw, min(56vw, 89svh)"
+        sizes="(max-width: 700px) 72vw, (max-width: 900px) 66vw, 52vw"
         onLoad={({currentTarget: image}) => image.parentElement?.style.setProperty('--cutout', 'url("' + image.currentSrc + '")')} />
     </div>
   </div>
@@ -93,7 +93,7 @@ export function Choreography() {
         target.classList.add('arrived')
       }
     }, {rootMargin: '0px 0px -4%'})
-    document.querySelectorAll('.section h2, .jobs article, footer h2, .project-list, .bio').forEach(el => observer.observe(el))
+    document.querySelectorAll('.section h2, .jobs article, footer h2, .work-card, .bio').forEach(el => observer.observe(el))
     const footer = new IntersectionObserver(([entry]) => {
       entry.target.classList.toggle('in-view',entry.isIntersecting)
     })

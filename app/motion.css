@@ -16,13 +16,9 @@ h1 .line .period { color:var(--accent); transform-origin:center 86%; }
 @media (max-width:700px) {
   .signal { width:116%; mask-image:radial-gradient(ellipse 28% 27% at 57% 68%,transparent 50%,black 100%); }
 }
-.frame-count { position:absolute; bottom:18px; left:18px; background:#080808ad; font:var(--mono); color:#fff; padding:7px 13px; border-radius:24px; letter-spacing:.06em; }
 .case-page.wrap { max-width: 850px; }
 .case-content .cover { aspect-ratio:2.1; }
-.case-content .details { padding-inline:0; }
 .case-content h1 { font-size:clamp(28px,7vw,78px); letter-spacing:-.05em; line-height:1.04; overflow-wrap:anywhere; }
-.case-content .problem { font-size:clamp(20px,2vw,28px); line-height:1.35; margin-block:25px; }
-.case-content .description { font-size:18px; }
 .project-audiences { margin-block:36px; }
 .project-audiences h2 { font-size:21px; letter-spacing:-.03em; }
 .project-audiences dl { border-block:1px solid var(--rule); }
@@ -36,19 +32,6 @@ h1 .line .period { color:var(--accent); transform-origin:center 86%; }
 @media (max-width:640px) {
   .project-audiences dl > div { grid-template-columns:1fr; gap:5px; }
 }
-.case-content .flow { margin-block:36px; }
-.case-link { display:inline-flex; align-items:center; gap:5px; color:var(--muted); }
-.case-link:hover { color:var(--accent); }
-.step-text { display:block; }
-.project { cursor:pointer; }
-.projects .project .title { transition: translate .38s cubic-bezier(.2,.8,.2,1); }
-#study .details { padding-top:22px; }
-
-.frame-count { display:flex; gap:.6em; align-items:center; }
-.reel { height:1em; overflow:hidden; line-height:1; }
-.reel span { display:block; }
-.reel > span { transition:translate .55s var(--sweep); }
-.view-project { display:none; }
 @media (min-width:701px) {
   .masthead nav[data-tracking] a:is([aria-current],:hover) { background:transparent; }
   .masthead nav[data-tracking]::before {
@@ -74,8 +57,7 @@ h1 .line .period { animation-name:punctuate; }
 .scene { animation: enter-scene 1.3s var(--sweep) backwards; }
 .portrait { transition:translate .75s ease-out; translate:calc(var(--x,0px) * -.23) calc(var(--y,0px) * -.2); }
 .slashes { animation:slashes .72s ease-out; }
-.scroll svg { animation: arrow-nudge 4s ease-in-out 2s infinite; }
-:is(.hero.offscreen,body:has(dialog[open])) :is(.scroll svg,.meter i,.summary span) { animation-play-state:paused; }
+:is(.hero.offscreen,body:has(dialog[open])) .meter i { animation-play-state:paused; }
 
 @keyframes letter { from { transform:translateY(108%) rotate(7deg); } }
 @keyframes punctuate {
@@ -85,7 +67,6 @@ h1 .line .period { animation-name:punctuate; }
 }
 @keyframes enter-scene { from { scale:1.11; opacity:.48; } }
 @keyframes slashes { from { box-shadow:0 0 var(--accent),0 0 var(--accent); transform:skewX(-22deg) scaleY(.2); } }
-@keyframes arrow-nudge { 0%,14%,100% {translate:0 0;} 7% {translate:0 4px;} }
 
 @supports (animation-timeline:view()) {
   .hero { view-timeline:--hero block; }
@@ -103,41 +84,17 @@ html:not([data-swap])::view-transition-new(root) { animation:theme-reveal .6s va
 }
 
 nav.visible { animation:unfold .32s var(--sweep); transform-origin:top right; }
-nav.visible a, .technologies button { animation:rise .42s var(--sweep) backwards; }
-:is(nav.visible,.technologies,.project-list) > :nth-child(2) { animation-delay:.05s; }
-:is(nav.visible,.technologies,.project-list) > :nth-child(3) { animation-delay:.1s; }
-:is(nav.visible,.technologies,.project-list) > :nth-child(4) { animation-delay:.15s; }
+nav.visible a { animation:rise .42s var(--sweep) backwards; }
+nav.visible a:nth-child(2) { animation-delay:.05s; }
+nav.visible a:nth-child(3) { animation-delay:.1s; }
+nav.visible a:nth-child(4) { animation-delay:.15s; }
 @keyframes unfold { from { opacity:0; scale:.85; } }
 
-/* Keep each cover on its own layer so a fast reversal never exposes a blank frame. */
-.preview .cover {
-  opacity:1;
-  transform:none;
-  border-radius:0;
-  clip-path:inset(0);
-  transition:clip-path .58s var(--sweep);
-}
-.preview .selected ~ .cover { clip-path:inset(100% 0 0); }
-.preview .cover img { scale:1.08; transition:scale .85s var(--sweep); }
-.preview .selected img { scale:1; }
-.preview:hover .selected { transform:none; }
-.preview:hover .selected img { scale:1.045; }
-.projects[data-layout=grid] .project .cover, .preview { animation:print-in .54s var(--sweep) backwards; }
-.projects[data-layout=grid] .project .cover { animation-delay:inherit; }
-.projects[data-layout=list] .project .type { animation:rise .45s var(--sweep) backwards; animation-delay:inherit; }
-@keyframes print-in { from { opacity:.25; clip-path:inset(30% 6% 30% round 40px); } to { clip-path:inset(0 round 20px); } }
-.pager button::after { transition:background .35s, scale .35s var(--sweep); }
-.pager button:not([aria-current=true])::after { scale:.72 1; }
-
 /* Case studies, controls and dialogs */
-dialog[open]:not(#study) { animation:lift .38s var(--sweep); }
+dialog[open] { animation:lift .38s var(--sweep); }
 dialog[open]::backdrop { animation:dim .28s ease-out; }
-#study .cover img { animation:develop .65s var(--sweep); }
-.case-content,.step-text,#study .details,.tech-note span { animation:rise .42s var(--sweep); }
-.tech-note span { display:block; }
+.case-content { animation:rise .42s var(--sweep); }
 dialog form[method=dialog] button:hover { transform:rotate(90deg); }
-.project:is(:hover,:focus-visible) .open svg, .next:hover svg { animation:launch .46s var(--sweep); }
-.next:hover svg { animation-name:continue-arrow; }
 .jobs article:first-child.arrived::after {
   content:''; position:absolute; left:-1px; top:22px; width:1px; height:100%;
   background:linear-gradient(var(--accent),transparent); transform-origin:top;
@@ -149,9 +106,7 @@ footer h2.arrived ~ .credits { animation-delay:.26s; }
 @keyframes connect { from { scale:1 0; } }
 @keyframes lift { from { opacity:0; transform:translateY(32px) scale(.96); } }
 @keyframes dim { from { opacity:0; } }
-@keyframes develop { from { scale:1.1; } }
 @keyframes launch { 42% { translate:60% -60%; opacity:0; } 43% { translate:-60% 60%; opacity:0; } }
-@keyframes continue-arrow { 42% { translate:60% 0; opacity:0; } 43% { translate:-60% 0; opacity:0; } }
 @media (hover:hover) {
   .roll {
     line-height:1.55;
@@ -163,27 +118,6 @@ footer h2.arrived ~ .credits { animation-delay:.26s; }
   .social a:hover { transform:translateY(-3px); }
   #theme:hover { transform:rotate(22deg); }
   #commands:hover { transform:rotate(90deg); }
-}
-@media (hover:hover) and (min-width:901px) {
-  .project:hover .title { translate:6px 0; }
-  .project .cover img { transition:scale .65s var(--sweep); }
-  .project:hover .cover img { scale:1.035; }
-  .view-project {
-    display:flex; align-items:center; gap:6px;
-    position:absolute; left:0; top:0; translate:24px 24px;
-    background:#131313e8; color:white; border-radius:32px;
-    padding:12px 16px; font-size:14px; white-space:nowrap;
-    scale:.7; opacity:0; pointer-events:none;
-    transition:opacity .2s, scale .32s var(--sweep), translate .15s ease-out;
-  }
-  .preview:hover { cursor:none; }
-  .preview:hover .view-project { opacity:1; scale:1; }
-}
-@media (max-width:700px) {
-  [data-layout=grid] .cover img { transition:scale .6s var(--sweep); }
-  [data-layout=grid] [data-current=false] .cover img { scale:1.09; }
-  .pill:active, .project:active .cover { scale:.97; }
-  .pill, .project .cover { transition:scale .2s; }
 }
 /* Playback and hero */
 .motion-switch {
@@ -201,13 +135,6 @@ footer h2.arrived ~ .credits { animation-delay:.26s; }
 .meter i:last-child { animation-delay:-.62s; }
 [data-motion=off] .meter i { height:4px; }
 [data-theme=light] .motion-switch { background:#fff9; }
-.scroll { margin-left:0; }
-.summary span { color:var(--ink); animation:highlight 7s 1s infinite; }
-.summary span + span { animation-delay:4.5s; }
-@keyframes highlight { 0%,40%,100% {color:var(--ink)} 18% {color:var(--accent)} }
-@media(max-width:900px) {
-  .scroll span { display:none; }
-}
 @media(max-width:700px) {
   .motion-switch { position:absolute; right:0; top:calc(var(--portrait) * .73 + 69px); margin:0; padding:0 10px; height:38px; gap:7px; font-size:10px; }
   .motion-switch .meter { height:14px; }
@@ -223,13 +150,6 @@ footer h2.arrived ~ .credits { animation-delay:.26s; }
 }
 
 /* Selected work */
-.projects { --tint:#7369ff; }
-.projects[data-project="booran-sales-floor"] { --tint:#e8b984; }
-.projects[data-project="neximet"] { --tint:#79d6e2; }
-.projects[data-project="flyingkiwi"] { --tint:#aff033; }
-.projects[data-project="collector-car-depot"] { --tint:#f27c52; }
-.projects[data-project="urdu-language-services"] { --tint:#b795fa; }
-
 .cover[data-art="booran-sales-floor"], .cover[data-art="neximet"] {
   --cover-ink:#e8b984;
   background:radial-gradient(ellipse at 64% 24%, #544133, #181410 75%);
@@ -270,59 +190,11 @@ footer h2.arrived ~ .credits { animation-delay:.26s; }
   grid-column:auto; background:linear-gradient(145deg,#79d6e23d,#ffffff06);
 }
 [data-art="neximet"] .cover-interface i:last-child::after { content:none; }
-:is(.preview,.project):hover .cover-interface { transform:perspective(700px) rotateX(5deg) rotateY(-4deg) scale(1.04); }
-.preview-stack {
-  position:absolute; right:18px; bottom:18px; border-radius:22px;
-  padding:7px 14px; color:white; background:#080808b8; backdrop-filter:blur(12px);
-  font:var(--mono); white-space:pre; animation:rise .48s var(--sweep);
-}
-@media(min-width:901px) and (max-width:1150px) {
-  .preview-stack { font-size:10px; padding-inline:10px; right:12px; white-space:normal; }
-  .frame-count { font-size:10px; left:12px; }
-}
-@media(min-width:901px){
-  .preview { transition:box-shadow .7s, transform .6s var(--sweep); box-shadow:0 18px 95px -42px color-mix(in srgb,var(--tint) 65%,transparent); }
-  .preview:hover { transform:perspective(950px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg)); }
-  [data-layout=list] .project { position:relative; padding-inline:14px; transition:color .35s,background .4s; }
-  [data-layout=list] .project.selected { background:linear-gradient(90deg,color-mix(in srgb,var(--tint) 9%,transparent),transparent); }
-  [data-layout=list] .project::before {
-    content:''; position:absolute; left:0; width:3px; height:50%; top:25%; border-radius:3px;
-    scale:1 0; transition:scale .5s var(--sweep); background:var(--tint);
-  }
-  [data-layout=list] .project.selected::before { scale:1; }
-  [data-theme=dark] [data-layout=list] .project.selected .number,
-  html:not([data-theme]) [data-layout=list] .project.selected .number { color:color-mix(in srgb,var(--tint) 80%,white); }
-  [data-layout=list] .project.selected .open { color:#111; background:var(--tint); border-color:transparent; }
-  [data-theme=light] [data-layout=list] .project.selected .open { color:#111; background:var(--tint); }
-  .projects[data-layout=list] .project { padding-block:clamp(32px,3.2vw,54px); }
-}
-@media(max-width:700px) {
-  .pager button:not(.prev-slide,.next-slide) { flex:0 1 44px; min-width:0; }
-  .pager button:not(.prev-slide,.next-slide)::after { width:min(22px,65%); }
-  .pager :is(.prev-slide,.next-slide) { border:1px solid var(--rule); border-radius:50%; }
-  .pager .prev-slide { margin-right:auto; }
-  .pager .next-slide { margin-left:auto; }
-  .pager :is(.prev-slide,.next-slide)::after { display:none; }
-  .pager :is(.prev-slide,.next-slide):active { background:var(--accent); scale:.92; }
-}
-[data-swap=gallery] .project .title { view-transition-name:var(--project-name); width:fit-content; }
-[data-swap=gallery] .preview, [data-swap=gallery] [data-layout=grid] .selected .cover { view-transition-name:artwork; }
-[data-swap=gallery]::view-transition-group(*) { animation-duration:.48s; animation-timing-function:var(--sweep); }
-[data-swap=gallery]::view-transition-image-pair(artwork) { overflow:hidden; border-radius:20px; }
-[data-swap=gallery]::view-transition-old(artwork),[data-swap=gallery]::view-transition-new(artwork) { height:100%; object-fit:cover; }
-.project-list.arrived > .project, .bio.arrived > :is(p,.toolkit), .jobs .arrived > * { animation-name:unveil; animation-duration:.74s; animation-timing-function:var(--sweep); animation-fill-mode:backwards; }
+.bio.arrived > p, .jobs .arrived > * { animation-name:unveil; animation-duration:.74s; animation-timing-function:var(--sweep); animation-fill-mode:backwards; }
 :is(.bio,.jobs .arrived) > :nth-child(2) { animation-delay:.09s; }
 :is(.bio,.jobs .arrived) > :nth-child(3) { animation-delay:.18s; }
 .jobs .arrived > :nth-child(4) { animation-delay:.24s; }
 @keyframes unveil { from { opacity:.12; translate:0 42px; clip-path:inset(0 0 44%); } to { clip-path:inset(-6%); } }
-#study .details { animation:study-in .48s var(--sweep); }
-@keyframes study-in { from { opacity:0; translate:30px 0; } }
-#study[data-closing]::backdrop { animation:dim .18s reverse forwards; }
-#study .nodes button[aria-pressed=true], .technologies button[aria-pressed=true] { box-shadow:inset 0 0 28px #ff692319; }
-.technologies button { animation:tech-in .55s var(--sweep) backwards; }
-@keyframes tech-in { from { opacity:0; transform:perspective(600px) rotateX(-42deg) translateY(18px); } }
-.technologies button svg { transition:transform .5s var(--sweep); }
-.technologies button:hover svg { transform:translateY(-3px) rotate(-9deg) scale(1.12); }
 header.scrolled { background:color-mix(in srgb,var(--paper) 84%,transparent); backdrop-filter:blur(16px); }
 footer { overflow:clip; }
 footer::before { animation:afterglow 7s ease-in-out infinite alternate paused; }
@@ -330,9 +202,7 @@ footer.in-view::before { animation-play-state:running; }
 @keyframes afterglow { from {transform:scale(1.15) translateX(-4%)} to {transform:scale(1.3) translateX(5%)} }
 
 /* A saved user choice may opt into motion on a reduced-motion device. */
-html:not([data-motion=on]),html:not([data-motion=on]) .project-list { scroll-behavior:auto; }
+html:not([data-motion=on]) { scroll-behavior:auto; }
 html:not([data-motion=on]) *,html:not([data-motion=on]) *::before,html:not([data-motion=on]) *::after,html:not([data-motion=on]) dialog::backdrop {
   animation:none !important; transition:none !important;
 }
-html:not([data-motion=on]) .preview:hover { cursor:pointer; transform:none; }
-html:not([data-motion=on]) .view-project { display:none; }

@@ -45,7 +45,7 @@ export function Message({mailEnabled,draft}:{mailEnabled:boolean, draft:RefObjec
       for (const el of form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input,textarea')) el.value = ''
       setFeedback('Thank you. Your message has been sent.')
     } catch {
-      setFeedback('Delivery unconfirmed. ')
+      setFeedback('Delivery couldn’t be confirmed. ')
       setFallback(href)
     } finally { setBusy(false) }
   }
@@ -60,11 +60,11 @@ export function Message({mailEnabled,draft}:{mailEnabled:boolean, draft:RefObjec
     <label>Message<textarea name="message" defaultValue={draft.current.message} rows={4} maxLength={1500} required /></label>
     <input type="text" name="website" tabIndex={-1} autoComplete="off" hidden />
     <button disabled={busy} className="pill primary disabled:opacity-60" type="submit">{mailEnabled ? 'Send message' : 'Open email draft'}</button>
-    <p role="status">{feedback}{fallback && <a href={fallback}>Open an email draft instead.</a>}</p>
+    <p role="status">{feedback}{fallback && <a href={fallback}>Email Jawwad directly.</a>}</p>
   </form>
 }
 
-export function Footer() {
+export function Footer({mailEnabled}: {mailEnabled:boolean}) {
   const {open} = useControls()
   const [notice,notify] = useState('')
   const link = useRef<HTMLAnchorElement>(null)
@@ -88,14 +88,14 @@ export function Footer() {
   }
   return <footer id="contact">
     <div className="wrap">
-      <p className="eyebrow"><i className="slashes"/>Get in touch</p>
-      <h2>Let’s talk<span>.</span></h2>
+      <h2>Get in touch<span>.</span></h2>
+      <p className="contact-intro">For hiring inquiries or to discuss a project, email me with a short note about your team and what you’re working on.</p>
       <div className="email">
         <a ref={link} href={'mailto:'+email}>{email} <ArrowUpRight aria-hidden/></a>
-        <button className="copy" aria-label="Copy email address" onClick={copy}>{notice==='Email copied'?<Check/>:<Copy/>}</button>
+        <button className="copy" aria-label="Copy email address" onClick={copy}>{notice==='Email copied'?<Check aria-hidden/>:<Copy aria-hidden/>}</button>
         <span role="status">{notice}</span>
       </div>
-      <button className="pill primary write" aria-haspopup="dialog" onClick={()=>open('compose')}><span className="roll">Write a message</span> <ArrowUpRight aria-hidden/></button>
+      {mailEnabled && <button className="pill secondary write" aria-haspopup="dialog" onClick={()=>open('compose')}><span className="roll">Send a message</span> <ArrowUpRight aria-hidden/></button>}
       <div className="credits">
         <span>© {new Date().getFullYear()} Jawwad Kareem</span>
         <Social />

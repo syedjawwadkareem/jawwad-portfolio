@@ -1,14 +1,10 @@
 'use client'
 
 import {useLayoutEffect, useEffect, useRef, useState, type ReactNode} from 'react'
-import {animate} from 'motion/mini'
-import dynamic from 'next/dynamic'
 import {X} from 'lucide-react'
-import {pages, resume} from '@/lib/profile'
-import {projects} from '@/lib/projects'
+import {email, pages, resume} from '@/lib/profile'
 import {Message} from './contact'
 
-const Study = dynamic(() => import('./study'))
 import { Controls, useControls, type Panel } from './controls'
 
 function Modal({id, title, children}: {id:string, title:string, children:ReactNode}) {
@@ -16,17 +12,7 @@ function Modal({id, title, children}: {id:string, title:string, children:ReactNo
   const ref = useRef<HTMLDialogElement>(null)
   useLayoutEffect(() => {
     const dialog = ref.current!
-    const origin = document.activeElement
     dialog.showModal()
-    if (id === 'study' && document.documentElement.dataset.motion === 'on') {
-      const box = origin?.closest('.project,.preview')?.getBoundingClientRect()
-      const x = box ? box.left + box.width/2 - innerWidth/2 : 0
-      const y = box ? box.top + box.height/2 - innerHeight/2 : innerHeight * .25
-      animate(dialog, {
-        transform:[`translate(${x*.45}px,${y*.55}px) scale(.64)`,'none'],
-        opacity:[.25,1],
-      }, {duration:.47,ease:[.18,.85,.18,1]})
-    }
     return () => dialog.close()
   }, [])
   function dismiss() {
@@ -59,16 +45,20 @@ function clean(text: string) {
   return text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
 }
 
-function Palette() {
+type ProjectLink = {title:string, slug:string}
+
+function Palette({mailEnabled, projectLinks}: {mailEnabled:boolean, projectLinks:ProjectLink[]}) {
   const {open, toggleTheme, toggleMotion, motion} = useControls()
   const [query, setQuery] = useState('')
   const list = useRef<HTMLDivElement>(null)
   const field = useRef<HTMLInputElement>(null)
   const commands = [
-    ...[...pages, ['Technology stack','toolkit'], ['Contact','contact']]
+    ...[...pages, ['What I build','toolkit'], ['Contact','contact']]
       .map(([label, id]) => ({label: id === 'projects' ? 'Selected work' : label, run: () => { location.hash = id }})),
-    ...projects.map(({title},i) => ({ label:title, run: () => open(i) })),
-    { label:'Write a message', run: () => open('compose') },
+    ...projectLinks.map(({title,slug}) => ({ label:title, run: () => location.assign('/work/' + slug) })),
+    mailEnabled
+      ? { label:'Send a message', run: () => open('compose') }
+      : { label:'Email Jawwad', run: () => { location.href = 'mailto:' + email } },
     { label:'Download résumé', run: () => {
       const a = document.createElement('a')
       a.href = resume
@@ -103,7 +93,7 @@ function Palette() {
   </div>
 }
 
-export function Interactions({children, mailEnabled}: {children:ReactNode, mailEnabled:boolean}) {
+export function Interactions({children, mailEnabled, projectLinks}: {children:ReactNode, mailEnabled:boolean, projectLinks:ProjectLink[]}) {
   const [panel, open] = useState<Panel>(null)
   const [theme, setTheme] = useState('dark')
   const [motion, setMotion] = useState(false)
@@ -165,12 +155,9 @@ export function Interactions({children, mailEnabled}: {children:ReactNode, mailE
 
   return <Controls.Provider value={{open, theme, toggleTheme, motion, toggleMotion}}>
     {children}
-    {panel === 'palette' && <Modal id="palette" title="Command palette"><Palette /></Modal>}
+    {panel === 'palette' && <Modal id="palette" title="Command palette"><Palette mailEnabled={mailEnabled} projectLinks={projectLinks} /></Modal>}
     {panel === 'compose' && <Modal id="compose" title="contact form">
       <Message mailEnabled={mailEnabled} draft={draft}/>
-    </Modal>}
-    {typeof panel === 'number' && <Modal id="study" title="project">
-      <Study index={panel} key={panel} onNext={() => open((panel + 1) % projects.length)}/>
     </Modal>}
   </Controls.Provider>
 }

@@ -28,6 +28,7 @@ test('contact accepts only validated messages and uses a fixed destination', asy
   for (const data of [{email:'bad'},{message:' '},{name:' '},{website:'spam'},{message:'x'.repeat(1501)}]) {
     assert.equal((await post(data)).status,400)
   }
+  assert.equal((await post({unused:'x'.repeat(16000)})).status,413)
   assert.equal(send.mock.callCount(),0)
   const response = await post({to:'untrusted@example.com'})
   assert.equal(response.status,200)

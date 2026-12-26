@@ -2,6 +2,8 @@ import { Resend } from 'resend'
 import { email as recipient } from '@/lib/profile'
 
 const attempts = new Map<string,{count:number,until:number}>()
+const maxBodyBytes = 16000
+
 function failure(status:number) {
   return Response.json({accepted:false}, {status,headers:{'Cache-Control':'no-store'}})
 }
@@ -9,8 +11,30 @@ function failure(status:number) {
 export async function POST(request: Request) {
   if (!request.headers.get('content-type')?.startsWith('application/json')) return failure(415)
   if (request.headers.get('sec-fetch-site') === 'cross-site') return failure(403)
-  if (Number(request.headers.get('content-length')) > 16000) return failure(413)
-  const body = await request.json().catch(()=>null)
+  if (Number(request.headers.get('content-length')) > maxBodyBytes) return failure(413)
+  const reader = request.body?.getReader()
+  if (!reader) return failure(400)
+
+  let body
+  try {
+    const bytes = new Uint8Array(maxBodyBytes)
+    let size = 0
+    for (;;) {
+      const {done,value} = await reader.read()
+      if (done) break
+      if (size + value.byteLength > maxBodyBytes) {
+        await reader.cancel().catch(()=>{})
+        return failure(413)
+      }
+      bytes.set(value, size)
+      size += value.byteLength
+    }
+    body = JSON.parse(new TextDecoder('utf-8', {fatal:true}).decode(bytes.subarray(0,size)))
+  } catch {
+    return failure(400)
+  } finally {
+    reader.releaseLock()
+  }
   if (!body || typeof body !== 'object') return failure(400)
   const {name,email,message,website} = body
   if (website || ![name,email,message].every(value=>typeof value === 'string' && value.trim()) ||

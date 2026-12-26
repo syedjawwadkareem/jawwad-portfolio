@@ -1,7 +1,7 @@
 'use client'
 import {createContext, useContext} from 'react'
 
-export type Panel = 'palette' | 'compose' | number | null
+export type Panel = 'palette' | 'compose' | null
 export const Controls = createContext<{
   open: (panel: Panel) => void
   theme: string

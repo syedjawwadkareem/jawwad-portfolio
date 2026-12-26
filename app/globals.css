@@ -3,5 +3,6 @@
 @import "../style.css";
 @import "../refinements.css";
 @import "./motion.css";
+@import "./portfolio.css";
 @source "./";
 @source "../components";

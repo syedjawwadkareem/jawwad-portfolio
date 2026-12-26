@@ -1,6 +1,6 @@
 # Jawwad Kareem · Portfolio
 
-Next.js App Router, React and TypeScript. The homepage and six shareable project pages are prerendered. The optional contact endpoint runs on the server. Layout and typography use Tailwind CSS, custom CSS, Lucide icons, and locally hosted Geist fonts. The site uses CSS for scroll effects, Motion for project dialogs and Canvas for the waveform.
+Next.js App Router, React and TypeScript. The homepage and six shareable project pages are prerendered. The optional contact endpoint runs on the server. Layout and typography use Tailwind CSS, custom CSS, Lucide icons, and locally hosted Geist fonts. The site uses CSS for scroll effects and Canvas for the portrait waveform.
 
 ## Development
 
@@ -33,15 +33,15 @@ The homepage and all case studies share the same public origin in their canonica
 
 ## Contact delivery
 
-By default the contact form opens an email draft on the visitor’s device. To enable direct delivery, set `RESEND_API_KEY` and `CONTACT_FROM` in Vercel and redeploy. Use a sending key and an address on a verified domain from [Resend](https://resend.com/docs/api-reference/emails/send-email).
+By default the portfolio offers a direct email link. To add the contact form and enable direct delivery, set `RESEND_API_KEY` and `CONTACT_FROM` in Vercel and redeploy. Use a sending key and an address on a verified domain from [Resend](https://resend.com/docs/api-reference/emails/send-email).
 
 The client receives a Boolean indicating whether direct sending is configured. The server uses a fixed recipient in `lib/profile.ts`, a honeypot field and a per-instance throttle. The draft remains available if sending fails. Keep the key server-side.
 
 ## Content and navigation
 
-- Home and experience content live in `app/page.tsx`. Project summaries, steps and the simulated phone conversation live in `lib/projects.ts`. `components/cover.tsx` maps the original projects to the four quadrants of `public/projects.webp`.
-- Project links open a quick preview. Use the full-page link or open a project in a new tab for a shareable `/work/[slug]` page.
+- Home and experience content live in `app/page.tsx`. Project summaries and steps live in `lib/projects.ts`. The simulated phone conversation lives in `components/voice-example.tsx`. `components/cover.tsx` maps the original projects to the four quadrants of `public/projects.webp`.
+- Project cards link directly to their shareable `/work/[slug]` pages.
 - Use Ctrl+K or Command+K for quick actions. Light and dark modes persist locally. The site respects the reduced-motion setting.
 - The motion switch in the intro and the command palette overrides the system motion preference for this browser. The animated waveform pauses outside the viewport and behind dialogs.
 - Replace `public/Jawwad-Kareem-Resume.pdf` to update the résumé. The transparent portrait uses three local WebP sizes and a Next.js image loader. `public/share.jpg` supplies the social preview.
-- Geist font licenses are in `public`. Technology logos come from Simple Icons.
+- Geist font licenses are in `public`.

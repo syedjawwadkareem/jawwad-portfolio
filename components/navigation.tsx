@@ -15,7 +15,7 @@ export function Navigation() {
   const nav = useRef<HTMLElement>(null)
   const button = useRef<HTMLButtonElement>(null)
   useEffect(() => {
-    const sections = pages.map(([,id]) => document.getElementById(id)!)
+    const sections = pages.map(([,id]) => document.getElementById(id))
     let frame = 0
     function update() {
       frame = 0
@@ -23,7 +23,7 @@ export function Navigation() {
       const bar = progress.current
       if (!bar) return
       const range = document.documentElement.scrollHeight - innerHeight
-      const current = sections.findLastIndex(section => section.getBoundingClientRect().top <= 150)
+      const current = sections.findLastIndex(section => section && section.getBoundingClientRect().top <= 150)
       bar.style.transform = 'scaleX(' + Math.min(1,Math.max(0, scrollY / (range || 1))) + ')'
       setScrolled(scrollY > 36)
       select(current)
@@ -81,7 +81,7 @@ export function Navigation() {
           <Sun className="sun" aria-hidden /><Moon className="moon" aria-hidden />
         </button>
       </div>
-      <a className="pill talk" href="#contact"><span className="roll">Let’s talk</span> <ArrowUpRight aria-hidden /></a>
+      <a className="pill talk" href="#contact"><span className="roll">Contact</span> <ArrowUpRight aria-hidden /></a>
       <button id="menu" ref={button} aria-label="Toggle navigation" aria-controls="navigation" aria-expanded={menu} onClick={()=>setMenu(!menu)}>
         <span/><span/>
       </button>

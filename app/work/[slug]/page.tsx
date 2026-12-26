@@ -1,10 +1,11 @@
 import type {Metadata} from 'next'
 import Link from 'next/link'
 import {notFound} from 'next/navigation'
-import {ArrowLeft} from 'lucide-react'
+import {ArrowLeft, ArrowRight, ArrowUpRight, Download} from 'lucide-react'
 import Study from '@/components/study'
 import {projects} from '@/lib/projects'
 import {pageMetadata, structuredData} from '@/lib/seo'
+import {email, resume} from '@/lib/profile'
 
 type Props = {params:Promise<{slug:string}>}
 export const dynamicParams = false
@@ -20,9 +21,21 @@ export async function generateMetadata(props:Props):Promise<Metadata> {
 }
 export default async function ProjectPage(props:Props) {
   const project = await projectFor(props)
+  const next = projects[(project.index + 1) % projects.length]
   return <main className="case-page wrap py-10 sm:py-16">
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:structuredData(project)}} />
-    <Link href="/#projects" className="inline-flex items-center gap-3 mb-8 text-sm hover:text-orange-500"><ArrowLeft aria-hidden/>Jawwad Kareem · Selected work</Link>
-    <article className="case-content"><Study key={project.slug} index={project.index}/></article>
+    <div className="case-nav" role="navigation" aria-label="Case study navigation">
+      <Link href="/#projects" prefetch={false} className="text-link"><ArrowLeft aria-hidden/>All case studies</Link>
+      <a className="text-link" href={resume} download>Download résumé <Download aria-hidden/></a>
+    </div>
+    <Study project={project}/>
+    <section className="case-contact" aria-labelledby="case-contact-heading">
+      <h2 id="case-contact-heading">Get in touch</h2>
+      <p>Contact Jawwad Kareem about this project or a role.</p>
+      <a className="pill primary" href={'mailto:' + email}>Email Jawwad <ArrowUpRight aria-hidden/></a>
+    </section>
+    <Link href={'/work/' + next.slug} prefetch={false} className="case-next text-link">
+      <span>Next case study<strong>{next.title}</strong></span><ArrowRight aria-hidden/>
+    </Link>
   </main>
 }

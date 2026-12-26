@@ -8,21 +8,23 @@ import { Toolkit } from '@/components/toolkit'
 import { Footer } from '@/components/contact'
 import { resume } from '@/lib/profile'
 import { pageMetadata, structuredData } from '@/lib/seo'
+import { projects } from '@/lib/projects'
 
 export const metadata = pageMetadata()
 
 export default function Home() {
-  return <Interactions mailEnabled={Boolean(process.env.RESEND_API_KEY && process.env.CONTACT_FROM)}>
+  const mailEnabled = Boolean(process.env.RESEND_API_KEY && process.env.CONTACT_FROM)
+  return <Interactions mailEnabled={mailEnabled} projectLinks={projects.map(({title,slug}) => ({title,slug}))}>
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:structuredData()}} />
     <BrandIcons />
-    <a className="skip" href="#projects">Skip to projects</a>
+    <a className="skip" href="#main-content">Skip to main content</a>
     <Navigation />
-    <main>
+    <main id="main-content" tabIndex={-1}>
       <section className="hero" aria-labelledby="name">
         <Portrait />
         <div className="wrap hero-inner">
           <div className="intro">
-            <p className="eyebrow"><i className="slashes" />Software Engineer</p>
+            <p className="eyebrow"><i className="slashes" aria-hidden />Software Engineer</p>
             <h1 id="name" aria-label="Jawwad Kareem">
               {['Jawwad','Kareem.'].map(word =>
                 <span className="line" key={word} aria-hidden>
@@ -33,21 +35,27 @@ export default function Home() {
                 </span>
               )}
             </h1>
-            <p className="summary">I build <span>backend APIs</span>, full-stack products, and <span>real-time systems</span> for chat, calling and AI workflows.</p>
+            <p className="hero-headline">Backend APIs and real-time web apps</p>
+            <p className="summary">I use TypeScript, Node.js, and Next.js to build dealership reporting, team communication tools, and AI voice agents.</p>
             <div className="actions">
-              <a className="pill primary" href="#projects"><span className="roll">Explore work</span> <ArrowDown aria-hidden /></a>
-              <a className="pill secondary" href={resume} download><span className="roll">Résumé</span> <Download aria-hidden /></a>
+              <a className="pill primary" href="#projects"><span className="roll">View case studies</span> <ArrowDown aria-hidden /></a>
+              <a className="pill secondary" href={resume} download><span className="roll">Download résumé</span> <Download aria-hidden /></a>
             </div>
           </div>
           <div className="hero-bottom">
             <Social />
-            <div className="location"><MapPin aria-hidden />Karachi, PK <Clock /></div>
+            <div className="location"><MapPin aria-hidden />Karachi <Clock /></div>
             <MotionSwitch />
-            <a className="scroll" href="#projects" aria-label="Scroll to selected work"><span>Scroll to explore</span><i><ArrowDown aria-hidden /></i></a>
           </div>
         </div>
       </section>
+      <div className="wrap credentials" aria-label="Professional highlights">
+        <p><strong>206+ API routes</strong><span>Express and NestJS</span></p>
+        <p><strong>MAC World Technology</strong><span>Software Engineer since April 2025</span></p>
+        <p><strong>NED University</strong><span>BE Computer Systems Engineering</span></p>
+      </div>
       <Gallery />
+      <Toolkit />
       <section className="wrap section split" id="experience" aria-labelledby="jobs-heading">
         <div className="section-intro">
           <h2 id="jobs-heading">Experience<span>.</span></h2>
@@ -58,8 +66,11 @@ export default function Home() {
             <p className="dates">Apr 2025 — Present</p>
             <h3>Software Engineer</h3>
             <p className="company">MAC World Technology</p>
-            <p>I’ve built 206+ Express and NestJS API routes with role-based access, validation and MongoDB transactions. I develop real-time Next.js apps with Socket.IO and WebRTC, and build data pipelines for reporting, browser automation and lead intake.</p>
-            <p>I manage Linux deployments with Nginx, PM2, systemd and Docker, and integrate AWS S3 and AI telephony using Asterisk and SIP.</p>
+            <ul className="experience-points">
+              <li>Built 206+ Express and NestJS API routes with validation, role-based access, and MongoDB transactions.</li>
+              <li>Built Next.js apps with Socket.IO and WebRTC, plus data pipelines for reporting, browser automation, and lead intake.</li>
+              <li>Managed Linux deployments with Nginx, PM2, systemd, and Docker. Integrated AWS S3 and AI telephony using Asterisk and SIP.</li>
+            </ul>
           </article>
           <article>
             <p className="dates">Mar 2024 — Jul 2024</p>
@@ -76,13 +87,13 @@ export default function Home() {
           <p className="degree">BE Computer Systems Engineering<br/><span>NED University · 2021–2025</span><br/><span>CGPA 3.942 / 4.0</span></p>
         </div>
         <div className="bio">
-          <p>I’m Jawwad Kareem, a software engineer based in Karachi, Pakistan. I work across TypeScript, Node.js and Next.js, from dealership reporting pipelines to enterprise apps with real-time chat and video calls.</p>
-          <p>At NED University of Engineering &amp; Technology, I built a web app that brings Urdu translation, text recognition and speech tools together.</p>
-          <Toolkit />
+          <p>I’m a software engineer in Karachi, Pakistan, working across backend and full-stack development at MAC World Technology.</p>
+          <p>I’ve led development of a multi-site dealership CRM, built an operations portal with live chat and WebRTC calls, and connected phone systems to AI voice agents. My work spans the API, database, background jobs, and deployment.</p>
+          <p>I earned a BE in Computer Systems Engineering at NED University of Engineering &amp; Technology, where I built a web app for Urdu translation, text recognition, and speech tools.</p>
         </div>
       </section>
     </main>
-    <Footer />
+    <Footer mailEnabled={mailEnabled} />
     <Choreography />
   </Interactions>
 }
