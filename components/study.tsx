@@ -43,6 +43,15 @@ export default function Study({index,onNext}:{index:number,onNext?:()=>void}) {
       <Heading ref={title} id="project-title" tabIndex={-1}>{project.title}</Heading>
       <p className="problem">{project.problem}</p>
       <p className="description">{project.description}</p>
+      {!onNext && project.audiences && <section className="project-audiences" aria-labelledby="project-audiences-heading">
+        <h2 id="project-audiences-heading">Who uses it</h2>
+        <dl>
+          {project.audiences.map(([role, workflow]) => <div key={role}>
+            <dt>{role}</dt>
+            <dd>{workflow}</dd>
+          </div>)}
+        </dl>
+      </section>}
       <div className="flow">
         <Subheading>How it works</Subheading>
         <div className="nodes" role="group" aria-label="Explore the system">

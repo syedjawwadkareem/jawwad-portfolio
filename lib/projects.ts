@@ -3,20 +3,20 @@ const summaries = [
     slug: 'booran-sales-floor',
     title: 'Booran Sales Floor',
     focus: 'Automotive CRM and Inventory',
-    summary: 'An automotive CRM and inventory platform with scheduled integrations and three-tier caching for multi-site dealership reporting.',
+    summary: 'A multi-site CRM for Booran Motors that combines leads, vehicle stock, trade-ins and follow-ups with near-real-time dealership reporting.',
     type: 'Automotive CRM & inventory',
     dates: 'Aug 2026 — Present',
-    description: 'I led development of a multi-site dealership platform for leads, stock, trade-ins and sales reporting. The Next.js frontend and Express API bring data from multiple MongoDB databases into one workflow for dealership teams.',
+    description: 'I led development of Booran Motors’ multi-site sales CRM and operations dashboard. It syncs data from dealership systems into one workspace and uses a three-tier cache with a background worker to keep reporting responsive throughout the day.',
     stack: ['Next.js', 'Express', 'MongoDB', 'Playwright', 'Cheerio', 'PM2', 'systemd', 'Nginx'],
   },
   {
     slug: 'neximet',
     title: 'Neximet',
     focus: 'Enterprise Operations and WebRTC',
-    summary: 'A Next.js operations portal with role-based access, offline support, Socket.IO chat and WebRTC audio and video calling.',
+    summary: 'An installable operations portal that combines HR, project tracking, invoicing, company email, live chat, meetings and WebRTC calling.',
     type: 'Enterprise operations & calling',
     dates: 'Sep 2026 — Nov 2026',
-    description: 'I built a Next.js and Express progressive web app for staff and clients. It brings HR, attendance, payroll, projects, time logs, invoicing and mail together with chat, meetings and an AI assistant.',
+    description: 'I built Neximet as an installable workspace for employees, managers and clients. It combines HR, attendance, payroll, project tracking, PDF invoicing and company email with live chat, meetings, WebRTC calling and an AI assistant.',
     stack: ['Next.js', 'React', 'TypeScript', 'Express', 'MongoDB', 'Socket.IO', 'WebRTC', 'coTURN', 'Web Push'],
   },
   {
@@ -61,9 +61,20 @@ const summaries = [
   },
 ]
 
-const studies = [
+type StudyDetails = {
+  problem: string
+  audiences?: readonly (readonly [role: string, workflow: string])[]
+  steps: readonly (readonly [label: string, detail: string])[]
+}
+
+const studies: readonly StudyDetails[] = [
   {
-    problem: 'Dealership teams need a current view of leads, vehicle stock and sales to make decisions throughout the day.',
+    problem: 'Dealership teams had to switch between lead, inventory, appraisal and messaging tools or wait for reports to see how a site was performing.',
+    audiences: [
+      ['Sales teams and managers', 'Track walk-ins and leads in Today, manage follow-ups in FLWUP, and monitor CRM performance in Pulse. Teams also handle incoming lead emails, SMS replies and campaigns.'],
+      ['Dealer principals and executives', 'Use the DP dashboard to compare sales, stock history, inventory turnover, costs and engagement across dealership sites.'],
+      ['Inventory and trade-in teams', 'Track vehicles synced from DealerSocket, Nextgate and VirtualYard. Manage trade-in evidence and check valuations from iAppraise.'],
+    ],
     steps: [
       ['Data ingestion', 'Scheduled jobs use APIs, Playwright and Cheerio to bring records from DealerSocket, Nextgate, FLWUP, VirtualYard and Connex into the platform. IMAP and SMS integrations support lead intake and follow-up.'],
       ['Report generation', 'A dedicated PM2 worker precomputes around 425 dashboard snapshots every 45 seconds. It reuses identical MongoDB queries within each cycle and publishes results as atomic disk snapshots.'],
@@ -71,11 +82,16 @@ const studies = [
     ],
   },
   {
-    problem: 'Teams across departments need shared workflows and built-in communication, with permissions that protect payroll and other sensitive records.',
+    problem: 'Daily work was spread across separate tools for HR, projects, billing, email and communication. Sharing work with clients also required keeping internal records private.',
+    audiences: [
+      ['Employees', 'Log attendance and project hours, view shifts, leave and deductions, and work on tasks. Use company email, chat, meetings and audio or video calls, with push alerts for updates.'],
+      ['HR and management', 'Configure attendance and leave policies, approve adjustments, manage access to payroll and client records, post announcements and generate PDF invoices.'],
+      ['Clients', 'View project updates and documents shared with their account through the client portal.'],
+    ],
     steps: [
       ['Operations workflows', 'Role-based access controls who can view attendance, payroll, projects and client records. MongoDB replica-set transactions keep related writes consistent, and PDFKit generates invoices.'],
       ['Real-time communication', 'Socket.IO delivers chat and presence. WebRTC enables audio and video calls using a self-hosted coTURN relay. Web Push delivers chat, call and meeting notifications.'],
-      ['PWA, mail and AI', 'A service worker provides an offline fallback. IMAP and SMTP power the built-in email client, and the AI assistant streams responses using server-sent events.'],
+      ['PWA, mail and AI', 'A service worker provides an offline fallback. IMAP and SMTP power company email, and team members can connect AI providers and have assistant conversations that stream responses inside the portal.'],
     ],
   },
   {
@@ -110,7 +126,7 @@ const studies = [
       ['Sequelize', 'The data layer uses Sequelize models to keep database operations separate from the service logic.'],
     ],
   },
-] as const
+]
 
 export const script = [
   'Caller · “Can I arrange a repair for Friday?”',

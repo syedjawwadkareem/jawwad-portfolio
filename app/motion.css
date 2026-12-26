@@ -23,6 +23,19 @@ h1 .line .period { color:var(--accent); transform-origin:center 86%; }
 .case-content h1 { font-size:clamp(28px,7vw,78px); letter-spacing:-.05em; line-height:1.04; overflow-wrap:anywhere; }
 .case-content .problem { font-size:clamp(20px,2vw,28px); line-height:1.35; margin-block:25px; }
 .case-content .description { font-size:18px; }
+.project-audiences { margin-block:36px; }
+.project-audiences h2 { font-size:21px; letter-spacing:-.03em; }
+.project-audiences dl { border-block:1px solid var(--rule); }
+.project-audiences dl > div {
+  display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 2.15fr);
+  gap:clamp(12px, 2.5vw, 32px); padding-block:16px;
+}
+.project-audiences dl > div + div { border-top:1px solid var(--rule); }
+.project-audiences dt { font-weight:550; color:var(--ink); }
+.project-audiences dd { margin:0; color:var(--muted); line-height:1.6; }
+@media (max-width:640px) {
+  .project-audiences dl > div { grid-template-columns:1fr; gap:5px; }
+}
 .case-content .flow { margin-block:36px; }
 .case-link { display:inline-flex; align-items:center; gap:5px; color:var(--muted); }
 .case-link:hover { color:var(--accent); }
