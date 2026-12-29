@@ -1,7 +1,14 @@
+import { profile } from './profile'
+
+const company = {label:'Company', name:profile.company}
+const university = {label:'University', name:profile.education.university}
+
 const summaries = [
   {
     slug: 'booran-sales-floor',
     title: 'Booran Sales Floor',
+    organization: company,
+    client: 'Booran Motors',
     card: 'Multi-site dealership CRM with automated lead and inventory sync. Its reporting worker precomputes about 425 dashboard snapshots every 45 seconds.',
     type: 'Automotive CRM & inventory',
     dates: 'Aug 2026 — Present',
@@ -13,6 +20,7 @@ const summaries = [
   {
     slug: 'neximet',
     title: 'Neximet',
+    organization: company,
     card: 'An installable workspace for HR, projects and billing, with role-based access, live chat and WebRTC audio and video calls.',
     type: 'Enterprise operations & calling',
     dates: 'Sep 2026 — Nov 2026',
@@ -24,6 +32,7 @@ const summaries = [
   {
     slug: 'mia-tradie',
     title: 'Mia Tradie',
+    organization: company,
     card: 'Answers calls for trades businesses and can send an SMS or email follow-up after the call.',
     type: 'AI telephony platform',
     dates: 'Feb 2026 — Jun 2026',
@@ -35,6 +44,7 @@ const summaries = [
   {
     slug: 'flyingkiwi',
     title: 'FlyingKiwi',
+    organization: company,
     card: 'Supports mobile subscribers with focused answers to service questions through an Octane-connected chatbot.',
     type: 'AI customer support chatbot',
     dates: 'Nov 2025 — Feb 2026',
@@ -46,6 +56,7 @@ const summaries = [
   {
     slug: 'collector-car-depot',
     title: 'CollectorCarDepot',
+    organization: company,
     card: 'A NestJS and MongoDB API for a classic car marketplace, with a React CMS for editors.',
     type: 'Classic car marketplace',
     dates: 'Sep 2025 — Oct 2025',
@@ -57,6 +68,7 @@ const summaries = [
   {
     slug: 'urdu-language-services',
     title: 'Urdu Language Services',
+    organization: university,
     card: 'Translation, text recognition, text-to-speech and speech-to-text for Urdu in one web app.',
     type: 'Final year project',
     dates: 'Oct 2024 — Jun 2025',

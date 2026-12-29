@@ -6,7 +6,7 @@ import { Portrait, Clock, Choreography, MotionSwitch } from '@/components/effect
 import { Gallery } from '@/components/gallery'
 import { Toolkit } from '@/components/toolkit'
 import { Footer } from '@/components/contact'
-import { resume } from '@/lib/profile'
+import { profile, resume } from '@/lib/profile'
 import { pageMetadata, structuredData } from '@/lib/seo'
 import { projects } from '@/lib/projects'
 
@@ -24,8 +24,8 @@ export default function Home() {
         <Portrait />
         <div className="wrap hero-inner">
           <div className="intro">
-            <p className="eyebrow"><i className="slashes" aria-hidden />Software Engineer</p>
-            <h1 id="name" aria-label="Jawwad Kareem">
+            <p className="eyebrow"><i className="slashes" aria-hidden />{profile.role}</p>
+            <h1 id="name" aria-label={profile.name}>
               {['Jawwad','Kareem.'].map(word =>
                 <span className="line" key={word} aria-hidden>
                   {Array.from(word, (letter,i) =>
@@ -51,8 +51,8 @@ export default function Home() {
       </section>
       <div className="wrap credentials" aria-label="Professional highlights">
         <p><strong>206+ API routes</strong><span>Express and NestJS</span></p>
-        <p><strong>MAC World Technology</strong><span>Software Engineer since April 2025</span></p>
-        <p><strong>NED University</strong><span>BE Computer Systems Engineering</span></p>
+        <p><strong>{profile.company}</strong><span>{profile.role} since <time dateTime="2025-04">April 2025</time></span></p>
+        <p><strong>{profile.education.shortName}</strong><span>{profile.education.degree}</span></p>
       </div>
       <Gallery />
       <Toolkit />
@@ -63,9 +63,9 @@ export default function Home() {
         </div>
         <div className="jobs">
           <article>
-            <p className="dates">Apr 2025 — Present</p>
-            <h3>Software Engineer</h3>
-            <p className="company">MAC World Technology</p>
+            <p className="dates"><time dateTime="2025-04">Apr 2025</time> — Present</p>
+            <h3>{profile.role}</h3>
+            <p className="company">{profile.company}</p>
             <ul className="experience-points">
               <li>Built 206+ Express and NestJS API routes with validation, role-based access, and MongoDB transactions.</li>
               <li>Built Next.js apps with Socket.IO and WebRTC, plus data pipelines for reporting, browser automation, and lead intake.</li>
@@ -73,7 +73,7 @@ export default function Home() {
             </ul>
           </article>
           <article>
-            <p className="dates">Mar 2024 — Jul 2024</p>
+            <p className="dates"><time dateTime="2024-03">Mar 2024</time> — <time dateTime="2024-07">Jul 2024</time></p>
             <h3>Trainee Software Engineer</h3>
             <p className="company">CloudJunction Advisors Inc.</p>
             <p>I helped design and document a Salesforce application, wrote Apex code, built Lightning Web Components, and managed user roles and permissions.</p>
@@ -84,12 +84,12 @@ export default function Home() {
       <section className="wrap section split" id="about" aria-labelledby="about-heading">
         <div className="section-intro">
           <h2 id="about-heading">About me<span>.</span></h2>
-          <p className="degree">BE Computer Systems Engineering<br/><span>NED University · 2021–2025</span><br/><span>CGPA 3.942 / 4.0</span></p>
+          <p className="degree">{profile.education.degree}<br/><span>{profile.education.shortName} · <time dateTime="2021">2021</time>–<time dateTime="2025">2025</time></span><br/><span>CGPA 3.942 / 4.0</span></p>
         </div>
         <div className="bio">
-          <p>I’m a software engineer in Karachi, Pakistan, working across backend and full-stack development at MAC World Technology.</p>
-          <p>I’ve led development of a multi-site dealership CRM, built an operations portal with live chat and WebRTC calls, and connected phone systems to AI voice agents. My work spans the API, database, background jobs, and deployment.</p>
-          <p>I earned a BE in Computer Systems Engineering at NED University of Engineering &amp; Technology, where I built a web app for Urdu translation, text recognition, and speech tools.</p>
+          <p>I’m {profile.name}, a software engineer based in {profile.location.city}, {profile.location.country}. At {profile.company}, I build backend APIs and full-stack products with TypeScript, Node.js, NestJS, and Next.js.</p>
+          <p>My experience includes dealership reporting, enterprise chat and WebRTC calls, and AI voice agents. I’ve built APIs, designed data pipelines and background jobs, and handled deployments.</p>
+          <p>I earned a {profile.education.degree} at {profile.education.university} in 2025. My final-year project brought Urdu translation, text recognition, and speech tools into one web app.</p>
         </div>
       </section>
     </main>

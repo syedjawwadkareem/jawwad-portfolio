@@ -10,6 +10,7 @@ function ProjectCard({project, featured = false}: {project: Project, featured?: 
       <div className="work-card-body">
         <p className="work-type">{project.type}</p>
         <h3 id={'work-' + project.slug}>{project.title}</h3>
+        <p className="work-organization">{project.organization.name}</p>
         <p className="work-description">{project.card}</p>
         <span className="work-card-action" aria-hidden>Read case study <ArrowUpRight /></span>
       </div>

@@ -8,6 +8,10 @@ export default function Study({project}: {project: Project}) {
       <p className="dates">{project.type} · {project.dates}</p>
       <h1>{project.title}</h1>
       <p className="case-lede">{project.description}</p>
+      <dl className="case-credits">
+        <div><dt>{project.organization.label}</dt><dd>{project.organization.name}</dd></div>
+        {project.client && <div><dt>Client</dt><dd>{project.client}</dd></div>}
+      </dl>
     </div>
     <div className="case-facts">
       <section aria-labelledby="case-role">

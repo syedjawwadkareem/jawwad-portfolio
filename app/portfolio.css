@@ -33,6 +33,7 @@
 .work-card-body { display: flex; flex-direction: column; flex: 1; align-items: start; padding: clamp(18px, 2.5vw, 32px); }
 .work-type, .capability-tools { font: var(--mono); color: var(--muted); }
 .work-card h3, .capability h3 { margin-block: 7px 9px; }
+.work-organization { color: var(--ink); font-size: 14px; font-weight: 540; margin-bottom: 8px; }
 .work-description, .capability > p:not(.capability-tools) { color: var(--muted); line-height: 1.6; max-width: 55ch; }
 .work-card-action { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 560; padding-top: 16px; margin-top: auto; }
 .work-link:is(:hover,:focus-visible) .work-card-action { color: var(--accent); }
@@ -64,6 +65,9 @@ footer .email > a { text-decoration: underline; text-underline-offset: .2em; tex
 .case-intro .dates { overflow-wrap: anywhere; }
 .case-content h1 { margin-block: 14px 16px; font-size: clamp(40px, 7.2vw, 80px); }
 .case-lede { font-size: clamp(19px, 2.7vw, 27px); line-height: 1.43; max-width: 50ch; }
+.case-credits { display: flex; flex-wrap: wrap; gap: 12px 28px; margin: 16px 0 0; }
+.case-credits dt { color: var(--muted); font: var(--mono); }
+.case-credits dd { margin: 2px 0 0; font-weight: 540; }
 .case-facts { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: var(--content-gap); margin-block: 28px 32px; }
 .case-facts section { background: var(--surface); border: 1px solid var(--rule); border-radius: 16px; padding: 18px; }
 .case-facts h2, .case-section h2, .case-contact h2 { font-size: clamp(20px, 3vw, 26px); letter-spacing: -.03em; margin-bottom: 10px; }
