@@ -1,8 +1,8 @@
 const capabilities = [
   {
     title: 'Backend APIs and data',
-    description: 'Build TypeScript APIs, design database models and automate data sync and reporting.',
-    tools: 'Node.js · Express · NestJS · MongoDB',
+    description: 'Build REST and SOAP integrations, design database models, and automate data sync and reporting.',
+    tools: 'Node.js · Express · NestJS · Python · FastAPI',
     project: {name:'Booran Sales Floor', slug:'booran-sales-floor'},
   },
   {
@@ -13,9 +13,9 @@ const capabilities = [
   },
   {
     title: 'AI voice and chat',
-    description: 'Connect phone and chat systems to language models and automate follow-up by SMS or email.',
-    tools: 'Asterisk · SIP · LLM integrations',
-    project: {name:'Mia Tradie', slug:'mia-tradie'},
+    description: 'Build AI calling workflows with booking capture, knowledge bases, structured outputs, and follow-up by SMS or email.',
+    tools: 'OpenAI Realtime · Asterisk ARI · SIP · Enfonica',
+    project: {name:'Voxa', slug:'voxa'},
   },
 ]
 

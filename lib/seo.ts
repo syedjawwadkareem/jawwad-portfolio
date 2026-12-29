@@ -6,7 +6,7 @@ export const origin = new URL(process.env.SITE_URL || 'https://jawwad-portfolio-
 export const homepageLastModified = '2026-12-29'
 const {name, role, company, location, education} = profile
 const siteTitle = `${name} — ${role} in ${location.city}, ${location.country}`
-const bio = `${name} is a software engineer at ${company} in ${location.city}, ${location.country}, specializing in backend APIs and real-time apps. ${education.shortName} graduate.`
+const bio = `${name}, software engineer at ${company} in ${location.city}, Pakistan. Full-stack TypeScript, backend APIs, WebRTC, and AI voice. ${education.shortName} graduate.`
 
 export function pageMetadata(): Metadata {
   const title = siteTitle
@@ -28,10 +28,10 @@ const person = {
   description:bio, image:origin + '/jawwad.webp', jobTitle:role,
   homeLocation:{'@type':'City',name:location.city,containedInPlace:{'@type':'Country',name:location.country}},
   worksFor:{'@type':'Organization',name:company},
-  hasOccupation:{'@type':'Occupation',name:role,description:'Backend APIs, full-stack web applications, real-time communication, and AI telephony.'},
+  hasOccupation:{'@type':'Occupation',name:role,description:'Full-stack TypeScript, REST and SOAP integrations, WebRTC, and AI telephony.'},
   alumniOf:{'@type':'CollegeOrUniversity','@id':origin+'/#university',name:education.university,alternateName:education.shortName},
   hasCredential:{'@type':'EducationalOccupationalCredential',name:education.degree,credentialCategory:'Degree',recognizedBy:{'@id':origin+'/#university'}},
-  knowsAbout:['TypeScript','Node.js','NestJS','Next.js','Backend API development','WebRTC','AI voice applications'],
+  knowsAbout:['TypeScript','Node.js','NestJS','Next.js','Python','FastAPI','REST APIs','SOAP APIs','WebRTC','OpenAI Realtime','Asterisk'],
   sameAs:[github, linkedin],
 }
 

@@ -158,6 +158,10 @@ footer h2.arrived ~ .credits { animation-delay:.26s; }
   --cover-ink:#79d6e2;
   background:radial-gradient(ellipse at 64% 24%, #244650, #101a22 75%);
 }
+.cover[data-art="voxa"] {
+  --cover-ink:#b4a7fa;
+  background:radial-gradient(ellipse at 64% 24%, #3e345d, #181423 75%);
+}
 .cover-interface {
   position:absolute; inset:13% 13% 16%; display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr)); grid-template-rows:1fr 2fr;
@@ -190,6 +194,11 @@ footer h2.arrived ~ .credits { animation-delay:.26s; }
   grid-column:auto; background:linear-gradient(145deg,#79d6e23d,#ffffff06);
 }
 [data-art="neximet"] .cover-interface i:last-child::after { content:none; }
+[data-art="voxa"] .cover-interface i:last-child::after {
+  inset:12% 5%;
+  background:repeating-linear-gradient(90deg,var(--cover-ink) 0 2px,transparent 2px 8px);
+  clip-path:polygon(0 46%, 10% 34%, 22% 39%, 30% 17%, 38% 27%, 48% 2%, 55% 25%, 61% 13%, 72% 39%, 83% 23%, 92% 40%, 100% 46%, 100% 54%, 92% 60%, 83% 77%, 72% 61%, 61% 87%, 55% 75%, 48% 98%, 38% 73%, 30% 83%, 22% 61%, 10% 66%, 0 54%);
+}
 .bio.arrived > p, .jobs .arrived > * { animation-name:unveil; animation-duration:.74s; animation-timing-function:var(--sweep); animation-fill-mode:backwards; }
 :is(.bio,.jobs .arrived) > :nth-child(2) { animation-delay:.09s; }
 :is(.bio,.jobs .arrived) > :nth-child(3) { animation-delay:.18s; }

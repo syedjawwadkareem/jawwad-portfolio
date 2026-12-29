@@ -13,9 +13,21 @@ const summaries = [
     type: 'Automotive CRM & inventory',
     dates: 'Aug 2026 — Present',
     description: 'A sales CRM and operations dashboard that brings leads, inventory, trade-ins, SMS and email into one workspace for Booran Motors.',
-    role: 'I led development and built the data integrations and three-tier reporting cache.',
+    role: 'I led the dealership integrations and built a three-tier reporting cache for the multi-site CRM.',
     outcome: 'A background worker precomputes about 425 dashboard snapshots every 45 seconds. The API can read those reports from disk instead of calculating them for each request.',
     stack: ['Next.js', 'Express', 'MongoDB', 'Playwright', 'Cheerio', 'PM2', 'systemd', 'Nginx'],
+  },
+  {
+    slug: 'voxa',
+    title: 'Voxa',
+    organization: {label:'Affiliation', name:'Personal project'},
+    card: 'A multi-tenant AI contact center and CRM with browser calling, live coaching, outbound campaigns, and usage-based billing.',
+    type: 'AI contact center & CRM',
+    dates: 'Jul 2026 — Present',
+    description: 'A contact center workspace that puts agents, leads, calls, AI agent configuration, and usage reporting in one place.',
+    role: 'I’m building the Next.js and Express application, including the SIP and WebRTC dialer, supervisor coaching, AI agent workflows, and usage tracking.',
+    outcome: 'The current build includes coached calls, retryable outbound IVR campaigns, configurable knowledge bases for AI agents, structured call outputs, and tenant-level usage summaries.',
+    stack: ['Next.js', 'React', 'TypeScript', 'Express', 'MongoDB', 'Asterisk ARI', 'SIP', 'WebRTC', 'JsSIP'],
   },
   {
     slug: 'neximet',
@@ -25,7 +37,7 @@ const summaries = [
     type: 'Enterprise operations & calling',
     dates: 'Sep 2026 — Nov 2026',
     description: 'An installable workspace for HR, projects, billing and company email, with built-in chat, meetings, audio and video calls, and an AI assistant.',
-    role: 'I built the Next.js and Express portal, including its live communication and notification features.',
+    role: 'I built features for the Next.js and Express portal, including Socket.IO chat, WebRTC calling, and workers for Web Push alerts.',
     outcome: 'Employees and managers can run daily operations and communicate in one workspace. Clients can see project updates and documents shared with their accounts.',
     stack: ['Next.js', 'React', 'TypeScript', 'Express', 'MongoDB', 'Socket.IO', 'WebRTC', 'coTURN', 'Web Push'],
   },
@@ -33,37 +45,37 @@ const summaries = [
     slug: 'mia-tradie',
     title: 'Mia Tradie',
     organization: company,
-    card: 'Answers calls for trades businesses and can send an SMS or email follow-up after the call.',
+    card: 'Turns missed calls into booking requests with an AI voice agent and sends call summaries by SMS or email.',
     type: 'AI telephony platform',
     dates: 'Feb 2026 — Jun 2026',
-    description: 'An AI voice agent that answers calls for trades businesses while teams are away on a job.',
-    role: 'I built the Asterisk and SIP voice workflow, connected it to a language model, and added SMS and email follow-up.',
-    outcome: 'The workflow can accept a customer request over the phone and continue the conversation after the call.',
-    stack: ['Asterisk', 'SIP', 'LLMs', 'SMS', 'Email'],
+    description: 'A missed-call booking workflow for trades businesses that are often away from the phone while on a job.',
+    role: 'I connected Enfonica and Asterisk SIP to OpenAI Realtime for the live booking conversation and built the SMS and email summary workflow.',
+    outcome: 'The agent can capture a customer’s booking request over the phone and send the trades team a summary to follow up.',
+    stack: ['NestJS', 'Enfonica', 'Asterisk ARI', 'SIP', 'OpenAI Realtime', 'SMS', 'Email'],
   },
   {
     slug: 'flyingkiwi',
     title: 'FlyingKiwi',
     organization: company,
-    card: 'Supports mobile subscribers with focused answers to service questions through an Octane-connected chatbot.',
-    type: 'AI customer support chatbot',
+    card: 'A telecom self-service portal for SIM and eSIM purchases, number porting, plan changes, and AI-assisted support.',
+    type: 'Telecom self-service platform',
     dates: 'Nov 2025 — Feb 2026',
-    description: 'A customer support chatbot for an Octane-connected mobile network provider.',
-    role: 'I developed and maintained the chatbot, with a focus on keeping replies specific to the mobile service question.',
-    outcome: 'Subscribers can ask a service question and receive a focused reply with a clear next step.',
-    stack: ['Conversational AI', 'Octane', 'Telecom'],
+    description: 'A Next.js customer portal that connects telecom purchases and account changes to an Octane-backed mobile service.',
+    role: 'I built portal features and NestJS integrations for SIM provisioning, number porting, OTP verification, eSIM QR delivery, and AI support with email escalation.',
+    outcome: 'Customers can buy an eSIM or physical SIM, bring their number, change plans, and get help through the same portal.',
+    stack: ['Next.js', 'React', 'NestJS', 'Octane SOAP APIs', 'Grok', 'Email'],
   },
   {
     slug: 'collector-car-depot',
     title: 'CollectorCarDepot',
     organization: company,
-    card: 'A NestJS and MongoDB API for a classic car marketplace, with a React CMS for editors.',
+    card: 'Listing drafts, publishing, and S3 media uploads for a classic car marketplace with a Next.js storefront and React CMS.',
     type: 'Classic car marketplace',
     dates: 'Sep 2025 — Oct 2025',
-    description: 'A classic car marketplace with a React content management system for vehicle listings.',
-    role: 'I built the NestJS backend and API layer and modeled vehicle records with Mongoose.',
-    outcome: 'Editors can manage listings through the CMS while the marketplace gets its listing data from the API.',
-    stack: ['NestJS', 'MongoDB', 'Mongoose', 'React'],
+    description: 'A classic car marketplace with a Next.js storefront, a React CMS for editors, and a separate listing API.',
+    role: 'I built NestJS and Mongoose APIs for vehicle drafts, publishing, and AWS S3 media uploads.',
+    outcome: 'Editors can prepare listings and media before publishing them for shoppers to browse. Vehicle detail pages include an enquiry form.',
+    stack: ['NestJS', 'MongoDB', 'Mongoose', 'AWS S3', 'Next.js', 'React'],
   },
   {
     slug: 'urdu-language-services',
@@ -85,8 +97,8 @@ type StudyDetails = {
   steps: readonly (readonly [label: string, detail: string])[]
 }
 
-const studies: readonly StudyDetails[] = [
-  {
+const studies: Record<string, StudyDetails> = {
+  'booran-sales-floor': {
     problem: 'Dealership teams had to switch between lead, inventory, appraisal and messaging tools or wait for reports to see how a site was performing.',
     audiences: [
       ['Sales teams and managers', 'Track walk-ins and leads in Today, manage follow-ups in FLWUP, and monitor CRM performance in Pulse. Teams also handle incoming lead emails, SMS replies and campaigns.'],
@@ -99,7 +111,15 @@ const studies: readonly StudyDetails[] = [
       ['Dashboard delivery', 'The Express API serves warm data through scoped in-memory LRU caches and reads precomputed snapshots from disk. Concurrent requests share refresh work, and updates invalidate stale data.'],
     ],
   },
-  {
+  voxa: {
+    problem: 'Contact center teams need a shared view of leads and calls while supervisors coach agents and operators manage AI calling workflows.',
+    steps: [
+      ['Calling and coaching', 'The browser dialer uses SIP and WebRTC for calls. Asterisk ARI supports supervisor whisper coaching during a call.'],
+      ['Campaigns and AI agents', 'Outbound IVR campaigns track attempts and retry calls. AI agents use configurable knowledge bases and collect structured call outputs.'],
+      ['Tenant usage', 'Company workspaces track calling and AI usage for usage-based billing and reporting.'],
+    ],
+  },
+  neximet: {
     problem: 'Daily work was spread across separate tools for HR, projects, billing, email and communication. Sharing work with clients also required keeping internal records private.',
     audiences: [
       ['Employees', 'Log attendance and project hours, view shifts, leave and deductions, and work on tasks. Use company email, chat, meetings and audio or video calls, with push alerts for updates.'],
@@ -108,35 +128,35 @@ const studies: readonly StudyDetails[] = [
     ],
     steps: [
       ['Operations workflows', 'Role-based access controls who can view attendance, payroll, projects and client records. MongoDB replica-set transactions keep related writes consistent, and PDFKit generates invoices.'],
-      ['Real-time communication', 'Socket.IO delivers chat and presence. WebRTC enables audio and video calls using a self-hosted coTURN relay. Web Push delivers chat, call and meeting notifications.'],
+      ['Real-time communication', 'Socket.IO delivers chat and presence. WebRTC enables audio and video calling through coTURN, and Web Push workers check for pending alerts every 15–20 seconds.'],
       ['PWA, mail and AI', 'A service worker provides an offline fallback. IMAP and SMTP power company email, and team members can connect AI providers and have assistant conversations that stream responses inside the portal.'],
     ],
   },
-  {
+  'mia-tradie': {
     problem: 'A customer calls a trades business while the team is out on a job. The call needs an answer and a way to follow up.',
     steps: [
-      ['Phone call', 'Asterisk handles the call over SIP and connects the caller to the voice service.'],
-      ['Voice agent', 'The language model interprets the request and responds during the call.'],
-      ['Follow-up', 'The call workflow can trigger a text message or email so the conversation continues after the caller hangs up.'],
+      ['Missed-call routing', 'Enfonica routes calls into the Asterisk SIP workflow when a trades business misses a call.'],
+      ['Booking capture', 'OpenAI Realtime handles the voice conversation and captures the customer’s booking request.'],
+      ['Follow-up summary', 'The call workflow can send the trades team an SMS or email summary for follow-up.'],
     ],
   },
-  {
-    problem: 'Mobile subscribers need quick answers to service questions without having to sift through unrelated instructions.',
+  flyingkiwi: {
+    problem: 'Mobile customers need a way to buy or activate a SIM, transfer their number, or change plans without opening a support ticket for each step.',
     steps: [
-      ['Question', 'The subscriber asks a mobile service question through FlyingKiwi.'],
-      ['Support bot', 'The chatbot handles the request in the context of a mobile network provider that uses Octane.'],
-      ['Response', 'I focused the reply on the specific service question so the customer has a clear next step.'],
+      ['Choose a service', 'The Next.js portal handles plan selection, SIM and eSIM purchases, number porting, and plan changes.'],
+      ['Verify and provision', 'NestJS connects customer and order workflows to Octane SOAP APIs. OTP verifies customers and eSIM users receive an activation QR code.'],
+      ['Support and escalation', 'A Grok-powered chatbot handles service questions, with email escalation when a human needs to follow up.'],
     ],
   },
-  {
+  'collector-car-depot': {
     problem: 'A classic car marketplace needs to serve browsers and give a separate team control over the vehicle listings.',
     steps: [
-      ['React CMS', 'Editors work with listing details in the content management interface.'],
-      ['NestJS API', 'The API separates listing operations from the React interface and provides data for the marketplace.'],
-      ['MongoDB', 'Mongoose defines a consistent shape for the vehicle records stored in MongoDB.'],
+      ['Drafts in the CMS', 'Editors create, review, and update vehicle drafts in the React CMS before publishing.'],
+      ['Listings and media', 'The NestJS API models listing data in MongoDB with Mongoose and uploads vehicle media to AWS S3.'],
+      ['Public storefront', 'The Next.js storefront presents published vehicle listings, vehicle detail pages, and enquiry forms.'],
     ],
   },
-  {
+  'urdu-language-services': {
     problem: 'Urdu language tools are spread across different services. My final year project brought those tools into a shared interface.',
     steps: [
       ['Angular', 'One web interface lets a user choose a language service and provide Urdu text.'],
@@ -144,7 +164,7 @@ const studies: readonly StudyDetails[] = [
       ['Sequelize', 'The data layer uses Sequelize models to keep database operations separate from the service logic.'],
     ],
   },
-]
+}
 
-export const projects = summaries.map((item, index) => ({...item, ...studies[index], index}))
+export const projects = summaries.map((item, index) => ({...item, ...studies[item.slug], index}))
 export type Project = typeof projects[number]

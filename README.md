@@ -1,6 +1,6 @@
 # Jawwad Kareem · Portfolio
 
-Next.js App Router, React and TypeScript. The homepage and six shareable project pages are prerendered. The optional contact endpoint runs on the server. Layout and typography use Tailwind CSS, custom CSS, Lucide icons, and locally hosted Geist fonts. The site uses CSS for scroll effects and Canvas for the portrait waveform.
+Next.js App Router, React and TypeScript. The homepage and seven shareable project pages are prerendered. The optional contact endpoint runs on the server. Layout and typography use Tailwind CSS, custom CSS, Lucide icons, and locally hosted Geist fonts. The site uses CSS for scroll effects and Canvas for the portrait waveform.
 
 ## Development
 

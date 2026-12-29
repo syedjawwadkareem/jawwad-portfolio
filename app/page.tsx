@@ -35,8 +35,8 @@ export default function Home() {
                 </span>
               )}
             </h1>
-            <p className="hero-headline">Backend APIs and real-time web apps</p>
-            <p className="summary">I use TypeScript, Node.js, and Next.js to build dealership reporting, team communication tools, and AI voice agents.</p>
+            <p className="hero-headline">Full-stack software, real-time apps, and AI voice</p>
+            <p className="summary">I build backend APIs, CRM and telecom platforms, and browser-based calling with TypeScript, Node.js, and Next.js.</p>
             <div className="actions">
               <a className="pill primary" href="#projects"><span className="roll">View case studies</span> <ArrowDown aria-hidden /></a>
               <a className="pill secondary" href={resume} download><span className="roll">Download résumé</span> <Download aria-hidden /></a>
@@ -67,9 +67,9 @@ export default function Home() {
             <h3>{profile.role}</h3>
             <p className="company">{profile.company}</p>
             <ul className="experience-points">
-              <li>Built 206+ Express and NestJS API routes with validation, role-based access, and MongoDB transactions.</li>
-              <li>Built Next.js apps with Socket.IO and WebRTC, plus data pipelines for reporting, browser automation, and lead intake.</li>
-              <li>Managed Linux deployments with Nginx, PM2, systemd, and Docker. Integrated AWS S3 and AI telephony using Asterisk and SIP.</li>
+              <li>Built 206+ Express and NestJS API routes with Zod validation, role-based access, MongoDB transactions, and multi-database sync.</li>
+              <li>Built installable React and Next.js apps with Socket.IO chat, WebRTC calling through coTURN, and Web Push.</li>
+              <li>Managed Linux deployments and 15+ systemd jobs for data sync and reporting. Integrated Octane SOAP APIs for SIM self-service, Grok for customer support, and OpenAI Realtime for missed-call booking.</li>
             </ul>
           </article>
           <article>
@@ -86,8 +86,8 @@ export default function Home() {
           <h2 id="about-heading">About me<span>.</span></h2>
         </div>
         <div className="bio">
-          <p>I’m {profile.name}, a software engineer based in {profile.location.city}, {profile.location.country}. At {profile.company}, I build backend APIs and full-stack products with TypeScript, Node.js, NestJS, and Next.js.</p>
-          <p>My experience includes dealership reporting, enterprise chat and WebRTC calls, and AI voice agents. I’ve built APIs, designed data pipelines and background jobs, and handled deployments.</p>
+          <p>I’m {profile.name}, a software engineer based in {profile.location.city}, {profile.location.country}. At {profile.company}, I build CRM and telecom products with TypeScript, Node.js, NestJS, and Next.js.</p>
+          <p>I work on REST and SOAP integrations, data automation, Socket.IO and WebRTC apps, and AI voice workflows using OpenAI Realtime and Asterisk. I also use Python and FastAPI for APIs and data automation.</p>
           <section className="education" id="education" aria-labelledby="education-heading">
             <h3 id="education-heading">Education</h3>
             <p className="education-degree">{profile.education.degree}</p>
