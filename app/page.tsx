@@ -67,15 +67,16 @@ export default function Home() {
             <p className="company">{profile.company}</p>
             <ul className="experience-points">
               <li>Built 206+ Express and NestJS API routes with Zod validation, role-based access, MongoDB transactions, and multi-database sync.</li>
-              <li>Built installable React and Next.js apps with Socket.IO chat, WebRTC calling through coTURN, and Web Push.</li>
-              <li>Managed Linux deployments and 15+ systemd jobs for data sync and reporting. Integrated Octane SOAP APIs for SIM self-service, Grok for customer support, and OpenAI Realtime for missed-call booking.</li>
+              <li>Implemented Socket.IO chat, WebRTC calling with coTURN, and Web Push notifications in installable React and Next.js apps.</li>
+              <li>Managed Linux VPS deployments and 15+ systemd jobs. Automated CRM data sync and dashboard refreshes.</li>
+              <li>Integrated Octane SOAP APIs for SIM and eSIM self-service, Grok for AI support, and OpenAI Realtime for missed-call booking.</li>
             </ul>
           </article>
           <article>
             <p className="dates"><time dateTime="2024-03">Mar 2024</time> — <time dateTime="2024-07">Jul 2024</time></p>
             <h3>Trainee Software Engineer</h3>
             <p className="company">CloudJunction Advisors Inc.</p>
-            <p>I helped design and document a Salesforce application, wrote Apex code, built Lightning Web Components, and managed user roles and permissions.</p>
+            <p>I contributed to database design and technical documentation for a Salesforce application, built features with Apex and Lightning Web Components, and configured roles, permissions, and org settings.</p>
           </article>
         </div>
       </section>
@@ -85,7 +86,7 @@ export default function Home() {
           <h2 id="about-heading">About me<span>.</span></h2>
         </div>
         <div className="bio">
-          <p>I’m {profile.name}, a software engineer based in {profile.location.city}, {profile.location.country}. At {profile.company}, I build CRM and telecom products with TypeScript, Node.js, NestJS, and Next.js.</p>
+          <p>I’m {profile.name}, a software engineer in {profile.location.city}, {profile.location.country}, with 1.5+ years building full-stack TypeScript applications. At {profile.company}, I build CRM and telecom products with Node.js, React, Next.js, and NestJS.</p>
           <p>I work on REST and SOAP integrations, real-time apps with Socket.IO and WebRTC, and AI voice workflows with OpenAI Realtime and Asterisk. I also use Python and FastAPI for APIs and data automation.</p>
           <section className="education" id="education" aria-labelledby="education-heading">
             <h3 id="education-heading">Education</h3>
