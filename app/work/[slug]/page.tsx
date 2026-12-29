@@ -4,7 +4,6 @@ import {notFound} from 'next/navigation'
 import {ArrowLeft, ArrowRight, ArrowUpRight, Download} from 'lucide-react'
 import Study from '@/components/study'
 import {projects} from '@/lib/projects'
-import {pageMetadata, structuredData} from '@/lib/seo'
 import {email, resume} from '@/lib/profile'
 
 type Props = {params:Promise<{slug:string}>}
@@ -17,13 +16,16 @@ async function projectFor({params}:Props) {
   return projects.find(project=>project.slug===slug) ?? notFound()
 }
 export async function generateMetadata(props:Props):Promise<Metadata> {
-  return pageMetadata(await projectFor(props))
+  const project = await projectFor(props)
+  return {
+    title: project.title + ' | Jawwad Kareem',
+    robots: {index:false, follow:true},
+  }
 }
 export default async function ProjectPage(props:Props) {
   const project = await projectFor(props)
   const next = projects[(project.index + 1) % projects.length]
   return <main className="case-page wrap py-10 sm:py-16">
-    <script type="application/ld+json" dangerouslySetInnerHTML={{__html:structuredData(project)}} />
     <div className="case-nav" role="navigation" aria-label="Case study navigation">
       <Link href="/#projects" prefetch={false} className="text-link"><ArrowLeft aria-hidden/>All case studies</Link>
       <a className="text-link" href={resume} download>Download résumé <Download aria-hidden/></a>

@@ -2,8 +2,6 @@ const summaries = [
   {
     slug: 'booran-sales-floor',
     title: 'Booran Sales Floor',
-    focus: 'Automotive CRM and Inventory',
-    summary: 'Jawwad Kareem led development of Booran Motors’ dealership CRM and built a reporting pipeline that precomputes about 425 dashboard snapshots every 45 seconds.',
     card: 'Multi-site dealership CRM with automated lead and inventory sync. Its reporting worker precomputes about 425 dashboard snapshots every 45 seconds.',
     type: 'Automotive CRM & inventory',
     dates: 'Aug 2026 — Present',
@@ -15,8 +13,6 @@ const summaries = [
   {
     slug: 'neximet',
     title: 'Neximet',
-    focus: 'Enterprise Operations and WebRTC',
-    summary: 'See how Jawwad Kareem built Neximet, an installable operations portal with role-based access, Socket.IO chat, and WebRTC audio and video calling.',
     card: 'An installable workspace for HR, projects and billing, with role-based access, live chat and WebRTC audio and video calls.',
     type: 'Enterprise operations & calling',
     dates: 'Sep 2026 — Nov 2026',
@@ -28,8 +24,6 @@ const summaries = [
   {
     slug: 'mia-tradie',
     title: 'Mia Tradie',
-    focus: 'AI Voice Agent',
-    summary: 'How Jawwad Kareem built an AI voice agent with Asterisk and SIP to answer calls for trades businesses and follow up by SMS or email.',
     card: 'Answers calls for trades businesses and can send an SMS or email follow-up after the call.',
     type: 'AI telephony platform',
     dates: 'Feb 2026 — Jun 2026',
@@ -41,8 +35,6 @@ const summaries = [
   {
     slug: 'flyingkiwi',
     title: 'FlyingKiwi',
-    focus: 'Telecom Support Chatbot',
-    summary: 'See how Jawwad Kareem developed and maintained FlyingKiwi, an Octane-connected chatbot that answers mobile network service questions.',
     card: 'Supports mobile subscribers with focused answers to service questions through an Octane-connected chatbot.',
     type: 'AI customer support chatbot',
     dates: 'Nov 2025 — Feb 2026',
@@ -54,8 +46,6 @@ const summaries = [
   {
     slug: 'collector-car-depot',
     title: 'CollectorCarDepot',
-    focus: 'NestJS Marketplace API',
-    summary: 'Jawwad Kareem built the NestJS API and MongoDB vehicle data layer for CollectorCarDepot, a classic car marketplace with a React CMS.',
     card: 'A NestJS and MongoDB API for a classic car marketplace, with a React CMS for editors.',
     type: 'Classic car marketplace',
     dates: 'Sep 2025 — Oct 2025',
@@ -67,8 +57,6 @@ const summaries = [
   {
     slug: 'urdu-language-services',
     title: 'Urdu Language Services',
-    focus: 'Translation, OCR and Speech Tools',
-    summary: 'Jawwad Kareem’s final-year project at NED University brings Urdu translation, optical character recognition, and speech tools into one web app.',
     card: 'Translation, text recognition, text-to-speech and speech-to-text for Urdu in one web app.',
     type: 'Final year project',
     dates: 'Oct 2024 — Jun 2025',

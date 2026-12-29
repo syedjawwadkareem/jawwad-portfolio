@@ -25,7 +25,7 @@ The remote is [syedjawwadkareem/jawwad-portfolio](https://github.com/syedjawwadk
 
 ## Google Search
 
-The homepage and all case studies share the same public origin in their canonical links, social metadata, JSON-LD and sitemap. The sitemap and crawler instructions are generated at build time.
+The homepage has a canonical URL, social metadata, and profile JSON-LD, and is the only page in the sitemap. Case studies remain public and linked from the homepage. They use `noindex, follow`, and `robots.txt` allows crawlers to read that directive.
 
 1. Add the public URL as a URL-prefix property in [Google Search Console](https://search.google.com/search-console/).
 2. For HTML tag verification, set `GOOGLE_SITE_VERIFICATION` in Vercel to the tag’s `content` value only. Redeploy, then select Verify.
