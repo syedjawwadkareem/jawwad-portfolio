@@ -2,14 +2,14 @@ const capabilities = [
   {
     title: 'Backend APIs and data',
     description: 'Build REST and SOAP integrations, design database models, and automate data sync and reporting.',
-    tools: 'Node.js · Express · NestJS · Python · FastAPI',
+    tools: 'Node.js · Express · NestJS · MongoDB · Python · FastAPI',
     project: {name:'Booran Sales Floor', slug:'booran-sales-floor'},
   },
   {
     title: 'Full-stack and real-time apps',
     description: 'Build installable Next.js apps with role-based access, live chat, calling and push notifications.',
-    tools: 'Next.js · React · Socket.IO · WebRTC',
-    project: {name:'Neximet', slug:'neximet'},
+    tools: 'TypeScript · Next.js · React · Socket.IO · WebRTC',
+    project: {name:'Neximet Portal', slug:'neximet'},
   },
   {
     title: 'AI voice and chat',
@@ -21,7 +21,7 @@ const capabilities = [
 
 export function Toolkit() {
   return <section className="wrap section" id="toolkit" aria-labelledby="capabilities-heading">
-    <h2 id="capabilities-heading" className="work-heading">What I build<span>.</span></h2>
+    <h2 id="capabilities-heading" className="work-heading">Technical skills<span>.</span></h2>
     <div className="capability-grid">
       {capabilities.map(({title,description,tools,project}) => <article className="capability" key={title}>
         <h3>{title}</h3>

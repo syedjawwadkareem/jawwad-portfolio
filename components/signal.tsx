@@ -1,18 +1,17 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
-import { useControls } from './controls'
 
 // A travelling wave made of phase-shifted lines. Use local coordinates so the
 // same drawing follows the light behind both portrait crops.
 export function Signal() {
   const ref = useRef<HTMLCanvasElement>(null)
-  const {motion} = useControls()
   useEffect(() => {
     const canvas = ref.current!
     const ctx = canvas.getContext('2d')
     if (!ctx) return
     const context = ctx
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
     let width = 0, height = 0, frame = 0, last = 0, elapsed = 0
     let visible = false
     let gradient:CanvasGradient
@@ -65,7 +64,7 @@ export function Signal() {
     }
     function sync() {
       cancelAnimationFrame(frame)
-      if (motion && visible && !document.hidden && !document.querySelector('dialog[open]')) {
+      if (!reducedMotion.matches && visible && !document.hidden && !document.querySelector('dialog[open]')) {
         frame = requestAnimationFrame(tick)
       }
     }
@@ -92,14 +91,16 @@ export function Signal() {
     dialogs.observe(document.body,{childList:true})
     size.observe(canvas)
     viewport.observe(canvas.closest('.scene')!)
+    reducedMotion.addEventListener('change',sync)
     document.addEventListener('visibilitychange',sync)
     return () => {
+      reducedMotion.removeEventListener('change',sync)
       document.removeEventListener('visibilitychange',sync)
       cancelAnimationFrame(frame)
       size.disconnect()
       viewport.disconnect()
       dialogs.disconnect()
     }
-  },[motion])
+  },[])
   return <canvas ref={ref} className="signal" aria-hidden />
 }

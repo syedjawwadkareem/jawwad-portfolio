@@ -2,7 +2,7 @@ import { Download, ArrowDown, MapPin } from 'lucide-react'
 import { BrandIcons, Social } from '@/components/social'
 import { Navigation } from '@/components/navigation'
 import { Interactions } from '@/components/interactions'
-import { Portrait, Clock, Choreography, MotionSwitch } from '@/components/effects'
+import { Portrait, Clock, Choreography } from '@/components/effects'
 import { Gallery } from '@/components/gallery'
 import { Toolkit } from '@/components/toolkit'
 import { Footer } from '@/components/contact'
@@ -38,14 +38,13 @@ export default function Home() {
             <p className="hero-headline">Full-stack software, real-time apps, and AI voice</p>
             <p className="summary">I build backend APIs, CRM and telecom platforms, and browser-based calling with TypeScript, Node.js, and Next.js.</p>
             <div className="actions">
-              <a className="pill primary" href="#projects"><span className="roll">View case studies</span> <ArrowDown aria-hidden /></a>
+              <a className="pill primary" href="#projects"><span className="roll">View selected work</span> <ArrowDown aria-hidden /></a>
               <a className="pill secondary" href={resume} download><span className="roll">Download résumé</span> <Download aria-hidden /></a>
             </div>
           </div>
           <div className="hero-bottom">
             <Social />
             <div className="location"><MapPin aria-hidden />Karachi <Clock /></div>
-            <MotionSwitch />
           </div>
         </div>
       </section>
@@ -87,7 +86,7 @@ export default function Home() {
         </div>
         <div className="bio">
           <p>I’m {profile.name}, a software engineer based in {profile.location.city}, {profile.location.country}. At {profile.company}, I build CRM and telecom products with TypeScript, Node.js, NestJS, and Next.js.</p>
-          <p>I work on REST and SOAP integrations, data automation, Socket.IO and WebRTC apps, and AI voice workflows using OpenAI Realtime and Asterisk. I also use Python and FastAPI for APIs and data automation.</p>
+          <p>I work on REST and SOAP integrations, real-time apps with Socket.IO and WebRTC, and AI voice workflows with OpenAI Realtime and Asterisk. I also use Python and FastAPI for APIs and data automation.</p>
           <section className="education" id="education" aria-labelledby="education-heading">
             <h3 id="education-heading">Education</h3>
             <p className="education-degree">{profile.education.degree}</p>

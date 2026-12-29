@@ -1,4 +1,3 @@
-import { Cover } from './cover'
 import { VoiceExample } from './voice-example'
 import type { Project } from '@/lib/projects'
 
@@ -23,7 +22,6 @@ export default function Study({project}: {project: Project}) {
         <p>{project.outcome}</p>
       </section>
     </div>
-    <Cover slug={project.slug}/>
     <section className="case-section" aria-labelledby="case-problem">
       <h2 id="case-problem">The problem</h2>
       <p>{project.problem}</p>

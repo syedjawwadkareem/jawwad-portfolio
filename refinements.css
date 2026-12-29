@@ -106,4 +106,3 @@ footer .email { margin-bottom: 40px; }
 .playing .wave i { animation: sound .7s var(--delay) ease-in-out infinite alternate; }
 @keyframes title-in { from { clip-path: inset(0 0 100%); translate: 0 14px; } to { clip-path: inset(0 0 -15%); } }
 @keyframes pulse { 40% { scale: 1.45; } }
-@keyframes sound { from { scale: 1 .18; } to { scale: 1 1; } }

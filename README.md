@@ -39,9 +39,9 @@ The client receives a Boolean indicating whether direct sending is configured. T
 
 ## Content and navigation
 
-- Home and experience content live in `app/page.tsx`. Project summaries and steps live in `lib/projects.ts`. The simulated phone conversation lives in `components/voice-example.tsx`. `components/cover.tsx` maps the original projects to the four quadrants of `public/projects.webp`.
+- Home and experience content live in `app/page.tsx`. Project summaries, selected work, and case study details live in `lib/projects.ts`. The simulated phone conversation lives in `components/voice-example.tsx`.
 - Project cards link directly to their shareable `/work/[slug]` pages.
-- Use Ctrl+K or Command+K for quick actions. Light and dark modes persist locally. The site respects the reduced-motion setting.
-- The motion switch in the intro and the command palette overrides the system motion preference for this browser. The animated waveform pauses outside the viewport and behind dialogs.
+- Use Ctrl+K or Command+K for quick actions. Light and dark modes persist locally.
+- Animations play automatically with the default system motion setting. The site respects reduced motion, and the animated waveform pauses outside the viewport and behind dialogs.
 - Replace `public/Jawwad-Kareem-Resume.pdf` to update the résumé. The transparent portrait uses three local WebP sizes and a Next.js image loader. `public/share.jpg` supplies the social preview.
 - Geist font licenses are in `public`.

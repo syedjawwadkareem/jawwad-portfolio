@@ -25,7 +25,7 @@ export async function generateMetadata(props:Props):Promise<Metadata> {
 export default async function ProjectPage(props:Props) {
   const project = await projectFor(props)
   const next = projects[(project.index + 1) % projects.length]
-  return <main className="case-page wrap py-10 sm:py-16">
+  return <main className="case-page wrap py-10 sm:py-16" data-project={project.slug}>
     <div className="case-nav" role="navigation" aria-label="Case study navigation">
       <Link href="/#projects" prefetch={false} className="text-link"><ArrowLeft aria-hidden/>All case studies</Link>
       <a className="text-link" href={resume} download>Download résumé <Download aria-hidden/></a>

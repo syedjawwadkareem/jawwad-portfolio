@@ -8,7 +8,7 @@ import {Message} from './contact'
 import { Controls, useControls, type Panel } from './controls'
 
 function Modal({id, title, children}: {id:string, title:string, children:ReactNode}) {
-  const {open, motion} = useControls()
+  const {open} = useControls()
   const ref = useRef<HTMLDialogElement>(null)
   useLayoutEffect(() => {
     const dialog = ref.current!
@@ -17,7 +17,7 @@ function Modal({id, title, children}: {id:string, title:string, children:ReactNo
   }, [])
   function dismiss() {
     const dialog = ref.current
-    if (!dialog || !motion) return open(null)
+    if (!dialog || matchMedia('(prefers-reduced-motion: reduce)').matches) return open(null)
     if (dialog.dataset.closing) return
     dialog.dataset.closing = 'true'
     const animation = dialog.animate([
@@ -48,12 +48,12 @@ function clean(text: string) {
 type ProjectLink = {title:string, slug:string}
 
 function Palette({mailEnabled, projectLinks}: {mailEnabled:boolean, projectLinks:ProjectLink[]}) {
-  const {open, toggleTheme, toggleMotion, motion} = useControls()
+  const {open, toggleTheme} = useControls()
   const [query, setQuery] = useState('')
   const list = useRef<HTMLDivElement>(null)
   const field = useRef<HTMLInputElement>(null)
   const commands = [
-    ...[...pages, ['What I build','toolkit'], ['Contact','contact']]
+    ...[...pages, ['Technical skills','toolkit'], ['Contact','contact']]
       .map(([label, id]) => ({label: id === 'projects' ? 'Selected work' : label, run: () => { location.hash = id }})),
     ...projectLinks.map(({title,slug}) => ({ label:title, run: () => location.assign('/work/' + slug) })),
     mailEnabled
@@ -66,7 +66,6 @@ function Palette({mailEnabled, projectLinks}: {mailEnabled:boolean, projectLinks
       a.click()
     }},
     { label:'Toggle light / dark theme', run:toggleTheme },
-    { label:motion?'Turn off animations':'Turn on animations', run:toggleMotion },
   ].filter(({label}) => clean(label).includes(clean(query.trim())))
   function execute(command: typeof commands[number]) {
     if (!command) return
@@ -74,6 +73,11 @@ function Palette({mailEnabled, projectLinks}: {mailEnabled:boolean, projectLinks
     command.run()
   }
   return <div onKeyDown={e => {
+    if (e.key === 'Escape') {
+      e.preventDefault()
+      open(null)
+      return
+    }
     if (e.key === 'Enter' && e.target === field.current) execute(commands[0])
     if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return
     e.preventDefault()
@@ -96,26 +100,6 @@ function Palette({mailEnabled, projectLinks}: {mailEnabled:boolean, projectLinks
 export function Interactions({children, mailEnabled, projectLinks}: {children:ReactNode, mailEnabled:boolean, projectLinks:ProjectLink[]}) {
   const [panel, open] = useState<Panel>(null)
   const [theme, setTheme] = useState('dark')
-  const [motion, setMotion] = useState(false)
-  function applyMotion(enabled:boolean) {
-    document.documentElement.dataset.motion = enabled ? 'on' : 'off'
-    setMotion(enabled)
-  }
-  function toggleMotion() {
-    applyMotion(!motion)
-    try { localStorage.setItem('jk-motion', motion ? 'off' : 'on') } catch {}
-  }
-  useEffect(() => {
-    const preference = matchMedia('(prefers-reduced-motion: reduce)')
-    const sync = () => {
-      let saved
-      try { saved = localStorage.getItem('jk-motion') } catch {}
-      applyMotion(saved ? saved === 'on' : !preference.matches)
-    }
-    sync()
-    preference.addEventListener('change',sync)
-    return () => preference.removeEventListener('change',sync)
-  }, [])
   const draft = useRef({name:'',email:'',message:''})
   function toggleTheme() {
     const root = document.documentElement
@@ -126,7 +110,7 @@ export function Interactions({children, mailEnabled, projectLinks}: {children:Re
       try {localStorage.setItem('jk-theme', next)} catch {}
     }
     const button = document.getElementById('theme')
-    if (!button || !document.startViewTransition || !motion) {
+    if (!button || !document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) {
       change()
       return
     }
@@ -153,7 +137,7 @@ export function Interactions({children, mailEnabled, projectLinks}: {children:Re
     document.querySelector('meta[name=theme-color]')?.setAttribute('content',theme === 'light' ? '#f7f5f0' : '#090909')
   }, [theme])
 
-  return <Controls.Provider value={{open, theme, toggleTheme, motion, toggleMotion}}>
+  return <Controls.Provider value={{open, theme, toggleTheme}}>
     {children}
     {panel === 'palette' && <Modal id="palette" title="Command palette"><Palette mailEnabled={mailEnabled} projectLinks={projectLinks} /></Modal>}
     {panel === 'compose' && <Modal id="compose" title="contact form">

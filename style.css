@@ -169,27 +169,6 @@ h1 .kern { color: inherit; padding-right: .05em; }
 .scroll:hover i { border-color: var(--accent); color: var(--accent); transform: translateY(3px); }
 .section { border-top: 1px solid var(--rule); padding-block: clamp(64px, 7vw, 112px); }
 h2 { font-size: clamp(42px, 5vw, 80px); font-weight: 530; line-height: 1.06; letter-spacing: -.059em; }
-.cover {
-  grid-area: cover;
-  display: block;
-  position: relative;
-  aspect-ratio: 1.58;
-  overflow: hidden;
-  border-radius: 18px;
-  margin-bottom: 20px;
-  background: #151515;
-}
-.cover img {
-  position: absolute;
-  width: 202%;
-  height: 202%;
-  object-fit: cover;
-  left: -.5%;
-  top: -.5%;
-  object-position: center 18%;
-}
-.cover[data-art="1"] img, .cover[data-art="3"] img { left: -101.5%; }
-.cover[data-art="2"] img, .cover[data-art="3"] img { top: -101.5%; object-position: center 82%; }
 h3 { font-size: clamp(23px, 2.25vw, 38px); font-weight: 520; line-height: 1.25; letter-spacing: -.05em; }
 html:has(dialog[open]) { overflow: hidden; }
 dialog {
@@ -203,7 +182,6 @@ dialog {
   overscroll-behavior: contain;
 }
 dialog::backdrop { background: #030303bb; backdrop-filter: blur(8px); }
-dialog .cover { aspect-ratio: 2.2; margin: 0; border-radius: 0; }
 dialog form[method=dialog] { position: absolute; top: 14px; right: 14px; z-index: 1; }
 dialog form[method=dialog] button { background: #151515d9; width: 42px; height: 42px; }
 dialog form[method=dialog] button:hover { background: #000; }
@@ -332,7 +310,6 @@ footer a { display: inline-flex; align-items: center; gap: .55em; }
   .scroll { display: none; }
   .section { padding-block: 48px; }
   h2 { font-size: clamp(33px, 8.1vw, 46px); }
-  .cover { margin-bottom: 15px; }
   .jobs article { padding: 0 0 36px 22px; margin-left: 5px; }
   .split { gap: 28px; }
   footer { padding: 56px 0 20px; }

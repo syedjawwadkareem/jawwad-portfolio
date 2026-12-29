@@ -5,8 +5,8 @@ import { github, linkedin, profile } from './profile'
 export const origin = new URL(process.env.SITE_URL || 'https://jawwad-portfolio-eight.vercel.app').origin
 export const homepageLastModified = '2026-12-29'
 const {name, role, company, location, education} = profile
-const siteTitle = `${name} — ${role} in ${location.city}, ${location.country}`
-const bio = `${name}, software engineer at ${company} in ${location.city}, Pakistan. Full-stack TypeScript, backend APIs, WebRTC, and AI voice. ${education.shortName} graduate.`
+const siteTitle = `${name} | ${role} at ${company}`
+const bio = `${name}, software engineer at ${company} in ${location.city}, ${location.country}. ${education.shortName} graduate working with TypeScript, APIs, WebRTC, and AI voice.`
 
 export function pageMetadata(): Metadata {
   const title = siteTitle
@@ -31,7 +31,7 @@ const person = {
   hasOccupation:{'@type':'Occupation',name:role,description:'Full-stack TypeScript, REST and SOAP integrations, WebRTC, and AI telephony.'},
   alumniOf:{'@type':'CollegeOrUniversity','@id':origin+'/#university',name:education.university,alternateName:education.shortName},
   hasCredential:{'@type':'EducationalOccupationalCredential',name:education.degree,credentialCategory:'Degree',recognizedBy:{'@id':origin+'/#university'}},
-  knowsAbout:['TypeScript','Node.js','NestJS','Next.js','Python','FastAPI','REST APIs','SOAP APIs','WebRTC','OpenAI Realtime','Asterisk'],
+  knowsAbout:['TypeScript','Node.js','Express','NestJS','MongoDB','Next.js','React','Python','FastAPI','REST APIs','SOAP APIs','Socket.IO','WebRTC','OpenAI Realtime','Asterisk','SIP'],
   sameAs:[github, linkedin],
 }
 

@@ -18,11 +18,8 @@ export default function Layout({children}: {children: React.ReactNode}) {
       <script dangerouslySetInnerHTML={{__html: `
         const root = document.documentElement
         root.dataset.js = 'on'
-        root.dataset.motion = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'off' : 'on'
         try {
           if (localStorage.getItem('jk-theme') === 'light') root.dataset.theme = 'light'
-          const preference = localStorage.getItem('jk-motion')
-          if (preference === 'on' || preference === 'off') root.dataset.motion = preference
         } catch {}
       `}} />
     </head>
