@@ -19,7 +19,7 @@ function ProjectCard({project, featured = false}: {project: Project, featured?: 
 }
 
 export function Gallery() {
-  return <section className="wrap section" id="projects" aria-labelledby="projects-heading">
+  return <section className="wrap section" id="projects" aria-labelledby="projects-heading" data-nosnippet="">
     <h2 id="projects-heading" className="work-heading">Selected work<span>.</span></h2>
     <div className="work-featured-grid">
       {projects.slice(0,2).map(project => <ProjectCard key={project.slug} project={project} featured />)}

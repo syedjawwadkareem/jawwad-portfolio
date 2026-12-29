@@ -53,6 +53,11 @@
 .text-link:hover { color: var(--accent); text-decoration-color: currentColor; }
 .experience-points { padding-inline-start: 1.2em; }
 .experience-points li + li, .bio p + p { margin-top: 10px; }
+.education { border-top: 1px solid var(--rule); margin-top: 26px; padding-top: 18px; }
+.education h3 { font-size: clamp(22px, 2.4vw, 31px); margin: 0 0 8px; }
+.education .education-degree { color: var(--ink); font-weight: 550; }
+.education p + p { margin-top: 2px; }
+.education .dates { margin-top: 8px; }
 
 .contact-intro { color: var(--muted); max-width: 49ch; }
 footer h2 { font-size: clamp(44px, 8vw, 110px); }

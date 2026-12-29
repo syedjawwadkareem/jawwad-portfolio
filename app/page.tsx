@@ -58,7 +58,7 @@ export default function Home() {
       <Toolkit />
       <section className="wrap section split" id="experience" aria-labelledby="jobs-heading">
         <div className="section-intro">
-          <h2 id="jobs-heading">Experience<span>.</span></h2>
+          <h2 id="jobs-heading">Work experience<span>.</span></h2>
           <a className="inline-link" href={resume} download>Download résumé <Download aria-hidden/></a>
         </div>
         <div className="jobs">
@@ -84,12 +84,16 @@ export default function Home() {
       <section className="wrap section split" id="about" aria-labelledby="about-heading">
         <div className="section-intro">
           <h2 id="about-heading">About me<span>.</span></h2>
-          <p className="degree">{profile.education.degree}<br/><span>{profile.education.shortName} · <time dateTime="2021">2021</time>–<time dateTime="2025">2025</time></span><br/><span>CGPA 3.942 / 4.0</span></p>
         </div>
         <div className="bio">
           <p>I’m {profile.name}, a software engineer based in {profile.location.city}, {profile.location.country}. At {profile.company}, I build backend APIs and full-stack products with TypeScript, Node.js, NestJS, and Next.js.</p>
           <p>My experience includes dealership reporting, enterprise chat and WebRTC calls, and AI voice agents. I’ve built APIs, designed data pipelines and background jobs, and handled deployments.</p>
-          <p>I earned a {profile.education.degree} at {profile.education.university} in 2025. My final-year project brought Urdu translation, text recognition, and speech tools into one web app.</p>
+          <section className="education" id="education" aria-labelledby="education-heading">
+            <h3 id="education-heading">Education</h3>
+            <p className="education-degree">{profile.education.degree}</p>
+            <p>{profile.education.university}</p>
+            <p className="dates"><time dateTime="2021">2021</time>–<time dateTime="2025">2025</time> · CGPA 3.942 / 4.0</p>
+          </section>
         </div>
       </section>
     </main>

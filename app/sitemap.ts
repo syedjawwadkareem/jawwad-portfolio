@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next'
-import { origin } from '@/lib/seo'
+import { homepageLastModified, origin } from '@/lib/seo'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [{url:origin + '/'}]
+  return [{url:origin + '/', lastModified:homepageLastModified}]
 }

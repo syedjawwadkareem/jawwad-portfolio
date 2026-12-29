@@ -27,7 +27,7 @@ export function Toolkit() {
         <h3>{title}</h3>
         <p>{description}</p>
         <p className="capability-tools">{tools}</p>
-        <a className="text-link" href={'/work/' + project.slug}>{project.name}</a>
+        <a className="text-link" href={'/work/' + project.slug}><span data-nosnippet="">{project.name}</span></a>
       </article>)}
     </div>
   </section>

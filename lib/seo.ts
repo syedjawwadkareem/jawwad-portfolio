@@ -3,9 +3,10 @@ import { github, linkedin, profile } from './profile'
 
 // Keep preview deployments and local builds pointed at the public portfolio.
 export const origin = new URL(process.env.SITE_URL || 'https://jawwad-portfolio-eight.vercel.app').origin
+export const homepageLastModified = '2026-12-29'
 const {name, role, company, location, education} = profile
 const siteTitle = `${name} — ${role} in ${location.city}, ${location.country}`
-const bio = `${name} is a backend and full-stack software engineer at ${company} in ${location.city}, and a Computer Systems Engineering graduate of ${education.shortName}.`
+const bio = `${name} is a software engineer at ${company} in ${location.city}, ${location.country}, specializing in backend APIs and real-time apps. ${education.shortName} graduate.`
 
 export function pageMetadata(): Metadata {
   const title = siteTitle
@@ -16,6 +17,7 @@ export function pageMetadata(): Metadata {
     title, description,
     authors: [{name, url:origin + '/'}],
     alternates: { canonical:url },
+    robots: { index:true, follow:true, 'max-image-preview':'large' },
     openGraph: { title, description, url, siteName:name, locale:'en_PK', type:'profile', images:[image] },
     twitter: { card:'summary_large_image', title, description, images:[image] },
   }
@@ -26,6 +28,7 @@ const person = {
   description:bio, image:origin + '/jawwad.webp', jobTitle:role,
   homeLocation:{'@type':'City',name:location.city,containedInPlace:{'@type':'Country',name:location.country}},
   worksFor:{'@type':'Organization',name:company},
+  hasOccupation:{'@type':'Occupation',name:role,description:'Backend APIs, full-stack web applications, real-time communication, and AI telephony.'},
   alumniOf:{'@type':'CollegeOrUniversity','@id':origin+'/#university',name:education.university,alternateName:education.shortName},
   hasCredential:{'@type':'EducationalOccupationalCredential',name:education.degree,credentialCategory:'Degree',recognizedBy:{'@id':origin+'/#university'}},
   knowsAbout:['TypeScript','Node.js','NestJS','Next.js','Backend API development','WebRTC','AI voice applications'],
@@ -35,7 +38,7 @@ const person = {
 export function structuredData() {
   const site = {'@type':'WebSite', '@id':origin + '/#website', name, url:origin + '/', inLanguage:'en', publisher:{'@id':person['@id']}}
   const graph = [site, person, {
-    '@type':'ProfilePage', '@id':origin+'/#profile', url:origin + '/', name:siteTitle, description:bio, inLanguage:'en',
+    '@type':'ProfilePage', '@id':origin+'/#profile', url:origin + '/', name:siteTitle, description:bio, inLanguage:'en', dateModified:homepageLastModified,
     mainEntity:{'@id':person['@id']}, isPartOf:{'@id':site['@id']},
   }]
   return JSON.stringify({'@context':'https://schema.org','@graph':graph}).replace(/</g,'\\u003c')
