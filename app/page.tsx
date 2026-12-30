@@ -25,15 +25,9 @@ export default function Home() {
         <div className="wrap hero-inner">
           <div className="intro">
             <p className="eyebrow"><i className="slashes" aria-hidden />{profile.role}</p>
-            <h1 id="name" aria-label={profile.name}>
-              {['Jawwad','Kareem.'].map(word =>
-                <span className="line" key={word} aria-hidden>
-                  {Array.from(word, (letter,i) =>
-                    <span key={i} className={letter==='.'?'period':word==='Jawwad' && i===2?'kern':undefined}
-                      style={{animationDelay:(i*36 + (word==='Jawwad'?0:115))+'ms'}}>{letter}</span>
-                  )}{word==='Jawwad' && ' '}
-                </span>
-              )}
+            <h1 id="name">
+              <span className="line"><span>{profile.givenName}</span></span>{' '}
+              <span className="line"><span>{profile.familyName}</span><span className="period" aria-hidden>.</span></span>
             </h1>
             <p className="hero-headline">Full-stack software, real-time apps, and AI voice</p>
             <p className="summary">I build backend APIs, CRM and telecom platforms, and browser-based calling with TypeScript, Node.js, and Next.js.</p>
@@ -44,7 +38,7 @@ export default function Home() {
           </div>
           <div className="hero-bottom">
             <Social />
-            <div className="location"><MapPin aria-hidden />Karachi <Clock /></div>
+            <div className="location"><MapPin aria-hidden />{profile.location.city} <Clock /></div>
           </div>
         </div>
       </section>

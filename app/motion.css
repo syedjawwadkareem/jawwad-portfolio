@@ -47,8 +47,9 @@ h1 .line .period { color:var(--accent); transform-origin:center 86%; }
 }
 
 /* Intro */
-h1 .line > span { animation:letter .76s var(--sweep) backwards; }
-h1 .line .period { animation-name:punctuate; }
+h1 .line > span { animation:name-in .76s var(--sweep) backwards; }
+h1 .line:nth-child(2) > span { animation-delay:.13s; }
+h1 .line:nth-child(2) .period { animation-name:punctuate; animation-delay:.25s; }
 .intro .summary { animation-delay:.24s; }
 .intro .actions { animation-delay:.32s; }
 .hero-bottom { animation:rise .7s .42s var(--sweep) backwards; }
@@ -56,7 +57,7 @@ h1 .line .period { animation-name:punctuate; }
 .portrait { transition:translate .75s ease-out; translate:calc(var(--x,0px) * -.23) calc(var(--y,0px) * -.2); }
 .slashes { animation:slashes .72s ease-out; }
 
-@keyframes letter { from { transform:translateY(108%) rotate(7deg); } }
+@keyframes name-in { from { transform:translateY(108%) rotate(7deg); } }
 @keyframes punctuate {
   from { transform:translateY(-.85em) scale(.4); opacity:0; }
   48% { transform:scale(1.25,.75); }

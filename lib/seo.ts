@@ -1,12 +1,12 @@
 import type { Metadata } from 'next'
-import { github, linkedin, profile } from './profile'
+import { capabilities, github, linkedin, profile } from './profile'
 
 // Keep preview deployments and local builds pointed at the public portfolio.
 export const origin = new URL(process.env.SITE_URL || 'https://jawwad-portfolio-eight.vercel.app').origin
-export const homepageLastModified = '2026-12-29'
-const {name, role, company, location, education} = profile
+export const homepageLastModified = '2026-12-31'
+const {name, givenName, familyName, role, company, location, education} = profile
 const siteTitle = `${name} | ${role} at ${company}`
-const bio = `${name}, software engineer at ${company} in ${location.city}, ${location.country}. ${education.shortName} graduate working with TypeScript, APIs, WebRTC, and AI voice.`
+const bio = `${name}, software engineer at ${company} in ${location.city}, ${location.country}. ${education.shortName} graduate building TypeScript, WebRTC and AI voice applications.`
 
 export function pageMetadata(): Metadata {
   const title = siteTitle
@@ -24,14 +24,14 @@ export function pageMetadata(): Metadata {
 }
 
 const person = {
-  '@type':'Person', '@id':origin + '/#person', name, url:origin + '/',
+  '@type':'Person', '@id':origin + '/#person', name, givenName, familyName, url:origin + '/',
   description:bio, image:origin + '/jawwad.webp', jobTitle:role,
   homeLocation:{'@type':'City',name:location.city,containedInPlace:{'@type':'Country',name:location.country}},
   worksFor:{'@type':'Organization',name:company},
   hasOccupation:{'@type':'Occupation',name:role,description:'Full-stack TypeScript, REST and SOAP integrations, WebRTC, and AI telephony.'},
   alumniOf:{'@type':'CollegeOrUniversity','@id':origin+'/#university',name:education.university,alternateName:education.shortName},
-  hasCredential:{'@type':'EducationalOccupationalCredential',name:education.degree,credentialCategory:'Degree',recognizedBy:{'@id':origin+'/#university'}},
-  knowsAbout:['TypeScript','Node.js','Express','NestJS','MongoDB','Next.js','React','Python','FastAPI','REST APIs','SOAP APIs','Socket.IO','WebRTC','OpenAI Realtime','Asterisk','SIP'],
+  hasCredential:{'@type':'EducationalOccupationalCredential',name:education.degree,credentialCategory:'Degree',educationalLevel:'Bachelor’s degree',recognizedBy:{'@id':origin+'/#university'}},
+  knowsAbout:capabilities.flatMap(({skills}) => skills),
   sameAs:[github, linkedin],
 }
 

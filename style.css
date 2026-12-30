@@ -140,7 +140,6 @@ h1 {
   letter-spacing: -.049em;
 }
 h1 span, h2 span, .dates { color: var(--accent); }
-h1 .kern { color: inherit; padding-right: .05em; }
 .summary { color: #c1bfbd; font-size: clamp(17px,1.4vw,21px); line-height: 1.55; max-width: min(23em,43vw); text-wrap: pretty; }
 .actions { gap: 14px; margin-top: 34px; }
 .primary { background: var(--accent); color: #120d0a; }
