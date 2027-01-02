@@ -9,7 +9,7 @@
     "start": "next start",
     "preview": "next start -H 127.0.0.1 -p 4173",
     "typecheck": "tsc --noEmit",
-    "test": "tsx --test tests/contact.test.ts"
+    "test": "tsx --test tests/contact.test.ts tests/seo.test.ts"
   },
   "devDependencies": {
     "@fontsource-variable/geist": "^5.3.1",

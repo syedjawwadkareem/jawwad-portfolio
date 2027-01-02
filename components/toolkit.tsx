@@ -8,7 +8,7 @@ export function Toolkit() {
         <h3>{title}</h3>
         <p>{description}</p>
         <p className="capability-tools">{skills.join(' · ')}</p>
-        <a className="text-link" href={'/work/' + project.slug}><span data-nosnippet="">{project.name}</span></a>
+        {project && <a className="text-link" href={'/work/' + project.slug}><span data-nosnippet="">{project.name}</span></a>}
       </article>)}
     </div>
   </section>

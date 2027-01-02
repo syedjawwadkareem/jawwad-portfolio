@@ -24,13 +24,13 @@ export default function Home() {
         <Portrait />
         <div className="wrap hero-inner">
           <div className="intro">
-            <p className="eyebrow"><i className="slashes" aria-hidden />{profile.role}</p>
+            <p className="eyebrow"><i className="slashes" aria-hidden />{profile.headline}</p>
             <h1 id="name">
               <span className="line"><span>{profile.givenName}</span></span>{' '}
               <span className="line"><span>{profile.familyName}</span><span className="period" aria-hidden>.</span></span>
             </h1>
-            <p className="hero-headline">Full-stack software, real-time apps, and AI voice</p>
-            <p className="summary">I build backend APIs, CRM and telecom platforms, and browser-based calling with TypeScript, Node.js, and Next.js.</p>
+            <p className="hero-headline">Backend APIs, WebRTC dialers and AI voice agents</p>
+            <p className="summary">At {profile.company}, I build CRM and telecom applications with TypeScript, Node.js, React and Next.js.</p>
             <div className="actions">
               <a className="pill primary" href="#projects"><span className="roll">View selected work</span> <ArrowDown aria-hidden /></a>
               <a className="pill secondary" href={resume} download><span className="roll">Download résumé</span> <Download aria-hidden /></a>
@@ -43,7 +43,7 @@ export default function Home() {
         </div>
       </section>
       <div className="wrap credentials" aria-label="Professional highlights">
-        <p><strong>206+ API routes</strong><span>Express and NestJS</span></p>
+        <p><strong>206+ API routes</strong><span>Express.js and NestJS</span></p>
         <p><strong>{profile.company}</strong><span>{profile.role} since <time dateTime="2025-04">April 2025</time></span></p>
         <p><strong>{profile.education.shortName}</strong><span>{profile.education.degree}</span></p>
       </div>
@@ -60,10 +60,11 @@ export default function Home() {
             <h3>{profile.role}</h3>
             <p className="company">{profile.company}</p>
             <ul className="experience-points">
-              <li>Built 206+ Express and NestJS API routes with Zod validation, role-based access, MongoDB transactions, and multi-database sync.</li>
+              <li>Built 206+ API routes with Express.js and NestJS. Used Zod to validate requests, enforced role-based access and handled multi-record updates with MongoDB transactions.</li>
               <li>Implemented Socket.IO chat, WebRTC calling with coTURN, and Web Push notifications in installable React and Next.js apps.</li>
               <li>Managed Linux VPS deployments and 15+ systemd jobs. Automated CRM data sync and dashboard refreshes.</li>
-              <li>Integrated Octane SOAP APIs for SIM and eSIM self-service, Grok for AI support, and OpenAI Realtime for missed-call booking.</li>
+              <li>Integrated Octane SOAP APIs so customers could buy SIMs and eSIMs, transfer phone numbers and change plans online.</li>
+              <li>Connected Asterisk and SIP to OpenAI Realtime so an AI voice agent could take booking requests on missed calls.</li>
             </ul>
           </article>
           <article>
@@ -80,8 +81,8 @@ export default function Home() {
           <h2 id="about-heading">About me<span>.</span></h2>
         </div>
         <div className="bio">
-          <p>I’m {profile.name}, a software engineer in {profile.location.city}, {profile.location.country}, with 1.5+ years building full-stack TypeScript applications. At {profile.company}, I build CRM and telecom products with Node.js, React, Next.js, and NestJS.</p>
-          <p>I work on REST and SOAP integrations, real-time apps with Socket.IO and WebRTC, and AI voice workflows with OpenAI Realtime and Asterisk. I also use Python and FastAPI for APIs and data automation.</p>
+          <p>I’m {profile.name}, a full-stack software engineer based in {profile.location.city}, {profile.location.country}. I’ve spent over a year and a half building TypeScript applications, from NestJS services that connect telecom systems to React interfaces that teams use every day.</p>
+          <p>My work at {profile.company} spans backend development and real-time communication. Outside work, I’m building a contact center where agents can call leads from a browser and supervisors can coach them during the call.</p>
           <section className="education" id="education" aria-labelledby="education-heading">
             <h3 id="education-heading">Education</h3>
             <p className="education-degree">{profile.education.degree}</p>

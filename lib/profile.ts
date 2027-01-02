@@ -1,5 +1,6 @@
 export const email = 'karimjawwad09@gmail.com'
-export const github = 'https://github.com/syedjawwadkareem'
+export const githubHandle = 'syedjawwadkareem'
+export const github = `https://github.com/${githubHandle}`
 export const linkedin = 'https://www.linkedin.com/in/jawwad-kareem-07aa63288/'
 export const resume = '/Jawwad-Kareem-Resume.pdf'
 const givenName = 'Jawwad'
@@ -10,6 +11,7 @@ export const profile = {
   givenName,
   familyName,
   role: 'Software Engineer',
+  headline: 'Full-Stack Software Engineer',
   company: 'MAC World Technology',
   location: {city:'Karachi', country:'Pakistan'},
   education: {
@@ -21,22 +23,37 @@ export const profile = {
 
 export const capabilities = [
   {
-    title: 'Backend APIs and data',
-    description: 'Build REST and SOAP integrations, design database models, and automate data sync and reporting.',
-    skills: ['Node.js', 'Express', 'NestJS', 'MongoDB', 'Python', 'FastAPI', 'REST APIs', 'SOAP APIs'],
+    title: 'Backend development',
+    description: 'I design REST APIs, integrate SOAP services and use database transactions to keep related records in sync.',
+    skills: ['Node.js', 'Express.js', 'NestJS', 'REST APIs', 'SOAP', 'MongoDB', 'PostgreSQL', 'Redis'],
     project: {name:'Booran Sales Floor', slug:'booran-sales-floor'},
   },
   {
-    title: 'Full-stack and real-time apps',
-    description: 'Build installable React and Next.js apps with role-based access, live chat, calling and push notifications.',
-    skills: ['TypeScript', 'JavaScript', 'Next.js', 'React', 'Socket.IO', 'WebRTC', 'coTURN', 'Web Push'],
+    title: 'Real-time web apps',
+    description: 'I build progressive web apps where teams can chat, make video calls and receive push notifications.',
+    skills: ['TypeScript', 'JavaScript', 'React', 'Next.js', 'Socket.IO', 'WebRTC', 'coTURN', 'Web Push'],
     project: {name:'Neximet Portal', slug:'neximet'},
   },
   {
-    title: 'AI voice and chat',
-    description: 'Build AI voice and calling workflows with booking capture, knowledge bases, structured call outputs, and SMS or email follow-up.',
-    skills: ['OpenAI Realtime', 'Asterisk ARI', 'SIP', 'IVR', 'Enfonica', 'Grok'],
-    project: {name:'Voxa', slug:'voxa'},
+    title: 'AI voice agents',
+    description: 'I connect phone systems to AI agents that take booking requests and send staff a summary by SMS or email.',
+    skills: ['OpenAI Realtime', 'Asterisk', 'SIP', 'IVR', 'JsSIP', 'Enfonica', 'Grok'],
+    project: {name:'Mia Tradie', slug:'mia-tradie'},
+  },
+  {
+    title: 'Data automation',
+    description: 'I automate scheduled imports from external systems and cache reports so teams can open them without rerunning database queries.',
+    skills: ['Python', 'FastAPI', 'Playwright', 'Cheerio'],
+  },
+  {
+    title: 'Cloud and deployment',
+    description: 'I deploy Node.js services on Linux, manage background jobs and use Amazon S3 for media storage.',
+    skills: ['Docker', 'Linux', 'Nginx', 'PM2', 'systemd', 'CI/CD', 'AWS S3'],
+  },
+  {
+    title: 'Salesforce development',
+    description: 'At CloudJunction Advisors, I built Salesforce features and configured roles and permissions for users.',
+    skills: ['Salesforce', 'Apex', 'Lightning Web Components'],
   },
 ]
 
