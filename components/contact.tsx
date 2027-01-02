@@ -98,7 +98,7 @@ export function Footer({mailEnabled}: {mailEnabled:boolean}) {
       {mailEnabled && <button className="pill secondary write" aria-haspopup="dialog" onClick={()=>open('compose')}><span className="roll">Send a message</span> <ArrowUpRight aria-hidden/></button>}
       <div className="credits">
         <span>© {new Date().getFullYear()} Jawwad Kareem</span>
-        <Social />
+        <Social labels />
         <a href="#home">Back to top <ArrowDown aria-hidden/></a>
       </div>
     </div>

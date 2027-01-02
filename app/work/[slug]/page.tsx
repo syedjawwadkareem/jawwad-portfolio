@@ -3,6 +3,7 @@ import Link from 'next/link'
 import {notFound} from 'next/navigation'
 import {ArrowLeft, ArrowRight, ArrowUpRight, Download} from 'lucide-react'
 import Study from '@/components/study'
+import { ProfileLinks } from '@/components/social'
 import {projects} from '@/lib/projects'
 import {email, resume} from '@/lib/profile'
 
@@ -34,7 +35,10 @@ export default async function ProjectPage(props:Props) {
     <section className="case-contact" aria-labelledby="case-contact-heading">
       <h2 id="case-contact-heading">Get in touch</h2>
       <p>Contact Jawwad Kareem about this project or a role.</p>
-      <a className="pill primary" href={'mailto:' + email}>Email Jawwad <ArrowUpRight aria-hidden/></a>
+      <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2">
+        <a className="pill primary" href={'mailto:' + email}>Email Jawwad <ArrowUpRight aria-hidden/></a>
+        <ProfileLinks />
+      </div>
     </section>
     <Link href={'/work/' + next.slug} prefetch={false} className="case-next text-link">
       <span>Next case study<strong>{next.title}</strong></span><ArrowRight aria-hidden/>

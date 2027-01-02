@@ -12,10 +12,23 @@ export function BrandIcons() {
   </svg>
 }
 
-export function Social() {
-  return <div className="social">
-    <a href={github} rel="me" aria-label={`GitHub profile of @${githubHandle}`}><svg aria-hidden><use href="#github" /></svg></a>
-    <a href={linkedin} rel="me" aria-label={`LinkedIn profile of ${profile.name}`}><svg aria-hidden><use href="#linkedin" /></svg></a>
-    <a href={'mailto:' + email} aria-label="Email Jawwad"><Mail aria-hidden /></a>
+const profiles = [
+  { href: github, name: 'GitHub', icon: '#github', label: `GitHub profile of @${githubHandle}` },
+  { href: linkedin, name: 'LinkedIn', icon: '#linkedin', label: `LinkedIn profile of ${profile.name}` },
+]
+
+export function ProfileLinks({ variant = 'text' }: { variant?: 'text' | 'icons' | 'both' }) {
+  return profiles.map(({href, name, icon, label}) =>
+    <a key={href} href={href} rel="me" className={variant === 'text' ? 'text-link' : undefined} aria-label={label}>
+      {variant !== 'text' && <svg aria-hidden><use href={icon} /></svg>}
+      {variant !== 'icons' && name}
+    </a>
+  )
+}
+
+export function Social({ labels = false }: { labels?: boolean }) {
+  return <div className={labels ? 'social social-labeled' : 'social'}>
+    <ProfileLinks variant={labels ? 'both' : 'icons'} />
+    <a href={'mailto:' + email} aria-label="Email Jawwad"><Mail aria-hidden />{labels && 'Email'}</a>
   </div>
 }

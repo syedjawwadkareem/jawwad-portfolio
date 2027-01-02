@@ -3,7 +3,7 @@ import { capabilities, github, githubHandle, linkedin, profile } from './profile
 
 // Keep preview deployments and local builds pointed at the public portfolio.
 export const origin = new URL(process.env.SITE_URL || 'https://jawwad-portfolio-eight.vercel.app').origin
-export const homepageLastModified = '2027-01-02T10:45:16Z'
+export const homepageLastModified = '2027-01-02T10:49:59Z'
 const {name, givenName, familyName, role, headline, company, location, education} = profile
 const siteTitle = `${name} | ${headline} at ${company}`
 const bio = `${name} is a software engineer at ${company} in ${location.city}. An ${education.shortName} graduate, he builds TypeScript APIs, WebRTC dialers and AI voice agents.`

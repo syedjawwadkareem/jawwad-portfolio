@@ -126,7 +126,8 @@ footer .email > a { text-decoration: underline; text-underline-offset: .2em; tex
 .case-transcript summary { width: fit-content; padding-block: 10px; color: var(--ink); cursor: pointer; }
 .case-transcript li + li { margin-top: 6px; }
 .case-contact { border-block: 1px solid var(--rule); padding-block: 24px; }
-.case-contact .pill { margin-top: 15px; }
+.credits .social-labeled { margin-left: 0; gap: 1.25rem; flex-wrap: wrap; }
+.social.social-labeled a { display: inline-flex; width: auto; font-size: inherit; }
 .case-next { display: flex; justify-content: space-between; padding-block: 18px; text-decoration: none; }
 .case-next span { display: grid; gap: 4px; font-size: 14px; }
 .case-next strong { font-size: 19px; font-weight: 560; }
